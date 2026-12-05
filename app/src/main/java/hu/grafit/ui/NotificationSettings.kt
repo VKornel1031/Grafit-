@@ -11,6 +11,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -21,6 +24,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import hu.grafit.data.*
 import hu.grafit.notifications.SchoolNotifications
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun NotificationSettings(vm: GrafitViewModel) {
     val context = LocalContext.current
@@ -64,40 +68,40 @@ internal fun NotificationSettings(vm: GrafitViewModel) {
         SettingsLabel("Gyengébb jegy határa")
         SettingsGroup {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    (1..4).forEach { number -> FilterChip(selected = options.badGradeThreshold == number,
-                        onClick = { vm.configureNotifications(options.copy(badGradeThreshold = number)) }, label = { Text("$number") }) }
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    (1..4).forEach { number ->
+                        SegmentedButton(selected = options.badGradeThreshold == number, onClick = { vm.configureNotifications(options.copy(badGradeThreshold = number)) },
+                            shape = SegmentedButtonDefaults.itemShape(number - 1, 4)) { Text("$number") }
+                    }
                 }
                 SettingsHint("Ennél a jegynél vagy rosszabbnál a gyengébbjegy-szöveg jön.")
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { SchoolNotifications.post(context, SchoolEvent("preview", SchoolEventKind.Grade,
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilledTonalButton(shape = CircleShape, modifier = Modifier.weight(1f), onClick = { SchoolNotifications.post(context, SchoolEvent("preview", SchoolEventKind.Grade,
                 mapOf("tantargy" to "Matematika", "jegy" to "5", "tema" to "Mintaértesítés", "tanar" to "Minta tanár", "datum" to today().toString())), options, preview = true) },
-                enabled = options.enabled && allowed) { Text("Próbaértesítés") }
-            TextButton(onClick = { context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)) }) { Text("Android-beállítások") }
+                enabled = options.enabled && allowed) { Text("Próbaértesítés", maxLines = 1) }
+            OutlinedButton(shape = CircleShape, modifier = Modifier.weight(1f), onClick = { context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)) }) { Text("Android-beállítások", maxLines = 1) }
         }
     }
     editing?.let { kind ->
         var title by remember(kind) { mutableStateOf(options.title(kind)) }
         var body by remember(kind) { mutableStateOf(options.message(kind)) }
-        AlertDialog(onDismissRequest = { editing = null }, title = { Text(kind.label) }, text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedTextField(title, { title = it.take(120) }, label = { Text("Cím") }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(body, { body = it.take(500) }, label = { Text("Üzenet") }, minLines = 3, modifier = Modifier.fillMaxWidth())
-                Text("Változók: {tantargy}, {datum}, {tema}" + if (kind in setOf(SchoolEventKind.Grade, SchoolEventKind.BadGrade))
-                    ", {jegy}, {tanar}" else ", {feladat}", style = MaterialTheme.typography.bodySmall)
-                TextButton(onClick = { title = kind.defaultTitle; body = kind.defaultMessage }) { Text("Alapértelmezett szöveg") }
-            }
-        }, confirmButton = { TextButton(onClick = {
+        SettingsDialog(Icons.Outlined.Notifications, kind.label, { editing = null }, "Mentés", {
             vm.configureNotifications(options.copy(titles = options.titles + (kind to title.trim()), messages = options.messages + (kind to body.trim())))
             editing = null
-        }, enabled = title.isNotBlank() && body.isNotBlank()) { Text("Mentés") } },
-            dismissButton = { TextButton(onClick = { editing = null }) { Text("Mégse") } })
+        }, confirmEnabled = title.isNotBlank() && body.isNotBlank()) {
+            OutlinedTextField(title, { title = it.take(120) }, label = { Text("Cím") }, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium)
+            OutlinedTextField(body, { body = it.take(500) }, label = { Text("Üzenet") }, minLines = 3, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium)
+            Text("Változók: {tantargy}, {datum}, {tema}" + if (kind in setOf(SchoolEventKind.Grade, SchoolEventKind.BadGrade))
+                ", {jegy}, {tanar}" else ", {feladat}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TextButton(onClick = { title = kind.defaultTitle; body = kind.defaultMessage }) { Text("Alapértelmezett szöveg") }
+        }
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LiveLessonSettings(vm: GrafitViewModel) {
     val options = vm.notificationOptions
@@ -118,9 +122,10 @@ internal fun LiveLessonSettings(vm: GrafitViewModel) {
     SettingsLabel("Megjelenés")
     SettingsGroup {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                 listOf("Monokróm", "Kék", "Zöld").forEachIndexed { index, label ->
-                    FilterChip(selected = options.liveColor == index, onClick = { vm.configureNotifications(options.copy(liveColor = index)) }, label = { Text(label) })
+                    SegmentedButton(selected = options.liveColor == index, onClick = { vm.configureNotifications(options.copy(liveColor = index)) },
+                        shape = SegmentedButtonDefaults.itemShape(index, 3)) { Text(label) }
                 }
             }
         }
@@ -130,18 +135,16 @@ internal fun LiveLessonSettings(vm: GrafitViewModel) {
     if (editing) {
         var title by remember { mutableStateOf(options.liveTitle) }
         var message by remember { mutableStateOf(options.liveMessage) }
-        AlertDialog(onDismissRequest = { editing = false }, title = { Text("Tanóra visszaszámlálása") }, text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedTextField(title, { title = it.take(120) }, label = { Text("Cím") }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(message, { message = it.take(500) }, label = { Text("Üzenet") }, minLines = 2, modifier = Modifier.fillMaxWidth())
-                Text("Változók: {tantargy}, {tanar}, {terem}, {tema}, {veg}. A hátralévő időt az Android külön, folyamatosan frissíti.",
-                    style = MaterialTheme.typography.bodySmall)
-                TextButton(onClick = { title = "{tantargy}"; message = "{terem} · {tanar}" }) { Text("Alapértelmezett szöveg") }
-            }
-        }, confirmButton = { TextButton(onClick = {
+        SettingsDialog(Icons.Outlined.Timer, "Tanóra visszaszámlálása", { editing = false }, "Mentés", {
             vm.configureNotifications(options.copy(liveTitle = title.trim(), liveMessage = message.trim()))
             editing = false
-        }, enabled = title.isNotBlank()) { Text("Mentés") } }, dismissButton = { TextButton(onClick = { editing = false }) { Text("Mégse") } })
+        }, confirmEnabled = title.isNotBlank()) {
+            OutlinedTextField(title, { title = it.take(120) }, label = { Text("Cím") }, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium)
+            OutlinedTextField(message, { message = it.take(500) }, label = { Text("Üzenet") }, minLines = 2, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium)
+            Text("Változók: {tantargy}, {tanar}, {terem}, {tema}, {veg}. A hátralévő időt az Android külön, folyamatosan frissíti.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TextButton(onClick = { title = "{tantargy}"; message = "{terem} · {tanar}" }) { Text("Alapértelmezett szöveg") }
+        }
     }
 }
 

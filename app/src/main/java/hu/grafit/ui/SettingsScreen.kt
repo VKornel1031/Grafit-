@@ -182,7 +182,6 @@ private fun AppearanceSettings(vm: GrafitViewModel, onPage: (SettingsPage) -> Un
         SettingsLink("Kártyák és betűk", "${cardStyleLabel(a.cardStyle)} · ${a.radius.toInt()} px · ${(a.textScale * 100).toInt()}%",
             SettingsPage.Cards.icon) { onPage(SettingsPage.Cards) }
         HorizontalDivider(Modifier.padding(start = 72.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f))
-        HorizontalDivider(Modifier.padding(start = 72.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f))
         SettingsLink("Tantárgyszínek", if (a.subjectColors) "Színes jelölés az órarendben és a jegyeknél" else "Kikapcsolva",
             SettingsPage.SubjectColors.icon) { onPage(SettingsPage.SubjectColors) }
         HorizontalDivider(Modifier.padding(start = 72.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f))
@@ -222,23 +221,47 @@ private fun AppearancePreview(a: Appearance) {
 @Composable
 private fun CardAndTextSettings(vm: GrafitViewModel) {
     val a = vm.appearance
-    SettingsLabel("Kártyák")
-    SettingsGroup {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            ChoiceChips(listOf("filled" to "Kitöltött", "outlined" to "Körvonalas", "elevated" to "Árnyékos"), a.cardStyle) { vm.customize(a.copy(cardStyle = it)) }
-            Text("Lekerekítés · ${a.radius.toInt()} px", style = MaterialTheme.typography.bodyMedium)
-            Slider(value = a.radius, onValueChange = { vm.customize(a.copy(radius = it)) }, valueRange = 0f..40f, steps = 9)
+    val c = MaterialTheme.colorScheme
+    AppearancePreview(a)
+    SettingsLabel("Kártyastílus")
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf("filled" to "Kitöltött", "outlined" to "Körvonalas", "elevated" to "Árnyékos").forEach { (style, label) ->
+            ChoiceTile(label, a.cardStyle == style, Modifier.weight(1f), { vm.customize(a.copy(cardStyle = style)) }) {
+                Surface(Modifier.fillMaxWidth(.82f).height(42.dp), shape = RoundedCornerShape((a.radius / 2).dp),
+                    color = if (style == "filled") c.surfaceContainerHighest else c.surfaceContainerLow,
+                    border = if (style == "outlined") androidx.compose.foundation.BorderStroke(1.dp, c.outline) else null,
+                    shadowElevation = if (style == "elevated") 4.dp else 0.dp) {
+                    Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Box(Modifier.fillMaxWidth(.7f).height(6.dp).background(c.primary.copy(alpha = .7f), CircleShape))
+                        Box(Modifier.fillMaxWidth(.45f).height(6.dp).background(c.onSurfaceVariant.copy(alpha = .4f), CircleShape))
+                    }
+                }
+            }
         }
-        SettingToggle("Kompakt kártyák", a.compact) { vm.customize(a.copy(compact = it)) }
     }
-    SettingsLabel("Betűk")
     SettingsGroup {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            ChoiceChips(listOf("sans" to "Letisztult", "serif" to "Talpas", "mono" to "Monospace"), a.fontFamily) { vm.customize(a.copy(fontFamily = it)) }
-            Text("Betűméret · ${(a.textScale * 100).toInt()}%", style = MaterialTheme.typography.bodyMedium)
-            Slider(a.textScale, { vm.customize(a.copy(textScale = it)) }, valueRange = .85f..1.3f, steps = 8)
-            SettingsHint("A rendszer betűmérete továbbra is érvényes.")
+        SettingsSlider("Lekerekítés", "${a.radius.toInt()} px", a.radius, 0f..40f, 9,
+            start = { Icon(Icons.Outlined.CropSquare, null, Modifier.size(18.dp)) }, end = { Icon(Icons.Outlined.Circle, null, Modifier.size(18.dp)) }) {
+            vm.customize(a.copy(radius = it))
         }
+        SettingToggle("Kompakt kártyák", a.compact, "Kevesebb térköz a listákban") { vm.customize(a.copy(compact = it)) }
+    }
+    SettingsLabel("Betűtípus")
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf(Triple("sans", "Letisztult", androidx.compose.ui.text.font.FontFamily.SansSerif),
+            Triple("serif", "Talpas", androidx.compose.ui.text.font.FontFamily.Serif),
+            Triple("mono", "Monospace", androidx.compose.ui.text.font.FontFamily.Monospace)).forEach { (family, label, font) ->
+            ChoiceTile(label, a.fontFamily == family, Modifier.weight(1f), { vm.customize(a.copy(fontFamily = family)) }) {
+                Text("Aa", style = MaterialTheme.typography.headlineMedium.copy(fontFamily = font), color = c.onSurface)
+            }
+        }
+    }
+    SettingsGroup {
+        SettingsSlider("Betűméret", "${(a.textScale * 100).toInt()}%", a.textScale, .85f..1.3f, 8,
+            start = { Text("A", style = MaterialTheme.typography.labelMedium) }, end = { Text("A", style = MaterialTheme.typography.titleLarge) }) {
+            vm.customize(a.copy(textScale = it))
+        }
+        Box(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) { SettingsHint("A rendszer betűmérete továbbra is érvényes.") }
     }
 }
 
@@ -259,6 +282,7 @@ private fun HomeNavigationSettings(vm: GrafitViewModel) {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun MotionSettings(vm: GrafitViewModel) {
     val a = vm.appearance
@@ -266,10 +290,11 @@ private fun MotionSettings(vm: GrafitViewModel) {
     SettingsLabel("Képfrissítés")
     SettingsGroup {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = a.refreshRate == 60 || !highRefreshSupported, onClick = { vm.customize(a.copy(refreshRate = 60)) }, label = { Text("60 Hz") })
-                FilterChip(selected = a.refreshRate == 120 && highRefreshSupported, onClick = { vm.customize(a.copy(refreshRate = 120)) },
-                    enabled = highRefreshSupported, label = { Text("120 Hz") })
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                SegmentedButton(selected = a.refreshRate == 60 || !highRefreshSupported, onClick = { vm.customize(a.copy(refreshRate = 60)) },
+                    shape = SegmentedButtonDefaults.itemShape(0, 2)) { Text("60 Hz") }
+                SegmentedButton(selected = a.refreshRate == 120 && highRefreshSupported, onClick = { vm.customize(a.copy(refreshRate = 120)) },
+                    enabled = highRefreshSupported, shape = SegmentedButtonDefaults.itemShape(1, 2)) { Text("120 Hz") }
             }
             SettingsHint(if (highRefreshSupported) "Az Android energiatakarékossága felülírhatja." else "Ez a kijelző nem kínál 120 Hz-et.")
         }
@@ -287,7 +312,9 @@ private fun AboutSettings(vm: GrafitViewModel) {
     SettingsGroup {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Telepített változat: ${vm.updates.version}", style = MaterialTheme.typography.bodyLarge)
-            OutlinedButton(onClick = { vm.updates.check(manual = true) }, enabled = !vm.updates.checking) {
+            Button(onClick = { vm.updates.check(manual = true) }, enabled = !vm.updates.checking, shape = CircleShape, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Outlined.SystemUpdate, null, Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
                 Text(if (vm.updates.checking) "Ellenőrzés…" else "GitHub-frissítés keresése")
             }
             vm.updates.message?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
@@ -297,9 +324,8 @@ private fun AboutSettings(vm: GrafitViewModel) {
     SettingsGroup {
         SettingsLink("A Grafitról és a licencről", "Firka-alapok, CC BY-NC-SA 4.0", Icons.Outlined.Info) { about = true }
     }
-    if (about) AlertDialog(onDismissRequest = { about = false }, title = { Text("Grafit ${BuildConfig.VERSION_NAME}") },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    if (about) SettingsDialog(Icons.Outlined.Info, "Grafit ${BuildConfig.VERSION_NAME}", { about = false }, "Rendben", { about = false }, dismissLabel = null) {
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text("Natív Android kliens, Kotlin és Jetpack Compose alapokon.\n\nA KRÉTA-integráció és a navigáció a QwIT Development és közreműködői Firka projektjének adaptációja.\n\nCC BY-NC-SA 4.0 · Nem kereskedelmi felhasználás.\ngithub.com/QwIT-Development/firka\n\nA Grafit független alkalmazás.")
                 TextButton(onClick = { uriHandler.openUri("https://grafit.kodiweb.hu/") }, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Outlined.OpenInNew, null, Modifier.size(18.dp))
@@ -308,8 +334,7 @@ private fun AboutSettings(vm: GrafitViewModel) {
                 }
                 Text("Made By Kodi ❤️", Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
             }
-        },
-        confirmButton = { TextButton(onClick = { about = false }) { Text("Rendben") } })
+        }
 }
 
 // Shared building blocks so every settings page looks and behaves the same.
@@ -363,5 +388,54 @@ internal fun SettingsLink(title: String, subtitle: String?, icon: ImageVector, o
 internal fun ChoiceChips(options: List<Pair<String, String>>, selected: String, change: (String) -> Unit) {
     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         options.forEach { (value, label) -> FilterChip(selected == value, { change(value) }, label = { Text(label) }) }
+    }
+}
+
+/** App-style editor dialog: icon on top, pill confirm button. */
+@Composable
+internal fun SettingsDialog(icon: ImageVector, title: String, onDismiss: () -> Unit, confirmLabel: String, onConfirm: () -> Unit,
+                            confirmEnabled: Boolean = true, dismissLabel: String? = "Mégse", content: @Composable ColumnScope.() -> Unit) {
+    AlertDialog(onDismissRequest = onDismiss, icon = { Icon(icon, null) },
+        title = { Text(title, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) },
+        text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp), content = content) },
+        confirmButton = { Button(onClick = onConfirm, enabled = confirmEnabled, shape = CircleShape) { Text(confirmLabel) } },
+        dismissButton = if (dismissLabel != null) ({ TextButton(onClick = onDismiss) { Text(dismissLabel) } }) else null,
+        shape = MaterialTheme.shapes.extraLarge)
+}
+
+/** Selectable visual tile, used for the card style and font pickers. */
+@Composable
+internal fun ChoiceTile(label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit, preview: @Composable BoxScope.() -> Unit) {
+    val c = MaterialTheme.colorScheme
+    Surface(onClick = onClick, modifier = modifier, shape = MaterialTheme.shapes.large,
+        color = if (selected) c.secondaryContainer else c.surfaceContainerLow,
+        border = androidx.compose.foundation.BorderStroke(if (selected) 2.dp else 1.dp, if (selected) c.primary else c.outlineVariant.copy(alpha = .6f))) {
+        Column(Modifier.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.fillMaxWidth().height(56.dp), contentAlignment = Alignment.Center, content = preview)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (selected) { Icon(Icons.Outlined.Check, null, Modifier.size(16.dp), tint = c.primary); Spacer(Modifier.width(4.dp)) }
+                Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+            }
+        }
+    }
+}
+
+/** Slider with a title, the current value in a chip and optional start / end markers. */
+@Composable
+internal fun SettingsSlider(title: String, valueLabel: String, value: Float, range: ClosedFloatingPointRange<Float>, steps: Int,
+                            start: (@Composable () -> Unit)? = null, end: (@Composable () -> Unit)? = null, onChange: (Float) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer) {
+                Text(valueLabel, Modifier.padding(horizontal = 10.dp, vertical = 3.dp), style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.SemiBold)
+            }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            start?.invoke()
+            Slider(value, onChange, Modifier.weight(1f).padding(horizontal = if (start != null) 10.dp else 0.dp), valueRange = range, steps = steps)
+            end?.invoke()
+        }
     }
 }

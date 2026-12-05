@@ -39,17 +39,18 @@ internal enum class SettingsPage(val title: String, val icon: ImageVector, val k
     Appearance("Megjelenés", Icons.Outlined.Palette, "téma sötét világos material you szín kiemelőszín pill sáv fekete karácsony hóesés ünnep"),
     Cards("Kártyák és betűk", Icons.Outlined.TextFields, "kártya lekerekítés kompakt betű betűméret talpas monospace", inHub = false),
     Advanced("Saját színek és CSS", Icons.Outlined.ColorLens, "css jegyszín színszerep egyéni visszaállítás", inHub = false),
+    SubjectColors("Tantárgyszínek", Icons.Outlined.Palette, "tantárgy szín színek órarend jelölés", inHub = false),
     HomeAndNavigation("Kezdőlap és navigáció", Icons.Outlined.SpaceDashboard, "kezdőlap összesítő jegyek teendők órarend alsó sáv hiányzások"),
     Notifications("Értesítések", Icons.Outlined.Notifications, "értesítés jegy házi dolgozat gyengébb szöveg próba"),
     LiveLesson("Élő tanóra", Icons.Outlined.Timer, "élő tanóra visszaszámlálás állapotsáv"),
     Privacy("Adatvédelem", Icons.Outlined.VisibilityOff, "jegyek elrejtése rejtés"),
-    Motion("Mozgás és teljesítmény", Icons.Outlined.Speed, "120 hz 60 hz képfrissítés rezgés animáció"),
+    Motion("Mozgás és teljesítmény", Icons.Outlined.Speed, "120 hz 60 hz képfrissítés rezgés animáció konfetti ünneplés ötös"),
     About("A Grafitról", Icons.Outlined.Info, "frissítés verzió licenc github névjegy")
 }
 
 @Composable
 internal fun Settings(vm: GrafitViewModel, page: SettingsPage?, onPage: (SettingsPage) -> Unit) {
-    fun depth(p: SettingsPage?) = when (p) { null -> 0; SettingsPage.Cards, SettingsPage.Advanced -> 2; else -> 1 }
+    fun depth(p: SettingsPage?) = when (p) { null -> 0; SettingsPage.Cards, SettingsPage.Advanced, SettingsPage.SubjectColors -> 2; else -> 1 }
     val reduced = rememberReducedMotion()
     AnimatedContent(page, label = "settingsPage", transitionSpec = {
         if (reduced) EnterTransition.None togetherWith ExitTransition.None
@@ -73,6 +74,7 @@ private fun SettingsPageContent(vm: GrafitViewModel, page: SettingsPage?, onPage
                 SettingsPage.Appearance -> AppearanceSettings(vm, onPage)
                 SettingsPage.Cards -> CardAndTextSettings(vm)
                 SettingsPage.Advanced -> AppearanceOptions(vm)
+                SettingsPage.SubjectColors -> SubjectColorSettings(vm)
                 SettingsPage.HomeAndNavigation -> HomeNavigationSettings(vm)
                 SettingsPage.Notifications -> NotificationSettings(vm)
                 SettingsPage.LiveLesson -> LiveLessonSettings(vm)
@@ -101,6 +103,7 @@ private fun SettingsHub(vm: GrafitViewModel, onPage: (SettingsPage) -> Unit) {
         SettingsPage.Appearance -> if (a.christmas) "Karácsonyi mód bekapcsolva" else "Téma, színek, alsó sáv"
         SettingsPage.Cards -> "Kártyastílus, lekerekítés, betűk"
         SettingsPage.Advanced -> "Jegyszínek, színszerepek, CSS-téma"
+        SettingsPage.SubjectColors -> if (a.subjectColors) "Bekapcsolva" else "Kikapcsolva"
         SettingsPage.HomeAndNavigation -> "Mi látszik a kezdőlapon és a sávban"
         SettingsPage.Notifications -> if (vm.notificationOptions.enabled) "Bekapcsolva" else "Kikapcsolva"
         SettingsPage.LiveLesson -> if (vm.notificationOptions.liveLesson) "Visszaszámlálás bekapcsolva" else "Kikapcsolva"
@@ -178,6 +181,10 @@ private fun AppearanceSettings(vm: GrafitViewModel, onPage: (SettingsPage) -> Un
     SettingsGroup {
         SettingsLink("Kártyák és betűk", "${cardStyleLabel(a.cardStyle)} · ${a.radius.toInt()} px · ${(a.textScale * 100).toInt()}%",
             SettingsPage.Cards.icon) { onPage(SettingsPage.Cards) }
+        HorizontalDivider(Modifier.padding(start = 72.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f))
+        HorizontalDivider(Modifier.padding(start = 72.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f))
+        SettingsLink("Tantárgyszínek", if (a.subjectColors) "Színes jelölés az órarendben és a jegyeknél" else "Kikapcsolva",
+            SettingsPage.SubjectColors.icon) { onPage(SettingsPage.SubjectColors) }
         HorizontalDivider(Modifier.padding(start = 72.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f))
         SettingsLink("Haladó: saját színek és CSS", "Jegyszínek, színszerepek, CSS-téma", SettingsPage.Advanced.icon) { onPage(SettingsPage.Advanced) }
     }
@@ -269,6 +276,7 @@ private fun MotionSettings(vm: GrafitViewModel) {
     }
     SettingsGroup {
         SettingToggle("Rezgés lapváltáskor", a.haptics) { vm.customize(a.copy(haptics = it)) }
+        SettingToggle("Ünneplés ötösnél", a.celebrations, "Konfetti, amikor új 5-öst kapsz") { vm.customize(a.copy(celebrations = it)) }
     }
 }
 

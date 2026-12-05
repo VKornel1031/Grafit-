@@ -5,7 +5,11 @@ on:
       tag:
         description: Existing version tag to build and publish (for example v1.0.0)
         required: true
-        default: v2.0.0
+        default: v2.5.0
+      draft:
+        description: Create the GitHub Release as a draft (not visible to users or the in-app update check)
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -29,6 +33,9 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: android-actions/setup-android@v3
+        with:
+          # The legacy 'tools' package no longer exists in current cmdline-tools.
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - name: Restore private signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.GRAFIT_KEYSTORE_BASE64 }}
@@ -62,7 +69,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$RELEASE_TAG" dist/*.apk dist/SHA256SUMS.txt dist/release-manifest.json \
-            --verify-tag --title "Grafit ${RELEASE_TAG#v}" --notes-file "releases/${RELEASE_TAG#v}.md"
+            --verify-tag --title "Grafit ${RELEASE_TAG#v}" --notes-file "releases/${RELEASE_TAG#v}.md" \
+            ${{ inputs.draft && '--draft' || '' }}
       - name: Remove runner signing key
         if: always()
         run: rm -f "$RUNNER_TEMP/grafit-release.p12"

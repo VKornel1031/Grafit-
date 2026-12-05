@@ -1,6 +1,12 @@
 package hu.grafit.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -72,7 +78,16 @@ internal fun GrafitCard(modifier: Modifier = Modifier, color: Color = MaterialTh
         else if ("on-surface" in LocalThemeTokens.current) MaterialTheme.colorScheme.onSurface else contrastColor(color)
     val colors = CardDefaults.cardColors(containerColor = color, contentColor = contentColor)
     if (onClick == null) Card(modifier = modifier, shape = MaterialTheme.shapes.large, colors = colors, border = border, elevation = elevation, content = content)
-    else Card(onClick = onClick, modifier = modifier, shape = MaterialTheme.shapes.large, colors = colors, border = border, elevation = elevation, content = content)
+    else {
+        // A soft press-in so every tappable card feels physical; skipped when the system turns animations off.
+        val interaction = remember { MutableInteractionSource() }
+        val pressed by interaction.collectIsPressedAsState()
+        val reduced = rememberReducedMotion()
+        val scale by animateFloatAsState(if (pressed && !reduced) .97f else 1f,
+            spring(dampingRatio = .6f, stiffness = Spring.StiffnessMedium), label = "cardPress")
+        Card(onClick = onClick, modifier = modifier.graphicsLayer { scaleX = scale; scaleY = scale }, shape = MaterialTheme.shapes.large,
+            colors = colors, border = border, elevation = elevation, interactionSource = interaction, content = content)
+    }
 }
 
 @Composable

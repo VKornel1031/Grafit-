@@ -18,6 +18,8 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -91,7 +93,7 @@ fun GrafitApp(vm: GrafitViewModel) {
         large = RoundedCornerShape(a.radius.dp), extraLarge = RoundedCornerShape((a.radius + 8).dp))) {
         Box(Modifier.fillMaxSize()) {
             Surface(Modifier.fillMaxSize()) { AppContent(vm) }
-            if (a.christmas && a.snow) Snowfall(dark)
+            if (a.christmas && a.snow && !rememberReducedMotion()) Snowfall(dark)
         }
         UpdatePrompt(vm.updates)
     }
@@ -163,7 +165,10 @@ private fun AppContent(vm: GrafitViewModel) {
     val bottomInset = if (floatingNavigation) floatingBarHeight + 24.dp else 0.dp
     val visiblePages = Page.entries.filter { (it != Page.Grades || vm.appearance.showGrades) &&
         (it != Page.Absences || vm.appearance.showAbsences) }
-    Scaffold(
+    val detailState = remember { DetailHostState() }
+    DetailHost(detailState, vm, onSubject = { subject = it },
+        onSimulator = { simulatorSubject = it; simulator = true }) { hostModifier ->
+    Scaffold(modifier = hostModifier,
         topBar = {
             val pill = vm.appearance.pillToolbar
             Surface(modifier = if (pill) Modifier.statusBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp) else Modifier,
@@ -273,6 +278,7 @@ private fun AppContent(vm: GrafitViewModel) {
             if (vm.busy) LinearProgressIndicator(Modifier.fillMaxWidth().align(Alignment.TopCenter))
         }
     }
+    }
     if (profileMenu && active) ProfileMenu(vm, onDismiss = { profileMenu = false },
         onSettings = { settingsPage = null; settings = true }, onTools = { simulator = false; subject = null; tool = null; tools = true }, onLogout = { logoutDialog = true })
     if (logoutDialog) AlertDialog(onDismissRequest = { logoutDialog = false }, title = { Text("Kijelentkezés?") },
@@ -375,7 +381,11 @@ private fun Home(vm: GrafitViewModel, timetable: () -> Unit, grades: () -> Unit,
         item { Section("Teendők és hírek", if (tasks.size > 3) (if (allTasks) "Kevesebb" else "Mind (${tasks.size})") else null) { allTasks = !allTasks } }
         if (tasks.isEmpty()) item { Empty("Nincs megjeleníthető teendő vagy hír.") }
         items(shownTasks) { task ->
-            GrafitCard(onClick = { selectedMessage = task }) {
+            val anchor = rememberDetailAnchor()
+            val opener = LocalDetailOpener.current
+            GrafitCard(Modifier.detailAnchor(anchor), onClick = {
+                opener?.invoke(DetailTarget.TaskItem(task), anchor.bounds) ?: run { selectedMessage = task }
+            }) {
                 Column(Modifier.fillMaxWidth().padding(20.dp)) {
                     Text("${task.kind} · ${task.date}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                     Text(task.subject, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(vertical = 8.dp))
@@ -411,7 +421,11 @@ private fun Metric(label: String, value: String, modifier: Modifier) {
 @Composable
 private fun LessonRow(lesson: Lesson, a: Appearance, tasks: List<SchoolTask>) {
     var details by remember(lesson.id) { mutableStateOf(false) }
-    GrafitCard(onClick = { details = true }) {
+    val anchor = rememberDetailAnchor()
+    val opener = LocalDetailOpener.current
+    GrafitCard(Modifier.detailAnchor(anchor), onClick = {
+        opener?.invoke(DetailTarget.LessonItem(lesson), anchor.bounds) ?: run { details = true }
+    }) {
         Row(Modifier.fillMaxWidth().padding(if (a.compact) 12.dp else 18.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.width(56.dp)) {
                 Text(lesson.start.format(timeFormat), fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
@@ -434,8 +448,16 @@ internal fun GradeRow(grade: Grade, a: Appearance) {
     var revealed by remember(grade.id, a.hideGrades) { mutableStateOf(!a.hideGrades) }
     var expanded by remember(grade.id) { mutableStateOf(false) }
     val flip by animateFloatAsState(if (revealed) 0f else 180f,
-        tween(FirkaMotion.flipMillis, easing = FirkaMotion.easeInOut), label = "gradeReveal")
-    GrafitCard(modifier = Modifier.animateContentSize(), onClick = { if (!revealed) revealed = true else expanded = !expanded }) {
+        spring(dampingRatio = .72f, stiffness = Spring.StiffnessMediumLow), label = "gradeReveal")
+    val anchor = rememberDetailAnchor()
+    val opener = LocalDetailOpener.current
+    GrafitCard(modifier = Modifier.animateContentSize().detailAnchor(anchor), onClick = {
+        when {
+            !revealed -> revealed = true
+            opener != null -> opener(DetailTarget.GradeItem(grade), anchor.bounds)
+            else -> expanded = !expanded
+        }
+    }) {
         Row(Modifier.fillMaxWidth().padding(if (a.compact) 12.dp else 18.dp), verticalAlignment = Alignment.CenterVertically) {
             val badge = if (flip < 90f) gradeContainer(grade.number) else MaterialTheme.colorScheme.secondaryContainer
             val accent = if (flip < 90f) gradeAccent(grade.number) else null

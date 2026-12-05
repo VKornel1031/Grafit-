@@ -1,7 +1,17 @@
 package hu.grafit.ui
 
 import android.os.Build
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -39,6 +49,22 @@ internal enum class SettingsPage(val title: String, val icon: ImageVector, val k
 
 @Composable
 internal fun Settings(vm: GrafitViewModel, page: SettingsPage?, onPage: (SettingsPage) -> Unit) {
+    fun depth(p: SettingsPage?) = when (p) { null -> 0; SettingsPage.Cards, SettingsPage.Advanced -> 2; else -> 1 }
+    val reduced = rememberReducedMotion()
+    AnimatedContent(page, label = "settingsPage", transitionSpec = {
+        if (reduced) EnterTransition.None togetherWith ExitTransition.None
+        else {
+            val forward = depth(targetState) >= depth(initialState)
+            val enter = tween<IntOffset>(320, easing = FirkaMotion.easeOut)
+            val exit = tween<IntOffset>(220, easing = FirkaMotion.easeIn)
+            (slideInHorizontally(enter) { if (forward) it / 5 else -it / 5 } + fadeIn(tween(260, 60))) togetherWith
+                (slideOutHorizontally(exit) { if (forward) -it / 8 else it / 8 } + fadeOut(tween(160)))
+        }
+    }) { current -> SettingsPageContent(vm, current, onPage) }
+}
+
+@Composable
+private fun SettingsPageContent(vm: GrafitViewModel, page: SettingsPage?, onPage: (SettingsPage) -> Unit) {
     when (page) {
         null -> SettingsHub(vm, onPage)
         else -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),

@@ -109,55 +109,6 @@ private fun ToolTile(title: String, icon: androidx.compose.ui.graphics.vector.Im
     }
 }
 
-@Composable
-internal fun SimulatorScreen(vm: GrafitViewModel, initialSubject: String? = null) {
-    val data = vm.data ?: return
-    var reveal by remember { mutableStateOf(!vm.appearance.hideGrades) }
-    if (!reveal) { Button(onClick = { reveal = true }, modifier = Modifier.padding(20.dp)) { Text("Jegyszimulátor felfedése") }; return }
-    val subjects = remember(data) { data.gradeSummaries() }
-    var selected by rememberSaveable(initialSubject, vm.activeAccount) {
-        mutableStateOf(subjects.firstOrNull { it.name == initialSubject }?.name ?: subjects.firstOrNull()?.name.orEmpty())
-    }
-    var number by rememberSaveable { mutableIntStateOf(5) }
-    var weight by rememberSaveable { mutableFloatStateOf(100f) }
-    var target by remember(selected) { mutableFloatStateOf(vm.study.goals[selected]?.toFloat() ?: 4f) }
-    val simulated = remember(data, vm.study.simulations) { simulatedSubjects(data, vm.study.simulations) }
-    val group = simulated.firstOrNull { it.name == selected }
-    var menu by remember { mutableStateOf(false) }
-    LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        item { Text("Mi lenne, ha?", style = MaterialTheme.typography.headlineSmall); Text("A próbajegyek csak a saját készülékeden szerepelnek. A KRÉTA jegyeit nem módosítják.") }
-        item {
-            Box { OutlinedButton(onClick = { menu = true }) { Text(selected.ifBlank { "Nincs tantárgy" }) }
-                DropdownMenu(menu, { menu = false }) { subjects.forEach { DropdownMenuItem(text = { Text(it.name) }, onClick = { selected = it.name; menu = false }) } } }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { (1..5).forEach { n -> FilterChip(selected = number == n, onClick = { number = n }, label = { Text("$n") }) } }
-            Text("Jegysúly: ${weight.toInt()}%")
-            Slider(weight, { weight = it }, valueRange = 10f..300f, steps = 28)
-            Button(onClick = { vm.updateStudy(vm.study.copy(simulations = vm.study.simulations + SimulatedGrade(selected, number, weight.toInt()))) }, enabled = selected.isNotBlank()) { Text("Próbajegy hozzáadása") }
-        }
-        item {
-            val actual = subjects.firstOrNull { it.name == selected }?.grades?.let(::average)
-            val predicted = group?.grades?.let(::average)
-            val annual = annualAverageOfSubjects(simulated)
-            Text("Tantárgyi átlag: ${formatAverage(actual)} → ${formatAverage(predicted)}", style = MaterialTheme.typography.titleLarge)
-            Text("Éves próbált átlag: ${formatAverage(annual)}")
-            Text("Ösztöndíjbecslés: ${annual?.let(::technikumScholarshipEstimate)?.let { "$it Ft / hó" } ?: "—"}")
-            Text("A hivatalos ösztöndíj a jogosultságtól és az előző tanév év végi átlagától függ.", style = MaterialTheme.typography.bodySmall)
-        }
-        item {
-            Text("Célátlag: ${formatAverage(target.toDouble())}")
-            Slider(target, { target = it }, valueRange = 1f..5f, steps = 15, onValueChangeFinished = { vm.updateStudy(vm.study.copy(goals = vm.study.goals + (selected to target.toDouble()))) })
-            val needed = gradesNeeded(group?.grades.orEmpty(), target.toDouble(), number, weight.toInt())
-            Text(when (needed) { null -> "Ezzel a jeggyel és súllyal a cél nem érhető el."; 0 -> "A célátlagot már eléred."; else -> "$needed további $number-ös jegy kellene (${weight.toInt()}% súly)." })
-        }
-        items(vm.study.simulations.withIndex().toList()) { indexed ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("${indexed.value.subject}: ${indexed.value.value} · ${indexed.value.weight}%", Modifier.weight(1f))
-                TextButton(onClick = { vm.updateStudy(vm.study.copy(simulations = vm.study.simulations.filterIndexed { i, _ -> i != indexed.index })) }) { Text("Törlés") }
-            }
-        }
-        item { OutlinedButton(onClick = { vm.updateStudy(vm.study.copy(simulations = emptyList())) }) { Text("Próbajegyek törlése") } }
-    }
-}
 private fun formatAverage(value: Double?) = value?.let { "%.2f".format(Locale.forLanguageTag("hu-HU"), it) } ?: "—"
 
 @Composable

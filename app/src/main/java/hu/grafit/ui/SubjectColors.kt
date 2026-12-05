@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -63,10 +65,12 @@ internal fun SubjectDot(subject: String, modifier: Modifier = Modifier) {
 internal fun SubjectColorSettings(vm: GrafitViewModel) {
     val a = vm.appearance
     val data = vm.data
+    val c = MaterialTheme.colorScheme
     val subjects = remember(data) {
         (data?.lessons.orEmpty().map { it.subject } + data?.grades.orEmpty().map { it.subject })
             .filter { it.isNotBlank() }.distinctBy { subjectKey(it) }.sortedBy { subjectKey(it) }
     }
+    var open by remember { mutableStateOf<String?>(null) }
     SettingsGroup {
         SettingToggle("Tantárgyszínek", a.subjectColors, "Színes jelölés az órarendben és a jegyeknél") {
             vm.customize(a.copy(subjectColors = it))
@@ -74,22 +78,42 @@ internal fun SubjectColorSettings(vm: GrafitViewModel) {
     }
     if (!a.subjectColors) return
     if (subjects.isEmpty()) { SettingsHint("Az első szinkronizálás után itt jelennek meg a tantárgyaid."); return }
-    SettingsLabel("Színek tantárgyanként")
-    SettingsGroup {
-        subjects.forEach { subject ->
-            val selected = subjectColorIndex(subject, a.subjectColorMap)
-            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    SubjectDot(subject)
-                    Spacer(Modifier.width(10.dp))
-                    Text(subject, style = MaterialTheme.typography.bodyLarge)
+    // Live preview: the first few subjects as they appear in the timetable.
+    Surface(shape = MaterialTheme.shapes.extraLarge, color = c.surfaceContainerHigh) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("ÉLŐ ELŐNÉZET", style = MaterialTheme.typography.labelSmall, color = c.onSurfaceVariant)
+            subjects.take(3).forEachIndexed { i, subject ->
+                Row(Modifier.fillMaxWidth().background(c.background, MaterialTheme.shapes.medium).padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("0${8 + i}:00", Modifier.width(48.dp), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                    Box(Modifier.width(3.dp).height(28.dp).background(subjectColor(subject) ?: c.primary, CircleShape))
+                    Text(subject, Modifier.padding(start = 12.dp), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, maxLines = 1)
                 }
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            }
+        }
+    }
+    SettingsLabel("Tantárgyak")
+    SettingsGroup {
+        subjects.forEachIndexed { i, subject ->
+            val selected = subjectColorIndex(subject, a.subjectColorMap)
+            val custom = subjectKey(subject) in a.subjectColorMap
+            val expanded = open == subject
+            Row(Modifier.fillMaxWidth().clickable { open = if (expanded) null else subject }.padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(28.dp).background(paletteColor(selected), CircleShape))
+                Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                    Text(subject, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
+                    Text("${subjectPaletteNames[selected]} · ${if (custom) "saját" else "automatikus"}", style = MaterialTheme.typography.bodySmall,
+                        color = c.onSurfaceVariant)
+                }
+                Icon(if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, if (expanded) "Bezárás" else "Szín választása", tint = c.onSurfaceVariant)
+            }
+            AnimatedVisibility(expanded) {
+                Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = 58.dp, end = 16.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     SUBJECT_PALETTE_INDICES.forEach { index ->
                         val color = paletteColor(index)
                         val chosen = index == selected
-                        Box(Modifier.size(32.dp).background(color, CircleShape)
-                            .then(if (chosen) Modifier.border(2.dp, MaterialTheme.colorScheme.onSurface, CircleShape) else Modifier)
+                        Box(Modifier.size(36.dp).background(color, CircleShape)
+                            .then(if (chosen) Modifier.border(3.dp, c.onSurface, CircleShape) else Modifier)
                             .clickable { vm.customize(a.copy(subjectColorMap = a.subjectColorMap + (subjectKey(subject) to index))) }
                             .semantics { contentDescription = "$subject: ${subjectPaletteNames[index]}" },
                             contentAlignment = Alignment.Center) {
@@ -98,9 +122,13 @@ internal fun SubjectColorSettings(vm: GrafitViewModel) {
                     }
                 }
             }
+            if (i < subjects.lastIndex) HorizontalDivider(Modifier.padding(start = 58.dp), color = c.outlineVariant.copy(alpha = .5f))
         }
     }
-    if (a.subjectColorMap.isNotEmpty()) TextButton(onClick = { vm.customize(a.copy(subjectColorMap = emptyMap())) }) {
+    if (a.subjectColorMap.isNotEmpty()) FilledTonalButton(onClick = { vm.customize(a.copy(subjectColorMap = emptyMap())) },
+        shape = CircleShape, modifier = Modifier.fillMaxWidth()) {
+        Icon(Icons.Outlined.Refresh, null, Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
         Text("Automatikus színek visszaállítása")
     }
 }

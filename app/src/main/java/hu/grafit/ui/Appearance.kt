@@ -10,7 +10,9 @@ data class Appearance(val mode: String = "system", val color: Int = 0, val dynam
     val pureBlack: Boolean = false, val haptics: Boolean = true,
     val homeMetrics: Boolean = true, val homeGrades: Boolean = true, val homeTasks: Boolean = true,
     val homeTimetable: Boolean = true, val customCss: String = "",
-    val christmas: Boolean = false, val snow: Boolean = true) {
+    val christmas: Boolean = false, val snow: Boolean = true,
+    val subjectColors: Boolean = true, val subjectColorMap: Map<String, Int> = emptyMap(),
+    val celebrations: Boolean = true) {
 
     fun resolveCss(): Appearance {
         val tokens = ThemeCss.parse(customCss)
@@ -41,7 +43,9 @@ data class Appearance(val mode: String = "system", val color: Int = 0, val dynam
         .put("textScale", textScale).put("fontFamily", fontFamily).put("pureBlack", pureBlack).put("haptics", haptics)
         .put("homeMetrics", homeMetrics).put("homeGrades", homeGrades).put("homeTasks", homeTasks)
         .put("homeTimetable", homeTimetable).put("customCss", customCss)
-        .put("christmas", christmas).put("snow", snow).toString()
+        .put("christmas", christmas).put("snow", snow)
+        .put("subjectColors", subjectColors).put("subjectColorMap", JSONObject(subjectColorMap))
+        .put("celebrations", celebrations).toString()
 
     companion object {
         fun parse(j: JSONObject): Appearance = Appearance(
@@ -60,6 +64,13 @@ data class Appearance(val mode: String = "system", val color: Int = 0, val dynam
             homeMetrics = j.optBoolean("homeMetrics", true), homeGrades = j.optBoolean("homeGrades", true),
             homeTasks = j.optBoolean("homeTasks", true), homeTimetable = j.optBoolean("homeTimetable", true),
             customCss = j.optString("customCss", "").takeIf { runCatching { ThemeCss.parse(it) }.isSuccess } ?: "",
-            christmas = j.optBoolean("christmas"), snow = j.optBoolean("snow", true))
+            christmas = j.optBoolean("christmas"), snow = j.optBoolean("snow", true),
+            subjectColors = j.optBoolean("subjectColors", true),
+            subjectColorMap = j.optJSONObject("subjectColorMap")?.let { map ->
+                map.keys().asSequence().take(200).mapNotNull { key ->
+                    map.optInt(key, -1).takeIf { it in SUBJECT_PALETTE_INDICES }?.let { key.take(80) to it }
+                }.toMap()
+            }.orEmpty(),
+            celebrations = j.optBoolean("celebrations", true))
     }
 }

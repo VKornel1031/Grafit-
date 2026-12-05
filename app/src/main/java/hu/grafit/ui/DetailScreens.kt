@@ -39,6 +39,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -181,12 +183,16 @@ private fun DetailScaffold(title: String, onBack: () -> Unit, action: Triple<Ima
         if (buttons.isNotEmpty()) Surface(Modifier.align(Alignment.BottomCenter).navigationBarsPadding()
             .padding(horizontal = 20.dp, vertical = 16.dp).fillMaxWidth().height(68.dp),
             shape = CircleShape, color = c.surfaceContainer, shadowElevation = 10.dp) {
-            Row(Modifier.padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxSize().padding(8.dp), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
                 buttons.forEachIndexed { index, (label, run) ->
                     val primary = index == 0
                     Button(onClick = run, modifier = Modifier.weight(1f).fillMaxHeight(), shape = CircleShape,
+                        contentPadding = PaddingValues(horizontal = 12.dp),
                         colors = if (primary) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors()) {
-                        Text(label, maxLines = 1)
+                        // Centred even when a long label has to be shortened.
+                        Text(label, Modifier.fillMaxWidth(), maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
+                            overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }
@@ -337,7 +343,7 @@ private fun GradeDetailScreen(vm: GrafitViewModel, grade: Grade, onBack: () -> U
     val accent = gradeAccent(grade.number) ?: c.primary
     DetailScaffold("Jegy", onBack, Triple(if (hidden) Icons.Outlined.Visibility else Icons.Outlined.VisibilityOff,
         if (hidden) "Jegy mutatása" else "Jegy elrejtése", { hidden = !hidden }),
-        buttons = listOf("Mi lenne, ha?" to { onSimulator(grade.subject) }, "${grade.subject} oldala" to { onSubject(grade.subject) })) {
+        buttons = listOf("Mi lenne, ha?" to { onSimulator(grade.subject) }, "Tantárgy oldala" to { onSubject(grade.subject) })) {
         Hero(listOf(gradeContainer(grade.number), c.primaryContainer.copy(alpha = .7f))) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Box(Modifier.size(80.dp).background(accent, CircleShape), contentAlignment = Alignment.Center) {
@@ -403,7 +409,7 @@ private fun LessonDetailScreen(vm: GrafitViewModel, lesson: Lesson, onBack: () -
         .putExtra("tool", "rooms").putExtra("room", lesson.room)
         .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP))
     DetailScaffold("Tanóra", onBack, if (lesson.room.isNotBlank()) Triple(Icons.Outlined.Place, "Terem a térképen", ::openRoom) else null,
-        buttons = listOf("${lesson.subject} jegyei" to { onSubject(lesson.subject) }, "Jegyzet az órához" to {
+        buttons = listOf("Tantárgy jegyei" to { onSubject(lesson.subject) }, "Jegyzet az órához" to {
             editor = StudyEntry(UUID.randomUUID().toString(), "Jegyzet: ${lesson.subject}".take(160), lesson.subject,
                 date = lesson.start.toLocalDate().toString(), kind = "study")
         })) {

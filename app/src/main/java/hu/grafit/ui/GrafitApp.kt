@@ -92,8 +92,25 @@ fun GrafitApp(vm: GrafitViewModel) {
     MaterialTheme(colorScheme = colors, typography = remember(a.textScale, a.fontFamily) { customTypography(a) }, shapes = Shapes(medium = RoundedCornerShape(a.radius.dp),
         large = RoundedCornerShape(a.radius.dp), extraLarge = RoundedCornerShape((a.radius + 8).dp))) {
         Box(Modifier.fillMaxSize()) {
-            Surface(Modifier.fillMaxSize()) { AppContent(vm) }
-            if (a.christmas && a.snow && !rememberReducedMotion()) Snowfall(dark)
+            var burst by remember { mutableIntStateOf(0) }
+            val reducedMotion = rememberReducedMotion()
+            val haptics = LocalHapticFeedback.current
+            val celebrationsOn by rememberUpdatedState(a.celebrations && !reducedMotion)
+            val hapticsOn by rememberUpdatedState(a.haptics)
+            val celebrate = remember {
+                {
+                    if (celebrationsOn) {
+                        burst++
+                        if (hapticsOn) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    }
+                }
+            }
+            GradeCelebrationWatcher(vm.data?.grades, a.hideGrades, celebrate)
+            CompositionLocalProvider(LocalCelebrate provides celebrate) {
+                Surface(Modifier.fillMaxSize()) { AppContent(vm) }
+            }
+            if (a.christmas && a.snow && !reducedMotion) Snowfall(dark)
+            Confetti(burst)
         }
         UpdatePrompt(vm.updates)
     }
@@ -148,7 +165,7 @@ private fun AppContent(vm: GrafitViewModel) {
     }
     fun goBack() {
         when {
-            settings && (settingsPage == SettingsPage.Cards || settingsPage == SettingsPage.Advanced) -> settingsPage = SettingsPage.Appearance
+            settings && (settingsPage == SettingsPage.Cards || settingsPage == SettingsPage.Advanced || settingsPage == SettingsPage.SubjectColors) -> settingsPage = SettingsPage.Appearance
             settings && settingsPage != null -> settingsPage = null
             settings -> settings = false
             login -> login = false
@@ -387,7 +404,15 @@ private fun Home(vm: GrafitViewModel, timetable: () -> Unit, grades: () -> Unit,
                 opener?.invoke(DetailTarget.TaskItem(task), anchor.bounds) ?: run { selectedMessage = task }
             }) {
                 Column(Modifier.fillMaxWidth().padding(20.dp)) {
-                    Text("${task.kind} · ${task.date}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("${task.kind} · ${task.date}", Modifier.weight(1f, fill = false), style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary)
+                        val due = dueLabel(task, dayDate)
+                        if (due != null && vm.study.entries.none { it.examKey == "kreta:" + taskKey(task) && it.done }) {
+                            Spacer(Modifier.width(8.dp))
+                            DueBadge(due)
+                        }
+                    }
                     Text(task.subject, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(vertical = 8.dp))
                     Text(android.text.Html.fromHtml(task.text, android.text.Html.FROM_HTML_MODE_COMPACT).toString(), style = MaterialTheme.typography.bodyMedium,
                         maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
@@ -405,6 +430,25 @@ private fun Home(vm: GrafitViewModel, timetable: () -> Unit, grades: () -> Unit,
     }
     }
     selectedMessage?.let { MessageDetailDialog(it) { selectedMessage = null } }
+}
+/** "Holnapra" for homework and tests due tomorrow, "Mára" for today; nothing for news or later deadlines. */
+internal fun dueLabel(task: SchoolTask, today: java.time.LocalDate): String? {
+    if (task.kind != "Házi feladat" && task.kind != "Dolgozat") return null
+    val date = runCatching { java.time.LocalDate.parse(task.date.take(10)) }.getOrNull() ?: return null
+    return when (date) { today.plusDays(1) -> "Holnapra"; today -> "Mára"; else -> null }
+}
+@Composable
+private fun DueBadge(label: String) {
+    val tomorrow = label == "Holnapra"
+    val container = if (tomorrow) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.errorContainer
+    Surface(shape = CircleShape, color = container,
+        contentColor = if (tomorrow) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onErrorContainer) {
+        Row(Modifier.padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Outlined.Schedule, null, Modifier.size(14.dp))
+            Spacer(Modifier.width(4.dp))
+            Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+        }
+    }
 }
 @Composable
 private fun Metric(label: String, value: String, modifier: Modifier) {
@@ -431,7 +475,7 @@ private fun LessonRow(lesson: Lesson, a: Appearance, tasks: List<SchoolTask>) {
                 Text(lesson.start.format(timeFormat), fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
                 Text(lesson.end.format(timeFormat), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Box(Modifier.width(3.dp).height(36.dp).background(MaterialTheme.colorScheme.primary, CircleShape))
+            Box(Modifier.width(3.dp).height(36.dp).background(subjectColor(lesson.subject) ?: MaterialTheme.colorScheme.primary, CircleShape))
             Column(Modifier.weight(1f).padding(start = 14.dp)) {
                 Text(lesson.subject, fontWeight = FontWeight.Medium)
                 Text(listOf(lesson.room, lesson.teacher).filter { it.isNotEmpty() }.joinToString(" · "), style = MaterialTheme.typography.bodySmall,
@@ -451,9 +495,13 @@ internal fun GradeRow(grade: Grade, a: Appearance) {
         spring(dampingRatio = .72f, stiffness = Spring.StiffnessMediumLow), label = "gradeReveal")
     val anchor = rememberDetailAnchor()
     val opener = LocalDetailOpener.current
+    val celebrate = LocalCelebrate.current
     GrafitCard(modifier = Modifier.animateContentSize().detailAnchor(anchor), onClick = {
         when {
-            !revealed -> revealed = true
+            !revealed -> {
+                revealed = true
+                if (GradeCelebrations.isFresh(grade, today())) celebrate()
+            }
             opener != null -> opener(DetailTarget.GradeItem(grade), anchor.bounds)
             else -> expanded = !expanded
         }
@@ -468,7 +516,10 @@ internal fun GradeRow(grade: Grade, a: Appearance) {
                     .padding(horizontal = 17.dp, vertical = 10.dp), style = MaterialTheme.typography.titleLarge)
             }
             Column(Modifier.padding(start = 16.dp).weight(1f)) {
-                Text(grade.subject, fontWeight = FontWeight.Medium)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SubjectDot(grade.subject, Modifier.padding(end = 8.dp))
+                    Text(grade.subject, fontWeight = FontWeight.Medium)
+                }
                 Text(grade.topic.ifBlank { "Értékelés" }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text("${grade.date} · ${grade.weight}%", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (expanded) Text(grade.teacher, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium)

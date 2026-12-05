@@ -19,6 +19,12 @@ class ThemeSettingsTest {
             customCss = ":root { --grafit-grade-1: #FF0000; --grafit-primary: #abc; }")
         assertEquals(a, Appearance.parse(JSONObject(a.json())))
     }
+    @Test fun christmasModeRoundTripsAndDefaultsOff() {
+        val festive = Appearance(christmas = true, snow = false)
+        assertEquals(festive, Appearance.parse(JSONObject(festive.json())))
+        val old = Appearance.parse(JSONObject("""{"mode":"dark"}"""))
+        assertFalse(old.christmas); assertTrue(old.snow)
+    }
     @Test fun invalidStoredValuesFallBackToUsableSettings() {
         val a = Appearance.parse(JSONObject("""{"mode":"bogus","color":999,"radius":-10,"textScale":10,"fontFamily":"invalid","cardStyle":"invalid","customCss":"body { display:none; }"}"""))
         assertEquals("system", a.mode); assertEquals(6, a.color); assertEquals(0f, a.radius)

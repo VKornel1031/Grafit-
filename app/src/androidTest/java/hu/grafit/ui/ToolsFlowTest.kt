@@ -62,7 +62,7 @@ class ToolsFlowTest {
         compose.onNodeWithTag("toolHub").performScrollToNode(hasText("Naptár"))
         compose.onNodeWithText("Naptár").performClick()
         compose.onNodeWithText("Saját esemény").assertExists()
-        compose.onNodeWithText("‹ Eszközök · Naptár").performClick()
+        compose.onNodeWithContentDescription("Vissza").performClick()
         compose.onNodeWithText("A te iskolai eszköztárad").assertIsDisplayed()
         compose.onNodeWithContentDescription("Vissza").performClick()
         compose.onNodeWithText("Kezdőlap").assertExists()

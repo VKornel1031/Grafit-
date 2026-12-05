@@ -1,0 +1,333 @@
+package hu.grafit.ui
+
+import android.os.Build
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import hu.grafit.BuildConfig
+
+internal enum class SettingsPage(val title: String, val icon: ImageVector, val keywords: String, val inHub: Boolean = true) {
+    Appearance("Megjelenés", Icons.Outlined.Palette, "téma sötét világos material you szín kiemelőszín pill sáv fekete karácsony hóesés ünnep"),
+    Cards("Kártyák és betűk", Icons.Outlined.TextFields, "kártya lekerekítés kompakt betű betűméret talpas monospace", inHub = false),
+    Advanced("Saját színek és CSS", Icons.Outlined.ColorLens, "css jegyszín színszerep egyéni visszaállítás", inHub = false),
+    HomeAndNavigation("Kezdőlap és navigáció", Icons.Outlined.SpaceDashboard, "kezdőlap összesítő jegyek teendők órarend alsó sáv hiányzások"),
+    Notifications("Értesítések", Icons.Outlined.Notifications, "értesítés jegy házi dolgozat gyengébb szöveg próba"),
+    LiveLesson("Élő tanóra", Icons.Outlined.Timer, "élő tanóra visszaszámlálás állapotsáv"),
+    Privacy("Adatvédelem", Icons.Outlined.VisibilityOff, "jegyek elrejtése rejtés"),
+    Motion("Mozgás és teljesítmény", Icons.Outlined.Speed, "120 hz 60 hz képfrissítés rezgés animáció"),
+    About("A Grafitról", Icons.Outlined.Info, "frissítés verzió licenc github névjegy")
+}
+
+@Composable
+internal fun Settings(vm: GrafitViewModel, page: SettingsPage?, onPage: (SettingsPage) -> Unit) {
+    when (page) {
+        null -> SettingsHub(vm, onPage)
+        else -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            when (page) {
+                SettingsPage.Appearance -> AppearanceSettings(vm, onPage)
+                SettingsPage.Cards -> CardAndTextSettings(vm)
+                SettingsPage.Advanced -> AppearanceOptions(vm)
+                SettingsPage.HomeAndNavigation -> HomeNavigationSettings(vm)
+                SettingsPage.Notifications -> NotificationSettings(vm)
+                SettingsPage.LiveLesson -> LiveLessonSettings(vm)
+                SettingsPage.Privacy -> SettingsGroup {
+                    SettingToggle("Jegyek elrejtése", vm.appearance.hideGrades, "Érintsd meg a jegyet a felfedéshez") {
+                        vm.customize(vm.appearance.copy(hideGrades = it))
+                    }
+                }
+                SettingsPage.Motion -> MotionSettings(vm)
+                SettingsPage.About -> AboutSettings(vm)
+            }
+            Spacer(Modifier.height(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun SettingsHub(vm: GrafitViewModel, onPage: (SettingsPage) -> Unit) {
+    var query by rememberSaveable { mutableStateOf("") }
+    val a = vm.appearance
+    val term = query.trim().lowercase()
+    val pages = SettingsPage.entries.filter { page ->
+        if (term.isEmpty()) page.inHub else page.title.lowercase().contains(term) || page.keywords.contains(term)
+    }
+    fun subtitle(page: SettingsPage) = when (page) {
+        SettingsPage.Appearance -> if (a.christmas) "Karácsonyi mód bekapcsolva" else "Téma, színek, alsó sáv"
+        SettingsPage.Cards -> "Kártyastílus, lekerekítés, betűk"
+        SettingsPage.Advanced -> "Jegyszínek, színszerepek, CSS-téma"
+        SettingsPage.HomeAndNavigation -> "Mi látszik a kezdőlapon és a sávban"
+        SettingsPage.Notifications -> if (vm.notificationOptions.enabled) "Bekapcsolva" else "Kikapcsolva"
+        SettingsPage.LiveLesson -> if (vm.notificationOptions.liveLesson) "Visszaszámlálás bekapcsolva" else "Kikapcsolva"
+        SettingsPage.Privacy -> if (a.hideGrades) "Jegyek elrejtve" else "Jegyek láthatók"
+        SettingsPage.Motion -> "${if (a.refreshRate == 120) "120" else "60"} Hz · rezgés ${if (a.haptics) "be" else "ki"}"
+        SettingsPage.About -> "${vm.updates.version} · frissítések, licenc"
+    }
+    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        item {
+            OutlinedTextField(query, { query = it.take(40) }, Modifier.fillMaxWidth(), singleLine = true,
+                shape = CircleShape, placeholder = { Text("Beállítás keresése") },
+                leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, "Keresés törlése") } })
+        }
+        item {
+            if (pages.isEmpty()) Text("Nincs ilyen beállítás.", Modifier.padding(8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            else SettingsGroup {
+                pages.forEachIndexed { index, page ->
+                    if (index > 0) HorizontalDivider(Modifier.padding(start = 72.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f))
+                    SettingsLink(page.title, subtitle(page), page.icon) { onPage(page) }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AppearanceSettings(vm: GrafitViewModel, onPage: (SettingsPage) -> Unit) {
+    val a = vm.appearance
+    AppearancePreview(a)
+    SettingsLabel("Téma")
+    val modes = listOf("system" to "Rendszer", "light" to "Világos", "dark" to "Sötét")
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+        modes.forEachIndexed { index, (mode, label) ->
+            SegmentedButton(selected = a.mode == mode, onClick = { vm.customize(a.copy(mode = mode)) },
+                shape = SegmentedButtonDefaults.itemShape(index, modes.size)) { Text(label) }
+        }
+    }
+    SettingsGroup {
+        if (Build.VERSION.SDK_INT >= 31) SettingToggle("Material You", a.dynamic && !a.christmas, "Színek a háttérképből", enabled = !a.christmas) {
+            vm.customize(a.copy(dynamic = it))
+        }
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(if (Build.VERSION.SDK_INT >= 31) "Vagy saját kiemelőszín" else "Kiemelőszín", style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val labels = listOf("Zsálya", "Kék", "Mályva", "Agyag", "Grafit", "Türkiz", "Bordó")
+            Row(Modifier.horizontalScroll(rememberScrollState()).alpha(if (a.christmas) .38f else 1f), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                seeds.forEachIndexed { index, color ->
+                    val selected = !a.dynamic && a.color == index
+                    Surface(onClick = { if (!a.christmas) vm.customize(a.copy(color = index, dynamic = false)) }, shape = CircleShape, color = color,
+                        modifier = Modifier.size(40.dp).then(if (selected) Modifier.border(3.dp, MaterialTheme.colorScheme.onSurface, CircleShape) else Modifier)) {
+                        Box(contentAlignment = Alignment.Center) {
+                            if (selected) Icon(Icons.Outlined.Check, "${labels[index]} kiválasztva", Modifier.size(18.dp), tint = androidx.compose.ui.graphics.Color.White)
+                        }
+                    }
+                }
+            }
+            if (a.christmas) Text("A karácsonyi mód saját színeket használ.", style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+    SettingsLabel("Ünnepi")
+    SettingsGroup {
+        SettingToggle("Karácsonyi mód", a.christmas, "Piros-zöld-arany téma és ünnepi üdvözlés") { vm.customize(a.copy(christmas = it)) }
+        SettingToggle("Hóesés", a.snow, "Finoman hulló hó a képernyőn", enabled = a.christmas) { vm.customize(a.copy(snow = it)) }
+    }
+    SettingsLabel("Sávok")
+    SettingsGroup {
+        SettingToggle("Lebegő, pill alakú alsó sáv", a.pillNavigation) { vm.customize(a.copy(pillNavigation = it)) }
+        SettingToggle("Pill alakú felső sáv", a.pillToolbar) { vm.customize(a.copy(pillToolbar = it)) }
+        SettingToggle("Feliratok mindig látszanak", a.navigationLabels) { vm.customize(a.copy(navigationLabels = it)) }
+        SettingToggle("Tiszta fekete sötét mód", a.pureBlack) { vm.customize(a.copy(pureBlack = it)) }
+    }
+    SettingsGroup {
+        SettingsLink("Kártyák és betűk", "${cardStyleLabel(a.cardStyle)} · ${a.radius.toInt()} px · ${(a.textScale * 100).toInt()}%",
+            SettingsPage.Cards.icon) { onPage(SettingsPage.Cards) }
+        HorizontalDivider(Modifier.padding(start = 72.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f))
+        SettingsLink("Haladó: saját színek és CSS", "Jegyszínek, színszerepek, CSS-téma", SettingsPage.Advanced.icon) { onPage(SettingsPage.Advanced) }
+    }
+}
+
+private fun cardStyleLabel(style: String) = when (style) { "filled" -> "Kitöltött"; "elevated" -> "Árnyékos"; else -> "Körvonalas" }
+
+/** A miniature of the app that follows the current settings, so changes are visible before leaving the page. */
+@Composable
+private fun AppearancePreview(a: Appearance) {
+    val c = MaterialTheme.colorScheme
+    val corner = RoundedCornerShape((a.radius / 2).dp)
+    Surface(shape = MaterialTheme.shapes.extraLarge, color = c.surfaceContainerHigh) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("ÉLŐ ELŐNÉZET", style = MaterialTheme.typography.labelSmall, color = c.onSurfaceVariant)
+            Column(Modifier.fillMaxWidth().background(c.background, RoundedCornerShape(16.dp)).padding(10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.fillMaxWidth().height(22.dp).background(if (a.pillToolbar) c.surfaceContainer else c.background,
+                    if (a.pillToolbar) CircleShape else RoundedCornerShape(0.dp)))
+                Box(Modifier.fillMaxWidth().height(40.dp).background(c.primaryContainer, corner))
+                Box(Modifier.fillMaxWidth(.7f).height(26.dp).background(c.surfaceContainerLow, corner)
+                    .then(if (a.cardStyle == "outlined") Modifier.border(1.dp, c.outlineVariant, corner) else Modifier))
+                val barShape = if (a.pillNavigation) CircleShape else RoundedCornerShape(0.dp)
+                Row(Modifier.align(Alignment.CenterHorizontally).fillMaxWidth(if (a.pillNavigation) .82f else 1f).height(36.dp)
+                    .background(if (a.pillNavigation) c.surfaceContainer else c.surfaceContainerLow, barShape).padding(5.dp),
+                    horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.width(44.dp).fillMaxHeight().background(c.primaryContainer, CircleShape))
+                    repeat(3) { Box(Modifier.size(12.dp).background(c.onSurfaceVariant.copy(alpha = .6f), CircleShape)) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CardAndTextSettings(vm: GrafitViewModel) {
+    val a = vm.appearance
+    SettingsLabel("Kártyák")
+    SettingsGroup {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ChoiceChips(listOf("filled" to "Kitöltött", "outlined" to "Körvonalas", "elevated" to "Árnyékos"), a.cardStyle) { vm.customize(a.copy(cardStyle = it)) }
+            Text("Lekerekítés · ${a.radius.toInt()} px", style = MaterialTheme.typography.bodyMedium)
+            Slider(value = a.radius, onValueChange = { vm.customize(a.copy(radius = it)) }, valueRange = 0f..40f, steps = 9)
+        }
+        SettingToggle("Kompakt kártyák", a.compact) { vm.customize(a.copy(compact = it)) }
+    }
+    SettingsLabel("Betűk")
+    SettingsGroup {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ChoiceChips(listOf("sans" to "Letisztult", "serif" to "Talpas", "mono" to "Monospace"), a.fontFamily) { vm.customize(a.copy(fontFamily = it)) }
+            Text("Betűméret · ${(a.textScale * 100).toInt()}%", style = MaterialTheme.typography.bodyMedium)
+            Slider(a.textScale, { vm.customize(a.copy(textScale = it)) }, valueRange = .85f..1.3f, steps = 8)
+            SettingsHint("A rendszer betűmérete továbbra is érvényes.")
+        }
+    }
+}
+
+@Composable
+private fun HomeNavigationSettings(vm: GrafitViewModel) {
+    val a = vm.appearance
+    SettingsLabel("Kezdőlap")
+    SettingsGroup {
+        SettingToggle("Tanulmányi összesítő", a.homeMetrics) { vm.customize(a.copy(homeMetrics = it)) }
+        SettingToggle("Legutóbbi jegyek", a.homeGrades) { vm.customize(a.copy(homeGrades = it)) }
+        SettingToggle("Teendők és hírek", a.homeTasks) { vm.customize(a.copy(homeTasks = it)) }
+        SettingToggle("Mai órarend", a.homeTimetable) { vm.customize(a.copy(homeTimetable = it)) }
+    }
+    SettingsLabel("Alsó sáv")
+    SettingsGroup {
+        SettingToggle("Jegyek az alsó sávban", a.showGrades) { vm.customize(a.copy(showGrades = it)) }
+        SettingToggle("Hiányzások az alsó sávban", a.showAbsences) { vm.customize(a.copy(showAbsences = it)) }
+    }
+}
+
+@Composable
+private fun MotionSettings(vm: GrafitViewModel) {
+    val a = vm.appearance
+    val highRefreshSupported = supports120Hz()
+    SettingsLabel("Képfrissítés")
+    SettingsGroup {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(selected = a.refreshRate == 60 || !highRefreshSupported, onClick = { vm.customize(a.copy(refreshRate = 60)) }, label = { Text("60 Hz") })
+                FilterChip(selected = a.refreshRate == 120 && highRefreshSupported, onClick = { vm.customize(a.copy(refreshRate = 120)) },
+                    enabled = highRefreshSupported, label = { Text("120 Hz") })
+            }
+            SettingsHint(if (highRefreshSupported) "Az Android energiatakarékossága felülírhatja." else "Ez a kijelző nem kínál 120 Hz-et.")
+        }
+    }
+    SettingsGroup {
+        SettingToggle("Rezgés lapváltáskor", a.haptics) { vm.customize(a.copy(haptics = it)) }
+    }
+}
+
+@Composable
+private fun AboutSettings(vm: GrafitViewModel) {
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    var about by remember { mutableStateOf(false) }
+    SettingsGroup {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Telepített változat: ${vm.updates.version}", style = MaterialTheme.typography.bodyLarge)
+            OutlinedButton(onClick = { vm.updates.check(manual = true) }, enabled = !vm.updates.checking) {
+                Text(if (vm.updates.checking) "Ellenőrzés…" else "GitHub-frissítés keresése")
+            }
+            vm.updates.message?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            SettingsHint("Indításkor egyszer ellenőrizzük a stabil kiadásokat.")
+        }
+    }
+    SettingsGroup {
+        SettingsLink("A Grafitról és a licencről", "Firka-alapok, CC BY-NC-SA 4.0", Icons.Outlined.Info) { about = true }
+    }
+    if (about) AlertDialog(onDismissRequest = { about = false }, title = { Text("Grafit ${BuildConfig.VERSION_NAME}") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text("Natív Android kliens, Kotlin és Jetpack Compose alapokon.\n\nA KRÉTA-integráció és a navigáció a QwIT Development és közreműködői Firka projektjének adaptációja.\n\nCC BY-NC-SA 4.0 · Nem kereskedelmi felhasználás.\ngithub.com/QwIT-Development/firka\n\nA Grafit független alkalmazás.")
+                TextButton(onClick = { uriHandler.openUri("https://grafit.kodiweb.hu/") }, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Outlined.OpenInNew, null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text("grafit.kodiweb.hu")
+                }
+                Text("Made By Kodi ❤️", Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+            }
+        },
+        confirmButton = { TextButton(onClick = { about = false }) { Text("Rendben") } })
+}
+
+// Shared building blocks so every settings page looks and behaves the same.
+
+@Composable
+internal fun SettingsGroup(content: @Composable ColumnScope.() -> Unit) {
+    Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+        Column(Modifier.padding(vertical = 4.dp), content = content)
+    }
+}
+
+@Composable
+internal fun SettingsLabel(text: String) {
+    Text(text, Modifier.padding(start = 8.dp, top = 4.dp), style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+}
+
+@Composable
+internal fun SettingsHint(text: String) {
+    Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+internal fun SettingToggle(title: String, checked: Boolean, subtitle: String? = null, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth().alpha(if (enabled) 1f else .38f).padding(start = 16.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        FirkaSwitch(label = title, checked = checked, onCheckedChange = { if (enabled) onChange(it) })
+    }
+}
+
+@Composable
+internal fun SettingsLink(title: String, subtitle: String?, icon: ImageVector, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Box(Modifier.size(40.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape), contentAlignment = Alignment.Center) {
+            Icon(icon, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onPrimaryContainer)
+        }
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Icon(Icons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+internal fun ChoiceChips(options: List<Pair<String, String>>, selected: String, change: (String) -> Unit) {
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        options.forEach { (value, label) -> FilterChip(selected == value, { change(value) }, label = { Text(label) }) }
+    }
+}

@@ -27,23 +27,7 @@ internal fun AppearanceOptions(vm: GrafitViewModel) {
     var resetColors by rememberSaveable { mutableStateOf(false) }
     var reset by rememberSaveable { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        HorizontalDivider()
-        Text("Az egész alkalmazás megjelenése", style = MaterialTheme.typography.titleLarge)
-        Text("A színek, betűk és kártyastílusok minden natív képernyőre és menüre érvényesek.", style = MaterialTheme.typography.bodySmall)
-        AppearanceToggle("Pill alakú felső eszköztár", a.pillToolbar) { vm.customize(a.copy(pillToolbar = it)) }
-        AppearanceToggle("Lebegő, pill alakú alsó sáv", a.pillNavigation) { vm.customize(a.copy(pillNavigation = it)) }
-        AppearanceToggle("Navigációs feliratok mindig", a.navigationLabels) { vm.customize(a.copy(navigationLabels = it)) }
-        Text("Kártyák stílusa", style = MaterialTheme.typography.titleMedium)
-        Choices(listOf("filled" to "Kitöltött", "outlined" to "Körvonalas", "elevated" to "Árnyékos"), a.cardStyle) { vm.customize(a.copy(cardStyle = it)) }
-        Text("Betűméret · ${(a.textScale * 100).toInt()}%", style = MaterialTheme.typography.titleMedium)
-        Slider(a.textScale, { vm.customize(a.copy(textScale = it)) }, valueRange = .85f..1.3f, steps = 8)
-        Text("A rendszer akadálymentesítési betűmérete továbbra is érvényes.", style = MaterialTheme.typography.bodySmall)
-        Choices(listOf("sans" to "Letisztult", "serif" to "Talpas", "mono" to "Monospace"), a.fontFamily) { vm.customize(a.copy(fontFamily = it)) }
-        AppearanceToggle("Tiszta fekete sötét háttér", a.pureBlack) { vm.customize(a.copy(pureBlack = it)) }
-        AppearanceToggle("Rezgés lapváltáskor", a.haptics) { vm.customize(a.copy(haptics = it)) }
-        HorizontalDivider()
-        Text("Saját színek és jegyszínek", style = MaterialTheme.typography.titleLarge)
-        Text("A saját színek a Material You és a kiválasztott paletta színeit felülírják. A jegyszínek minden jegykártyán érvényesek.", style = MaterialTheme.typography.bodySmall)
+        SettingsHint("A saját színek felülírják a Material You és a paletta színeit. A jegyszínek minden jegykártyán érvényesek.")
         val basic = listOf("primary" to "Elsődleges szín", "secondary" to "Másodlagos szín", "tertiary" to "Harmadlagos szín",
             "background" to "Háttér", "surface" to "Felületek", "card" to "Kártyák háttere") + (1..5).map { "grade-$it" to "$it-es jegyek színe" }
         val tokens = ThemeCss.parse(a.customCss)
@@ -62,13 +46,7 @@ internal fun AppearanceOptions(vm: GrafitViewModel) {
         }
         TextButton(onClick = { allColors = !allColors }) { Text(if (allColors) "Kevesebb színszerep" else "Összes színszerep") }
         OutlinedButton(onClick = { cssEditor = true }, modifier = Modifier.fillMaxWidth()) { Text("Egyéni CSS-téma szerkesztése") }
-        Text("Támogatott: --grafit- CSS-változók egy :root blokkban. Színek: #RGB vagy #RRGGBB; méretek: natív képernyőegységek. Webes szelektorok, külső stíluslapok és tetszőleges böngészős CSS nem használható.", style = MaterialTheme.typography.bodySmall)
-        HorizontalDivider()
-        Text("Kezdőlap elemei", style = MaterialTheme.typography.titleLarge)
-        AppearanceToggle("Tanulmányi összesítő", a.homeMetrics) { vm.customize(a.copy(homeMetrics = it)) }
-        AppearanceToggle("Legutóbbi jegyek", a.homeGrades) { vm.customize(a.copy(homeGrades = it)) }
-        AppearanceToggle("Teendők és hírek", a.homeTasks) { vm.customize(a.copy(homeTasks = it)) }
-        AppearanceToggle("Mai órarend", a.homeTimetable) { vm.customize(a.copy(homeTimetable = it)) }
+        SettingsHint("--grafit- CSS-változók egy :root blokkban.")
         TextButton(onClick = { reset = true }) { Text("Megjelenés alaphelyzetbe állítása") }
     }
     colorEditor?.let { role ->
@@ -116,19 +94,6 @@ internal fun AppearanceOptions(vm: GrafitViewModel) {
         dismissButton = { TextButton(onClick = { reset = false }) { Text("Mégse") } })
 }
 
-@Composable
-private fun AppearanceToggle(label: String, checked: Boolean, change: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.weight(1f).padding(end = 12.dp))
-        FirkaSwitch(label, checked, change)
-    }
-}
-@Composable
-private fun Choices(options: List<Pair<String, String>>, selected: String, change: (String) -> Unit) {
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        options.forEach { (value, label) -> FilterChip(selected == value, { change(value) }, label = { Text(label) }) }
-    }
-}
 @Composable
 private fun roleDefault(role: String): Color {
     val c = MaterialTheme.colorScheme

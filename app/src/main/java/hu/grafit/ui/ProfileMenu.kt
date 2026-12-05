@@ -76,6 +76,7 @@ internal fun ProfileMenu(vm: GrafitViewModel, onDismiss: () -> Unit, onSettings:
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
     val scope = rememberCoroutineScope()
     var name by rememberSaveable(vm.profile.displayName) { mutableStateOf(vm.profile.displayName) }
+    var editingName by rememberSaveable { mutableStateOf(false) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) vm.updateProfilePhoto(uri)
     }
@@ -86,7 +87,12 @@ internal fun ProfileMenu(vm: GrafitViewModel, onDismiss: () -> Unit, onSettings:
             .padding(horizontal = 24.dp).padding(bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             ProfileAvatar(vm.profile, vm.displayName, 88.dp)
             Spacer(Modifier.height(16.dp))
-            Text(vm.displayName, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(vm.displayName, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+                if (!editingName) IconButton(onClick = { editingName = true }, enabled = !vm.profileBusy) {
+                    Icon(Icons.Outlined.Edit, "Név szerkesztése", Modifier.size(20.dp))
+                }
+            }
             Text(if (vm.demo) "Bemutató profil" else vm.data?.school.orEmpty(),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(Modifier.padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -98,16 +104,18 @@ internal fun ProfileMenu(vm: GrafitViewModel, onDismiss: () -> Unit, onSettings:
                     Icon(Icons.Outlined.DeleteOutline, "Profilkép eltávolítása")
                 }
             }
-            OutlinedTextField(value = name, onValueChange = { if (it.length <= 60) name = it },
-                modifier = Modifier.fillMaxWidth(), label = { Text("Megjelenített név") }, enabled = !vm.profileBusy,
-                placeholder = { Text(vm.data?.student ?: "A neved") }, singleLine = true,
-                supportingText = {
-                    val status = if (name.trim() == vm.profile.displayName) "Helyben mentve" else "Nem mentett módosítás"
-                    Text("$status · ${name.length}/60")
-                })
-            Button(onClick = { vm.saveProfileName(name) }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                enabled = !vm.profileBusy && name.trim() != vm.profile.displayName) {
-                Text("Név mentése")
+            if (editingName) {
+                OutlinedTextField(value = name, onValueChange = { if (it.length <= 60) name = it },
+                    modifier = Modifier.fillMaxWidth(), label = { Text("Megjelenített név") }, enabled = !vm.profileBusy,
+                    placeholder = { Text(vm.data?.student ?: "A neved") }, singleLine = true,
+                    supportingText = {
+                        val status = if (name.trim() == vm.profile.displayName) "Helyben mentve" else "Nem mentett módosítás"
+                        Text("$status · ${name.length}/60")
+                    })
+                Button(onClick = { vm.saveProfileName(name); editingName = false }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    enabled = !vm.profileBusy && name.trim() != vm.profile.displayName) {
+                    Text("Név mentése")
+                }
             }
             if (vm.profileBusy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 12.dp))
             vm.profileError?.let { Text(it, Modifier.padding(top = 12.dp), color = MaterialTheme.colorScheme.error) }
@@ -115,7 +123,7 @@ internal fun ProfileMenu(vm: GrafitViewModel, onDismiss: () -> Unit, onSettings:
             ProfileMenuAction("Eszközök / Egyéb", "Tanulási terv, statisztikák, naptár és további eszközök", Icons.Outlined.Dashboard) {
                 scope.launchAfterHiding(sheetState, onDismiss, onTools)
             }
-            ProfileMenuAction("Beállítások", "Megjelenés, animációk és képfrissítés", Icons.Outlined.Tune) {
+            ProfileMenuAction("Beállítások", "Megjelenés, értesítések, karácsonyi mód", Icons.Outlined.Tune) {
                 scope.launchAfterHiding(sheetState, onDismiss, onSettings)
             }
             ProfileMenuAction(if (vm.demo) "Kilépés a bemutatóból" else "Kijelentkezés", null,

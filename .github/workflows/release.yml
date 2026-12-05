@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Version tag to build and publish (for example v3.1.0); created on the selected branch if missing
+        description: Version tag to build and publish (for example v3.2.0); created on the selected branch if missing
         required: true
-        default: v3.1.0
+        default: v3.2.0
       draft:
         description: Create the GitHub Release as a draft (not visible to users or the in-app update check)
         type: boolean

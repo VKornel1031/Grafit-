@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import hu.grafit.MainActivity
 import hu.grafit.data.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -398,7 +399,7 @@ private fun LessonDetailScreen(vm: GrafitViewModel, lesson: Lesson, onBack: () -
     val absences = remember(data, lesson) { data?.absences.orEmpty().count { it.subject == lesson.subject } }
     var opened by remember { mutableStateOf<SchoolTask?>(null) }
     var editor by remember { mutableStateOf<StudyEntry?>(null) }
-    fun openRoom() = context.startActivity(Intent(context, hu.grafit.MainActivity::class.java)
+    fun openRoom() = context.startActivity(Intent(context, MainActivity::class.java)
         .putExtra("tool", "rooms").putExtra("room", lesson.room)
         .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP))
     DetailScaffold("Tanóra", onBack, if (lesson.room.isNotBlank()) Triple(Icons.Outlined.Place, "Terem a térképen", ::openRoom) else null,

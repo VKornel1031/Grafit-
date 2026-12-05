@@ -25,7 +25,8 @@ class GrafitFlowTest {
         compose.onNode(hasScrollAction() and hasAnyDescendant(hasText("Beállítások")))
             .performTouchInput { swipeUp() }
         compose.onNodeWithText("Beállítások").performScrollTo().performClick()
-        compose.onNodeWithText("Legyen a tiéd.").assertIsDisplayed()
+        compose.onNodeWithText("Beállítás keresése").assertIsDisplayed()
+        compose.onNodeWithText("Megjelenés").performClick()
         compose.onNodeWithText("Sötét").performClick()
         compose.onNodeWithText("Sötét").assertIsSelected()
     }
@@ -41,6 +42,7 @@ class GrafitFlowTest {
             compose.onNodeWithContentDescription("Profil megnyitása").performClick()
             compose.onNode(hasScrollAction() and hasAnyDescendant(hasText("Beállítások")))
                 .performTouchInput { swipeUp() }
+            compose.onNodeWithContentDescription("Név szerkesztése").performClick()
             compose.onNodeWithText("Megjelenített név").performTextReplacement("Teszt Elek")
             compose.onNodeWithText("Név mentése").performScrollTo().performClick()
             compose.waitUntil(timeoutMillis = 15_000) { !vm.busy && vm.profile.displayName == "Teszt Elek" }

@@ -33,6 +33,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -63,7 +64,7 @@ import java.util.Locale
 private val hu = Locale.forLanguageTag("hu-HU")
 private val dateFormat = DateTimeFormatter.ofPattern("MMMM d., EEEE", hu)
 private val timeFormat = DateTimeFormatter.ofPattern("HH:mm")
-private val seeds = listOf(Color(0xFF506A53), Color(0xFF51658F), Color(0xFF80547C), Color(0xFF99613D), Color(0xFF5F6368), Color(0xFF006C67), Color(0xFF8E4A5E))
+internal val seeds = listOf(Color(0xFF506A53), Color(0xFF51658F), Color(0xFF80547C), Color(0xFF99613D), Color(0xFF5F6368), Color(0xFF006C67), Color(0xFF8E4A5E))
 private enum class Page(val title: String, val icon: ImageVector) {
     Home("Kezdőlap", Icons.Outlined.Home), Timetable("Órarend", Icons.Outlined.CalendarMonth),
     Grades("Jegyek", Icons.Outlined.School), Absences("Hiányzások", Icons.Outlined.EventBusy)
@@ -75,7 +76,7 @@ fun GrafitApp(vm: GrafitViewModel) {
     ApplyRefreshRate(a.refreshRate)
     val context = LocalContext.current
     val dark = a.mode == "dark" || (a.mode == "system" && isSystemInDarkTheme())
-    val baseColors = if (a.dynamic && Build.VERSION.SDK_INT >= 31) {
+    val baseColors = if (a.christmas) christmasColors(dark) else if (a.dynamic && Build.VERSION.SDK_INT >= 31) {
         if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     } else if (dark) darkColorScheme(primary = lerp(seeds[a.color], Color.White, .45f), primaryContainer = seeds[a.color].copy(alpha = .35f),
         background = Color(0xFF111510), surface = Color(0xFF111510))
@@ -88,7 +89,10 @@ fun GrafitApp(vm: GrafitViewModel) {
     CompositionLocalProvider(LocalAppearance provides a, LocalThemeTokens provides tokens) {
     MaterialTheme(colorScheme = colors, typography = remember(a.textScale, a.fontFamily) { customTypography(a) }, shapes = Shapes(medium = RoundedCornerShape(a.radius.dp),
         large = RoundedCornerShape(a.radius.dp), extraLarge = RoundedCornerShape((a.radius + 8).dp))) {
-        Surface(Modifier.fillMaxSize()) { AppContent(vm) }
+        Box(Modifier.fillMaxSize()) {
+            Surface(Modifier.fillMaxSize()) { AppContent(vm) }
+            if (a.christmas && a.snow) Snowfall(dark)
+        }
         UpdatePrompt(vm.updates)
     }
     }
@@ -115,6 +119,8 @@ private fun AppContent(vm: GrafitViewModel) {
         scope.launch { pager.animateScrollToPage(target.ordinal, animationSpec = tween(FirkaMotion.tabMillis, easing = FirkaMotion.easeInOut)) }
     }
     var settings by rememberSaveable { mutableStateOf(false) }
+    var settingsPage by rememberSaveable { mutableStateOf<SettingsPage?>(null) }
+    var tool by rememberSaveable { mutableStateOf<String?>(null) }
     var login by rememberSaveable { mutableStateOf(false) }
     var profileMenu by rememberSaveable { mutableStateOf(false) }
     var logoutDialog by remember { mutableStateOf(false) }
@@ -140,10 +146,13 @@ private fun AppContent(vm: GrafitViewModel) {
     }
     fun goBack() {
         when {
+            settings && (settingsPage == SettingsPage.Cards || settingsPage == SettingsPage.Advanced) -> settingsPage = SettingsPage.Appearance
+            settings && settingsPage != null -> settingsPage = null
             settings -> settings = false
             login -> login = false
             simulator -> simulator = false
             subject != null -> subject = null
+            tools && tool != null -> tool = null
             tools -> tools = false
             else -> navigate(Page.Home)
         }
@@ -162,13 +171,21 @@ private fun AppContent(vm: GrafitViewModel) {
                 color = if (pill) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surface,
                 shadowElevation = if (pill) 2.dp else 0.dp) {
             TopAppBar(windowInsets = if (pill) WindowInsets(0, 0, 0, 0) else TopAppBarDefaults.windowInsets,
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent), title = { Text(if (settings) "Megjelenés" else if (login) "KRÉTA bejelentkezés" else if (simulator) "Mi lenne, ha?" else if (subject != null) "Tantárgy" else if (tools) "Eszközök / Egyéb" else "grafit",
-                fontWeight = FontWeight.SemiBold) }, navigationIcon = {
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent), title = {
+                    val title = if (settings) settingsPage?.title ?: "Beállítások" else if (login) "KRÉTA bejelentkezés" else if (simulator) "Mi lenne, ha?"
+                        else if (subject != null) "Tantárgy" else if (tools) tool?.let { toolTitle(it) } ?: "Eszközök" else "grafit"
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(title, fontWeight = FontWeight.SemiBold)
+                        if (title == "grafit" && vm.appearance.christmas) {
+                            Spacer(Modifier.width(8.dp))
+                            Icon(Icons.Outlined.AcUnit, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                }, navigationIcon = {
                 if (settings || login || tools || simulator || subject != null) IconButton(onClick = { goBack() }) {
                     Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Vissza") }
             }, actions = {
                 if (active && !settings && !login) {
-                    IconButton(onClick = vm::reload, enabled = !vm.busy) { Icon(Icons.Outlined.Refresh, "Frissítés") }
                     ProfileBubble(vm, profileMenu, onClick = { profileMenu = true })
                 }
             })
@@ -216,16 +233,17 @@ private fun AppContent(vm: GrafitViewModel) {
                     }) { (currentRoute, currentSubject) ->
                     when (currentRoute) {
                         "welcome" -> Welcome(vm, onLogin = { openLogin() })
-                        "settings" -> Settings(vm, onLogout = { logoutDialog = true })
+                        "settings" -> Settings(vm, settingsPage, onPage = { settingsPage = it })
                         "simulator" -> SimulatorScreen(vm, initialSubject = simulatorSubject)
                         "subject" -> SubjectScreen(vm, currentSubject.orEmpty(), onSimulator = {
                             simulatorSubject = currentSubject; simulator = true
                         })
-                        "tools" -> ToolsScreen(vm, onAddAccount = { openLogin() })
+                        "tools" -> ToolsScreen(vm, tool, onTool = { tool = it }, onAddAccount = { openLogin() })
                         else -> Column(Modifier.fillMaxSize()) {
                             if (vm.demo) Text("Bemutató mód · mintaadatok", Modifier.fillMaxWidth()
                                 .background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 20.dp, vertical = 8.dp),
                                 style = MaterialTheme.typography.labelMedium)
+                            PullToRefreshBox(isRefreshing = vm.busy, onRefresh = { if (!vm.busy) vm.reload() }, modifier = Modifier.fillMaxSize()) {
                             HorizontalPager(state = pager, modifier = Modifier.fillMaxSize(), key = { it }) { index ->
                                 when (Page.entries[index]) {
                                     Page.Home -> Home(vm, { navigate(Page.Timetable) }, { navigate(Page.Grades) }, bottomInset)
@@ -234,6 +252,7 @@ private fun AppContent(vm: GrafitViewModel) {
                                         onSimulator = { simulatorSubject = null; simulator = true }, onSubject = { subject = it })
                                     Page.Absences -> Absences(vm, bottomInset)
                                 }
+                            }
                             }
                         }
                     }
@@ -255,7 +274,7 @@ private fun AppContent(vm: GrafitViewModel) {
         }
     }
     if (profileMenu && active) ProfileMenu(vm, onDismiss = { profileMenu = false },
-        onSettings = { settings = true }, onTools = { simulator = false; subject = null; tools = true }, onLogout = { logoutDialog = true })
+        onSettings = { settingsPage = null; settings = true }, onTools = { simulator = false; subject = null; tool = null; tools = true }, onLogout = { logoutDialog = true })
     if (logoutDialog) AlertDialog(onDismissRequest = { logoutDialog = false }, title = { Text("Kijelentkezés?") },
         text = { Text("A mentett munkamenet és az iskolai adatok törlődnek erről az eszközről.") },
         confirmButton = { TextButton(onClick = { vm.logout(); settings = false; logoutDialog = false }) { Text("Kijelentkezés") } },
@@ -284,6 +303,7 @@ private fun Empty(message: String) {
 private fun Home(vm: GrafitViewModel, timetable: () -> Unit, grades: () -> Unit, bottomInset: Dp) {
     val data = vm.data
     var selectedMessage by remember { mutableStateOf<SchoolTask?>(null) }
+    var allTasks by rememberSaveable { mutableStateOf(false) }
     val now by produceState(LocalDateTime.now(schoolZone)) {
         while (true) {
             value = LocalDateTime.now(schoolZone)
@@ -296,13 +316,17 @@ private fun Home(vm: GrafitViewModel, timetable: () -> Unit, grades: () -> Unit,
     val next = day.next
     val recent = remember(data?.grades) { data?.grades.orEmpty().sortedByDescending { it.date }.take(3) }
     val tasks = remember(data?.tasks) { data?.tasks.orEmpty().sortedByDescending { it.date } }
+    val upcoming = remember(data?.tasks, dayDate) { data?.tasks.orEmpty().count { it.date.take(10) >= dayDate.toString() } }
+    val shownTasks = if (allTasks) tasks else tasks.take(3)
     FirkaLoadedContent(loaded = data != null) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, top = 20.dp, end = 20.dp, bottom = 20.dp + bottomInset), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
             Heading("Szia, ${vm.profile.displayName.ifBlank { vm.displayName.substringAfterLast(' ') }}!", today().format(dateFormat).replaceFirstChar { it.uppercase(hu) })
-            if (!data?.school.isNullOrBlank()) Text(data!!.school, style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val syncLabel = if (data == null || data.syncedAt == 0L) "Első szinkronizálás folyamatban…"
+                else "Frissítve " + java.time.Instant.ofEpochMilli(data.syncedAt).atZone(schoolZone).format(DateTimeFormatter.ofPattern("MM. dd. HH:mm")) + " · húzd le a frissítéshez"
+            Text(syncLabel, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        if (vm.appearance.christmas) item { ChristmasBanner(dayDate) }
         item {
             GrafitCard(color = MaterialTheme.colorScheme.primaryContainer, onClick = timetable) {
                 Column(Modifier.fillMaxWidth().background(Brush.linearGradient(listOf(
@@ -336,9 +360,10 @@ private fun Home(vm: GrafitViewModel, timetable: () -> Unit, grades: () -> Unit,
             }
         }
         if (vm.appearance.homeMetrics) item {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Metric("Tanulmányi átlag", if (vm.appearance.hideGrades) "••" else average(data?.grades.orEmpty())?.let { "%.2f".format(hu, it) } ?: "—", Modifier.weight(1f))
-                Metric("Mai tanórák", "${day.lessons.size}", Modifier.weight(1f))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Metric("Átlag", if (vm.appearance.hideGrades) "••" else average(data?.grades.orEmpty())?.let { "%.2f".format(hu, it) } ?: "—", Modifier.weight(1f))
+                Metric("Mai óra", "${day.lessons.size}", Modifier.weight(1f))
+                Metric("Teendő", "${upcoming}", Modifier.weight(1f))
             }
         }
         if (vm.appearance.homeGrades) {
@@ -347,9 +372,9 @@ private fun Home(vm: GrafitViewModel, timetable: () -> Unit, grades: () -> Unit,
         items(recent) { GradeRow(it, vm.appearance) }
         }
         if (vm.appearance.homeTasks) {
-        item { Section("Teendők és hírek") }
+        item { Section("Teendők és hírek", if (tasks.size > 3) (if (allTasks) "Kevesebb" else "Mind (${tasks.size})") else null) { allTasks = !allTasks } }
         if (tasks.isEmpty()) item { Empty("Nincs megjeleníthető teendő vagy hír.") }
-        items(tasks) { task ->
+        items(shownTasks) { task ->
             GrafitCard(onClick = { selectedMessage = task }) {
                 Column(Modifier.fillMaxWidth().padding(20.dp)) {
                     Text("${task.kind} · ${task.date}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
@@ -366,12 +391,6 @@ private fun Home(vm: GrafitViewModel, timetable: () -> Unit, grades: () -> Unit,
         val lessons = dailyLessons
         if (lessons.isEmpty()) item { Empty("Erre a napra nincs tanóra.") }
         items(lessons) { LessonRow(it, vm.appearance, vm.data?.tasks.orEmpty()) }
-        }
-        item {
-            val syncLabel = if (data == null || data.syncedAt == 0L) "Első szinkronizálás folyamatban…"
-                else "Utolsó frissítés · ${java.time.Instant.ofEpochMilli(data.syncedAt).atZone(schoolZone).format(DateTimeFormatter.ofPattern("MM. dd. HH:mm"))}"
-            Text(listOfNotNull(data?.school, syncLabel).joinToString("\n"),
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
     }
@@ -451,8 +470,9 @@ private fun Timetable(vm: GrafitViewModel, bottomInset: Dp) {
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             val monday = date.minusDays((date.dayOfWeek.value - 1).toLong())
-            (0L..6L).forEach { offset ->
-                val day = monday.plusDays(offset)
+            val lessonDays = vm.data?.lessons.orEmpty().map { it.start.toLocalDate() }.toSet()
+            // Weekends only take room when they have lessons or are the selected day.
+            (0L..6L).map { monday.plusDays(it) }.filter { it.dayOfWeek.value <= 5 || it == date || it in lessonDays }.forEach { day ->
                 val selected = day == date
                 Surface(onClick = { if (!vm.busy) vm.selectDate(day) }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(18.dp),
                     color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface) {
@@ -488,8 +508,29 @@ private fun Grades(vm: GrafitViewModel, listState: LazyListState, bottomInset: D
     val scholarship = technikumScholarshipEstimate(yearly)
     val hidden = vm.appearance.hideGrades
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    var scholarshipInfo by remember { mutableStateOf(false) }
+    if (scholarshipInfo) AlertDialog(onDismissRequest = { scholarshipInfo = false }, title = { Text("Átlag és ösztöndíj") },
+        text = { Text("Az éves átlag az elérhető, súlyozott tantárgyi átlagok számtani átlaga, nem a bizonyítvány átlaga. " +
+            "Az ösztöndíj a jelenlegi átlag alapján becsült összeg a technikumi szakirányú oktatásra. " +
+            "A hivatalos összeg az előző tanév év végi osztályzataitól és a jogosultságtól függ. " +
+            "Ágazati alapoktatásban jogosultság esetén havi 8 000 Ft jár. " +
+            "Hiányzó vagy 2,00 alatti átlagnál nem adunk becslést.") },
+        confirmButton = { TextButton(onClick = { scholarshipInfo = false }) { Text("Rendben") } },
+        dismissButton = { TextButton(onClick = { uriHandler.openUri("https://szfszc.hu/kepzesek/osztondijak") }) { Text("Szabályok · SZFSZC") } })
     LazyColumn(modifier = Modifier.testTag("subjects"), state = listState, contentPadding = PaddingValues(start = 20.dp, top = 20.dp, end = 20.dp, bottom = 20.dp + bottomInset), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { Heading("Jegyeid", "Tantárgyak és átlagok") }
+        item {
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                GradeSummaryWidget("Éves átlag", if (hidden) "••" else yearly?.let { "%.2f".format(hu, it) } ?: "—",
+                    "Tantárgyi átlagok átlaga", Icons.Outlined.Insights, Modifier.weight(1f).fillMaxHeight())
+                GradeSummaryWidget("Becsült ösztöndíj",
+                    if (hidden) "••" else scholarship?.let { java.text.NumberFormat.getIntegerInstance(hu).format(it) + " Ft" } ?: "—",
+                    "havonta, a mostani átlagod alapján", Icons.Outlined.AccountBalanceWallet, Modifier.weight(1f).fillMaxHeight())
+            }
+            TextButton(onClick = { scholarshipInfo = true }) {
+                Icon(Icons.Outlined.Info, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Hogyan számoljuk?")
+            }
+        }
         item {
             GrafitCard(modifier = Modifier.fillMaxWidth(), onClick = onSimulator) {
                 Row(Modifier.fillMaxWidth().padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -509,37 +550,13 @@ private fun Grades(vm: GrafitViewModel, listState: LazyListState, bottomInset: D
                 GrafitCard(modifier = Modifier.animateItem(), onClick = { onSubject(name) }) {
                     Row(Modifier.fillMaxWidth().padding(if (vm.appearance.compact) 12.dp else 18.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Column(Modifier.weight(1f)) {
-                            Text(name, fontWeight = FontWeight.Medium)
-                            Text("Tantárgy átlag", style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
+                        Text(name, Modifier.weight(1f), fontWeight = FontWeight.Medium)
                         Text(if (hidden) "••" else average(grades)?.let { "%.2f".format(hu, roundedGradeAverage(it)) } ?: "—",
                             style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary)
                         Icon(Icons.Outlined.ChevronRight, "Tantárgy megnyitása")
                     }
                 }
-            }
-        }
-        item {
-            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                GradeSummaryWidget("Éves átlag", if (hidden) "••" else yearly?.let { "%.2f".format(hu, it) } ?: "—",
-                    "Tantárgyi átlagok átlaga", Icons.Outlined.Insights, Modifier.weight(1f).fillMaxHeight())
-                GradeSummaryWidget("Meghatározott ösztöndíj átlag alapján",
-                    if (hidden) "••" else scholarship?.let { java.text.NumberFormat.getIntegerInstance(hu).format(it) + " Ft" } ?: "—",
-                    "Becsült összeg / hó", Icons.Outlined.AccountBalanceWallet, Modifier.weight(1f).fillMaxHeight())
-            }
-        }
-        item {
-            Text("Az éves átlag az elérhető, súlyozott tantárgyi átlagok számtani átlaga, nem a bizonyítvány átlaga. " +
-                "Az ösztöndíj a jelenlegi átlag alapján becsült összeg a technikumi szakirányú oktatásra. " +
-                "A hivatalos összeg az előző tanév év végi osztályzataitól és a jogosultságtól függ. " +
-                "Ágazati alapoktatásban jogosultság esetén havi 8 000 Ft jár. " +
-                "Hiányzó vagy 2,00 alatti átlagnál nem adunk becslést.",
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            TextButton(onClick = { uriHandler.openUri("https://szfszc.hu/kepzesek/osztondijak") }) {
-                Text("Ösztöndíjszabályok · SZFSZC")
             }
         }
     }
@@ -580,112 +597,4 @@ private fun Absences(vm: GrafitViewModel, bottomInset: Dp) {
             }
         }
     }
-}
-
-@Composable
-private fun Toggle(title: String, checked: Boolean, onChange: (Boolean) -> Unit, subtitle: String? = null) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge)
-            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        FirkaSwitch(label = title, checked = checked, onCheckedChange = onChange)
-    }
-}
-@Composable
-private fun Settings(vm: GrafitViewModel, onLogout: () -> Unit) {
-    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-    val a = vm.appearance
-    var about by remember { mutableStateOf(false) }
-    LazyColumn(contentPadding = PaddingValues(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        item { Heading("Legyen a tiéd.", "Személyre szabás") }
-        item {
-            GrafitCard(color = MaterialTheme.colorScheme.primaryContainer) {
-                Column(Modifier.fillMaxWidth().padding(24.dp)) {
-                    Icon(Icons.Outlined.Palette, null)
-                    Spacer(Modifier.height(16.dp))
-                    Text("Egy kicsit nyugodtabb.", style = MaterialTheme.typography.titleLarge)
-                    Text("A változtatások azonnal megjelennek.", Modifier.padding(top = 4.dp))
-                }
-            }
-        }
-        item {
-            Section("Téma")
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("system" to "Rendszer", "light" to "Világos", "dark" to "Sötét").forEach { (mode, label) ->
-                    FilterChip(selected = a.mode == mode, onClick = { vm.customize(a.copy(mode = mode)) }, label = { Text(label) })
-                }
-            }
-            if (Build.VERSION.SDK_INT >= 31) Toggle("Material You", a.dynamic, { vm.customize(a.copy(dynamic = it)) }, "Színek az eszközöd háttérképéből")
-        }
-        item {
-            Text("Kiemelőszín", style = MaterialTheme.typography.titleMedium)
-            Row(Modifier.horizontalScroll(rememberScrollState()).padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                seeds.forEachIndexed { index, color ->
-                    val labels = listOf("Zsálya", "Kék", "Mályva", "Agyag", "Grafit", "Türkiz", "Bordó")
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Surface(onClick = { vm.customize(a.copy(color = index, dynamic = false)) }, shape = CircleShape, color = color,
-                            modifier = Modifier.size(48.dp)) {
-                            Box(contentAlignment = Alignment.Center) {
-                                if (!a.dynamic && a.color == index) Icon(Icons.Outlined.Check, "${labels[index]} kiválasztva", tint = Color.White)
-                            }
-                        }
-                        Text(labels[index], Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelSmall)
-                    }
-                }
-            }
-        }
-        item {
-            Text("Kártyák lekerekítése", style = MaterialTheme.typography.titleMedium)
-            Slider(value = a.radius, onValueChange = { vm.customize(a.copy(radius = it)) }, valueRange = 0f..40f, steps = 9)
-            Toggle("Kompakt kártyák", a.compact, { vm.customize(a.copy(compact = it)) })
-            Toggle("Jegyek elrejtése", a.hideGrades, { vm.customize(a.copy(hideGrades = it)) }, "Érintsd meg a jegyet a felfedéshez")
-        }
-        item { NotificationSettings(vm) }
-        item { AppearanceOptions(vm) }
-        item {
-            Section("Mozgás és képfrissítés")
-            val highRefreshSupported = supports120Hz()
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = a.refreshRate == 60 || !highRefreshSupported, onClick = { vm.customize(a.copy(refreshRate = 60)) }, label = { Text("60 Hz") })
-                FilterChip(selected = a.refreshRate == 120 && highRefreshSupported, onClick = { vm.customize(a.copy(refreshRate = 120)) },
-                    enabled = highRefreshSupported, label = { Text("120 Hz") })
-            }
-            Text(if (highRefreshSupported) "A tényleges képfrissítést az Android és az energiatakarékosság is szabályozza."
-                else "Ez a kijelző jelenleg nem kínál 120 Hz-es módot. A Grafit 60 Hz-et kér.",
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        item {
-            Section("Navigáció")
-            Toggle("Jegyek az alsó sávban", a.showGrades, { vm.customize(a.copy(showGrades = it)) })
-            Toggle("Hiányzások az alsó sávban", a.showAbsences, { vm.customize(a.copy(showAbsences = it)) })
-        }
-        item {
-            Section("Alkalmazásfrissítések")
-            Text("Telepített változat: ${vm.updates.version}")
-            OutlinedButton(onClick = { vm.updates.check(manual = true) }, enabled = !vm.updates.checking) {
-                Text(if (vm.updates.checking) "Ellenőrzés…" else "GitHub-frissítés keresése")
-            }
-            vm.updates.message?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-            Text("Indításkor egyszer ellenőrizzük a stabil GitHub-kiadásokat. A letöltési oldalt a böngésződ nyitja meg.", style = MaterialTheme.typography.bodySmall)
-        }
-        item {
-            HorizontalDivider()
-            TextButton(onClick = { about = true }) { Icon(Icons.Outlined.Info, null); Spacer(Modifier.width(10.dp)); Text("A Grafitról és a licencről") }
-            TextButton(onClick = onLogout, enabled = !vm.busy && !vm.profileBusy) { Icon(Icons.AutoMirrored.Outlined.Logout, null); Spacer(Modifier.width(10.dp)); Text(if (vm.demo) "Kilépés a bemutatóból" else "Kijelentkezés") }
-        }
-    }
-    if (about) AlertDialog(onDismissRequest = { about = false }, title = { Text("Grafit ${BuildConfig.VERSION_NAME}") },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text("Natív Android kliens, Kotlin és Jetpack Compose alapokon.\n\nA KRÉTA-integráció és a navigáció a QwIT Development és közreműködői Firka projektjének adaptációja.\n\nCC BY-NC-SA 4.0 · Nem kereskedelmi felhasználás.\ngithub.com/QwIT-Development/firka\n\nA Grafit független alkalmazás.")
-                TextButton(onClick = { uriHandler.openUri("https://grafit.kodiweb.hu/") }, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Outlined.OpenInNew, null, Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text("grafit.kodiweb.hu")
-                }
-                Text("Made By Kodi ❤️", Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            }
-        },
-        confirmButton = { TextButton(onClick = { about = false }) { Text("Rendben") } })
 }

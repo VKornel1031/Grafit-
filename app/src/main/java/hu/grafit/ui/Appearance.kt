@@ -9,7 +9,8 @@ data class Appearance(val mode: String = "system", val color: Int = 0, val dynam
     val cardStyle: String = "outlined", val textScale: Float = 1f, val fontFamily: String = "sans",
     val pureBlack: Boolean = false, val haptics: Boolean = true,
     val homeMetrics: Boolean = true, val homeGrades: Boolean = true, val homeTasks: Boolean = true,
-    val homeTimetable: Boolean = true, val customCss: String = "") {
+    val homeTimetable: Boolean = true, val customCss: String = "",
+    val christmas: Boolean = false, val snow: Boolean = true) {
 
     fun resolveCss(): Appearance {
         val tokens = ThemeCss.parse(customCss)
@@ -39,7 +40,8 @@ data class Appearance(val mode: String = "system", val color: Int = 0, val dynam
         .put("pillNavigation", pillNavigation).put("navigationLabels", navigationLabels).put("cardStyle", cardStyle)
         .put("textScale", textScale).put("fontFamily", fontFamily).put("pureBlack", pureBlack).put("haptics", haptics)
         .put("homeMetrics", homeMetrics).put("homeGrades", homeGrades).put("homeTasks", homeTasks)
-        .put("homeTimetable", homeTimetable).put("customCss", customCss).toString()
+        .put("homeTimetable", homeTimetable).put("customCss", customCss)
+        .put("christmas", christmas).put("snow", snow).toString()
 
     companion object {
         fun parse(j: JSONObject): Appearance = Appearance(
@@ -57,6 +59,7 @@ data class Appearance(val mode: String = "system", val color: Int = 0, val dynam
             pureBlack = j.optBoolean("pureBlack"), haptics = j.optBoolean("haptics", true),
             homeMetrics = j.optBoolean("homeMetrics", true), homeGrades = j.optBoolean("homeGrades", true),
             homeTasks = j.optBoolean("homeTasks", true), homeTimetable = j.optBoolean("homeTimetable", true),
-            customCss = j.optString("customCss", "").takeIf { runCatching { ThemeCss.parse(it) }.isSuccess } ?: "")
+            customCss = j.optString("customCss", "").takeIf { runCatching { ThemeCss.parse(it) }.isSuccess } ?: "",
+            christmas = j.optBoolean("christmas"), snow = j.optBoolean("snow", true))
     }
 }

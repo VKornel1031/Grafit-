@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -31,14 +33,22 @@ private val toolTitles = linkedMapOf("simulator" to "Mi lenne, ha?", "planner" t
     "recap" to "A hónapod", "changes" to "Órarend-változások", "catchup" to "Hiányoztam",
     "workload" to "Terheléstérkép", "excuses" to "Igazoláskövető", "rooms" to "Teremkereső")
 private fun plain(value: String) = android.text.Html.fromHtml(value, android.text.Html.FROM_HTML_MODE_COMPACT).toString().trim()
+internal fun toolTitle(key: String): String? = toolTitles[key]
+
+private val toolIcons = mapOf("planner" to Icons.Outlined.Checklist, "prep" to Icons.Outlined.MenuBook, "catchup" to Icons.Outlined.History,
+    "search" to Icons.Outlined.Search, "stats" to Icons.Outlined.BarChart, "excuses" to Icons.Outlined.Description,
+    "calendar" to Icons.Outlined.CalendarMonth, "changes" to Icons.Outlined.SwapHoriz, "workload" to Icons.Outlined.Equalizer,
+    "rooms" to Icons.Outlined.Place, "accounts" to Icons.Outlined.Group, "widgets" to Icons.Outlined.Widgets)
+private val toolGroups = listOf("Tanulás" to listOf("planner", "prep", "catchup", "search"),
+    "Jegyek és hiányzás" to listOf("stats", "excuses"),
+    "Naptár és órarend" to listOf("calendar", "changes", "workload", "rooms"),
+    "Egyéb" to listOf("accounts", "widgets"))
+
 @Composable
-internal fun ToolsScreen(vm: GrafitViewModel, onAddAccount: () -> Unit) {
-    var tool by rememberSaveable { mutableStateOf<String?>(null) }
+internal fun ToolsScreen(vm: GrafitViewModel, tool: String?, onTool: (String?) -> Unit, onAddAccount: () -> Unit) {
     val activity = androidx.activity.compose.LocalActivity.current
-    LaunchedEffect(Unit) { activity?.intent?.getStringExtra("tool")?.takeIf { it in toolTitles }?.let { tool = it; activity.intent.removeExtra("tool") } }
-    BackHandler(tool != null) { tool = null }
+    LaunchedEffect(Unit) { activity?.intent?.getStringExtra("tool")?.takeIf { it in toolTitles }?.let { onTool(it); activity.intent.removeExtra("tool") } }
     Column(Modifier.fillMaxSize()) {
-        if (tool != null) TextButton(onClick = { tool = null }, modifier = Modifier.padding(horizontal = 12.dp)) { Text("‹ Eszközök · ${toolTitles[tool]}") }
         vm.toolsMessage?.let { Text(it, Modifier.padding(horizontal = 20.dp, vertical = 6.dp), style = MaterialTheme.typography.bodySmall) }
         when (tool) {
             "simulator" -> SimulatorScreen(vm)
@@ -55,17 +65,46 @@ internal fun ToolsScreen(vm: GrafitViewModel, onAddAccount: () -> Unit) {
             "workload" -> WorkloadScreen(vm)
             "excuses" -> ExcusesScreen(vm)
             "rooms" -> RoomFinderScreen(vm)
-            else -> LazyColumn(modifier = Modifier.testTag("toolHub"), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                item { Text("A te iskolai eszköztárad", style = MaterialTheme.typography.headlineSmall) }
-                val descriptions = listOf("Próbajegyek, célátlag és ösztöndíj", "Saját feladatok, tanulási blokkok és emlékeztetők", "Havi trendek, tantárgyak és hiányzások",
-                    "Órák, határidők, saját események és Google Naptár", "Titkosított, külön tárolt KRÉTA-fiókok", "Keresés az összes mentett iskolai adatban", "Jegyzetek, tananyag és felkészülési lista", "Android-kezdőképernyős widgetek",
-                    "Animált havi történet, előzetes és visszanézhető összefoglalók", "Terem-, tanár-, időpont- és óraváltozások",
-                    "Kimaradt tananyag, feladatok és pótlási lista", "Két hét terhelése és határidői egy helyen",
-                    "Saját határidők, jegyzetek és titkosított igazolásmellékletek", "Saját alaprajzok és megjelölt tantermek")
-                items(toolTitles.entries.filter { it.key != "simulator" }.sortedBy { if (it.key == "recap") 0 else 1 }) { entry -> GrafitCard(modifier = Modifier.fillMaxWidth(), onClick = { tool = entry.key }) {
-                    Column(Modifier.padding(20.dp)) { Text(entry.value, style = MaterialTheme.typography.titleMedium); Text(descriptions[toolTitles.keys.indexOf(entry.key)], style = MaterialTheme.typography.bodySmall) }
-                } }
+            else -> LazyColumn(modifier = Modifier.testTag("toolHub"), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                item { Text("A te iskolai eszköztárad", Modifier.padding(start = 4.dp, bottom = 4.dp), style = MaterialTheme.typography.headlineSmall) }
+                item {
+                    GrafitCard(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.primaryContainer, onClick = { onTool("recap") }) {
+                        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Havi összefoglaló", style = MaterialTheme.typography.labelMedium)
+                                Text(toolTitles.getValue("recap"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                            }
+                            Icon(Icons.Outlined.ChevronRight, null)
+                        }
+                    }
+                }
+                toolGroups.forEach { (group, keys) ->
+                    item(key = "group:$group") {
+                        Text(group, Modifier.padding(start = 4.dp, top = 8.dp), style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                    }
+                    keys.chunked(3).forEachIndexed { row, chunk ->
+                        item(key = "row:$group:$row") {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                chunk.forEach { key -> ToolTile(toolTitles.getValue(key), toolIcons.getValue(key), Modifier.weight(1f)) { onTool(key) } }
+                                repeat(3 - chunk.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                        }
+                    }
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun ToolTile(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier, onClick: () -> Unit) {
+    GrafitCard(modifier = modifier.heightIn(min = 96.dp), onClick = onClick) {
+        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.size(36.dp).background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.small), contentAlignment = Alignment.Center) {
+                Icon(icon, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+            }
+            Text(title, style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
     }
 }

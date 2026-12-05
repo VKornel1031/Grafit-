@@ -9,6 +9,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -35,41 +37,47 @@ internal fun NotificationSettings(vm: GrafitViewModel) {
         denied = !granted
         vm.configureNotifications(vm.notificationOptions.copy(enabled = granted && allowed))
     }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Értesítések", style = MaterialTheme.typography.titleLarge)
-        NotificationToggle("Iskolai értesítések", options.enabled) { enabled ->
-            if (!enabled) vm.configureNotifications(options.copy(enabled = false))
-            else if (Build.VERSION.SDK_INT >= 33 && !allowed) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-            else if (allowed) vm.configureNotifications(options.copy(enabled = true))
-            else denied = true
-        }
-        Text("Új jegyek, házi feladatok és bejelentett dolgozatok ellenőrzése a háttérben is, körülbelül 15 percenként. " +
-            "Az Android energiatakarékossága késleltetheti az érkezést. Az első lekérés a meglévő adatokból nem küld értesítést.",
-            style = MaterialTheme.typography.bodySmall)
-        if (denied || (options.enabled && !allowed)) Text("Az értesítéseket az Android beállításaiban is engedélyezned kell.",
-            color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-        TextButton(onClick = { context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-            .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)) }) { Text("Android értesítési beállításai") }
-        SchoolEventKind.entries.forEach { kind ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = kind in options.categories, onCheckedChange = { checked ->
-                    vm.configureNotifications(options.copy(categories = if (checked) options.categories + kind else options.categories - kind))
-                })
-                Text(kind.label, Modifier.weight(1f))
-                TextButton(onClick = { editing = kind }) { Text("Szöveg") }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        SettingsGroup {
+            SettingToggle("Iskolai értesítések", options.enabled, "Háttérellenőrzés kb. 15 percenként") { enabled ->
+                if (!enabled) vm.configureNotifications(options.copy(enabled = false))
+                else if (Build.VERSION.SDK_INT >= 33 && !allowed) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                else if (allowed) vm.configureNotifications(options.copy(enabled = true))
+                else denied = true
             }
         }
-        Text("Gyengébb jegy határa: ${options.badGradeThreshold} vagy rosszabb", style = MaterialTheme.typography.bodyMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            (1..4).forEach { number -> FilterChip(selected = options.badGradeThreshold == number,
-                onClick = { vm.configureNotifications(options.copy(badGradeThreshold = number)) }, label = { Text("$number") }) }
+        if (denied || (options.enabled && !allowed)) Text("Az értesítéseket az Android beállításaiban is engedélyezned kell.",
+            color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+        SettingsLabel("Miről kapj értesítést?")
+        SettingsGroup {
+            SchoolEventKind.entries.forEach { kind ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) {
+                        SettingToggle(kind.label, kind in options.categories) { checked ->
+                            vm.configureNotifications(options.copy(categories = if (checked) options.categories + kind else options.categories - kind))
+                        }
+                    }
+                    IconButton(onClick = { editing = kind }) { Icon(Icons.Outlined.Edit, "${kind.label} szövege") }
+                }
+            }
         }
-        Text("A határ alatti vagy azzal egyenlő jegy a külön gyengébbjegy-szöveget használja; ugyanarról a jegyről egy értesítés érkezik.",
-            style = MaterialTheme.typography.bodySmall)
-        LiveLessonSettings(vm)
-        OutlinedButton(onClick = { SchoolNotifications.post(context, SchoolEvent("preview", SchoolEventKind.Grade,
-            mapOf("tantargy" to "Matematika", "jegy" to "5", "tema" to "Mintaértesítés", "tanar" to "Minta tanár", "datum" to today().toString())), options, preview = true) },
-            enabled = options.enabled && allowed) { Text("Próbaértesítés") }
+        SettingsLabel("Gyengébb jegy határa")
+        SettingsGroup {
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    (1..4).forEach { number -> FilterChip(selected = options.badGradeThreshold == number,
+                        onClick = { vm.configureNotifications(options.copy(badGradeThreshold = number)) }, label = { Text("$number") }) }
+                }
+                SettingsHint("Ennél a jegynél vagy rosszabbnál a gyengébbjegy-szöveg jön.")
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = { SchoolNotifications.post(context, SchoolEvent("preview", SchoolEventKind.Grade,
+                mapOf("tantargy" to "Matematika", "jegy" to "5", "tema" to "Mintaértesítés", "tanar" to "Minta tanár", "datum" to today().toString())), options, preview = true) },
+                enabled = options.enabled && allowed) { Text("Próbaértesítés") }
+            TextButton(onClick = { context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)) }) { Text("Android-beállítások") }
+        }
     }
     editing?.let { kind ->
         var title by remember(kind) { mutableStateOf(options.title(kind)) }
@@ -91,40 +99,34 @@ internal fun NotificationSettings(vm: GrafitViewModel) {
 }
 
 @Composable
-internal fun NotificationToggle(title: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(title, Modifier.weight(1f))
-        Switch(checked = checked, onCheckedChange = onChange)
-    }
-}
-
-
-@Composable
-private fun LiveLessonSettings(vm: GrafitViewModel) {
+internal fun LiveLessonSettings(vm: GrafitViewModel) {
     val options = vm.notificationOptions
     var editing by remember { mutableStateOf(false) }
-    HorizontalDivider(Modifier.padding(vertical = 8.dp))
-    Text("Élő tanóra", style = MaterialTheme.typography.titleMedium)
-    NotificationToggle("Visszaszámlálás a tanóra végéig", options.liveLesson) {
-        vm.configureNotifications(options.copy(liveLesson = it))
-    }
-    Text("Az elmentett órarend alapján működik, a háttérben is. Alapból monokróm. Android 16-tól kérhető élő állapotsávjelzés; " +
-        "a pillát és annak megjelenését az Android kezeli. Régebbi rendszeren csendes, folyamatos értesítés látható. " +
-        "Az órakezdési jelzés energiatakarékosság miatt késhet; a visszaszámlálás az órarend szerinti időpontot használja.",
-        style = MaterialTheme.typography.bodySmall)
-    if (options.liveLesson && !options.enabled) Text("A működéshez kapcsold be az iskolai értesítéseket is.", style = MaterialTheme.typography.bodySmall)
-    NotificationToggle("Élő állapotsávjelzés kérése", options.livePromoted) {
-        vm.configureNotifications(options.copy(livePromoted = it))
-    }
-    NotificationToggle("Óra előrehaladásának megjelenítése", options.liveProgress) {
-        vm.configureNotifications(options.copy(liveProgress = it))
-    }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        listOf("Monokróm", "Kék", "Zöld").forEachIndexed { index, label ->
-            FilterChip(selected = options.liveColor == index, onClick = { vm.configureNotifications(options.copy(liveColor = index)) }, label = { Text(label) })
+    SettingsGroup {
+        SettingToggle("Visszaszámlálás a tanóra végéig", options.liveLesson, "Az elmentett órarend alapján, a háttérben is") {
+            vm.configureNotifications(options.copy(liveLesson = it))
+        }
+        SettingToggle("Élő állapotsávjelzés", options.livePromoted, "Android 16-tól", enabled = options.liveLesson) {
+            vm.configureNotifications(options.copy(livePromoted = it))
+        }
+        SettingToggle("Óra előrehaladása", options.liveProgress, enabled = options.liveLesson) {
+            vm.configureNotifications(options.copy(liveProgress = it))
         }
     }
-    TextButton(onClick = { editing = true }) { Text("Élő értesítés szövege") }
+    if (options.liveLesson && !options.enabled) Text("A működéshez kapcsold be az iskolai értesítéseket is.",
+        color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+    SettingsLabel("Megjelenés")
+    SettingsGroup {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("Monokróm", "Kék", "Zöld").forEachIndexed { index, label ->
+                    FilterChip(selected = options.liveColor == index, onClick = { vm.configureNotifications(options.copy(liveColor = index)) }, label = { Text(label) })
+                }
+            }
+        }
+        SettingsLink("Élő értesítés szövege", options.liveTitle, Icons.Outlined.Edit) { editing = true }
+    }
+    SettingsHint("Régebbi Androidon csendes, folyamatos értesítés látszik. Az energiatakarékosság késleltetheti az órakezdési jelzést.")
     if (editing) {
         var title by remember { mutableStateOf(options.liveTitle) }
         var message by remember { mutableStateOf(options.liveMessage) }
@@ -140,5 +142,13 @@ private fun LiveLessonSettings(vm: GrafitViewModel) {
             vm.configureNotifications(options.copy(liveTitle = title.trim(), liveMessage = message.trim()))
             editing = false
         }, enabled = title.isNotBlank()) { Text("Mentés") } }, dismissButton = { TextButton(onClick = { editing = false }) { Text("Mégse") } })
+    }
+}
+
+@Composable
+internal fun NotificationToggle(title: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, Modifier.weight(1f))
+        FirkaSwitch(label = title, checked = checked, onCheckedChange = onChange)
     }
 }

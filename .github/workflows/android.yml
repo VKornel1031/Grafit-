@@ -20,3 +20,8 @@ jobs:
         with:
           name: grafit-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+      # Unsigned, optimised build: shows the real release APK size on every pull request.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grafit-release-unsigned-apk
+          path: app/build/outputs/apk/release/*.apk

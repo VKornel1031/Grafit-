@@ -6,7 +6,13 @@ import android.content.Intent
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -29,31 +35,51 @@ internal fun ExcusesScreen(vm: GrafitViewModel) {
     var editing by remember { mutableStateOf<ExcuseRecord?>(null) }
     var pendingOnly by remember { mutableStateOf(true) }
     val allDays = (vm.data?.absences.orEmpty().map { it.date } + vm.extras.excuses.map { it.date }).distinct().filter { runCatching { LocalDate.parse(it) }.isSuccess }.sortedDescending()
-    val days = if (pendingOnly) allDays.filter { excuseStillNeeded(vm.data, it) } else allDays
-    LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    val pending = allDays.filter { excuseStillNeeded(vm.data, it) }
+    val days = if (pendingOnly) pending else allDays
+    val c = MaterialTheme.colorScheme
+    ToolPage {
         item {
-            Text("Igazoláskövető", style = MaterialTheme.typography.headlineSmall)
-            Text("Határidő, saját állapot, jegyzet és titkosított melléklet a hiányzásokhoz. Az iskolai szabályok szerint te állítod be a határidőt.")
-            Text("A saját jelölés és a csatolmány nem küld be igazolást a KRÉTA-ba. A hivatalos állapotot külön mutatjuk.", style = MaterialTheme.typography.bodySmall)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(pendingOnly, { pendingOnly = true }, label = { Text("Intézendők") })
-                FilterChip(!pendingOnly, { pendingOnly = false }, label = { Text("Összes") })
+            ToolHero(Icons.Outlined.Description, if (pending.isEmpty()) "Minden rendben" else "${pending.size} intézendő nap",
+                "Határidő, saját állapot, jegyzet és titkosított melléklet a hiányzásaidhoz.") {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(pendingOnly, { pendingOnly = true }, label = { Text("Intézendők") }, shape = CircleShape)
+                    FilterChip(!pendingOnly, { pendingOnly = false }, label = { Text("Összes") }, shape = CircleShape)
+                }
             }
         }
-        if (days.isEmpty()) item { Text(if (pendingOnly) "Nincs intézendő mentett hiányzás." else "Nincs mentett hiányzás.") }
+        if (days.isEmpty()) item { ToolEmpty(Icons.Outlined.TaskAlt, if (pendingOnly) "Nincs intézendő mentett hiányzás." else "Nincs mentett hiányzás.") }
         items(days, key = { it }) { day ->
             val official = vm.data?.absences.orEmpty().filter { it.date == day }
             val record = vm.extras.excuses.firstOrNull { it.date == day } ?: ExcuseRecord(day)
             val overdue = record.status != "submitted" && record.deadline.isNotBlank() && runCatching { LocalDate.parse(record.deadline) < today() }.getOrDefault(false)
-            GrafitCard(Modifier.fillMaxWidth(), onClick = { editing = record }) { Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(day, style = MaterialTheme.typography.titleMedium)
-                Text(if (official.isEmpty()) "Nincs jelenleg mentett KRÉTA-sor." else "KRÉTA: " + official.groupingBy { it.state }.eachCount().entries.joinToString { "${it.key}: ${it.value}" })
-                Text("Saját állapot: ${excuseStatus(record.status)}")
-                if (record.deadline.isNotBlank()) Text("Határidő: ${record.deadline}" + if (overdue) " · lejárt" else "", color = if (overdue) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
-                if (record.attachment.isNotBlank()) Text("Melléklet: ${record.fileName}", style = MaterialTheme.typography.bodySmall)
-                if (record.notes.isNotBlank()) Text(record.notes, maxLines = 2)
-            } }
+            val parsed = LocalDate.parse(day)
+            ToolListItem(title = extraDate(parsed).replaceFirstChar { it.uppercase(java.util.Locale.forLanguageTag("hu-HU")) },
+                subtitle = if (official.isEmpty()) "Nincs mentett KRÉTA-sor" else "KRÉTA: " + official.groupingBy { it.state }.eachCount().entries.joinToString { "${it.key}: ${it.value}" },
+                onClick = { editing = record },
+                leading = {
+                    Column(Modifier.size(48.dp).background(c.primaryContainer, MaterialTheme.shapes.medium), horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center) {
+                        Text("${parsed.dayOfMonth}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = c.onPrimaryContainer)
+                        Text(parsed.format(java.time.format.DateTimeFormatter.ofPattern("MMM", java.util.Locale.forLanguageTag("hu-HU"))).trimEnd('.'),
+                            style = MaterialTheme.typography.labelSmall, color = c.onPrimaryContainer)
+                    }
+                },
+                supporting = {
+                    Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        when (record.status) {
+                            "submitted" -> StatusChip(excuseStatus(record.status), gradeContainer(5), c.onSurface)
+                            "prepared" -> StatusChip(excuseStatus(record.status), c.tertiaryContainer, c.onTertiaryContainer)
+                            else -> StatusChip(excuseStatus(record.status))
+                        }
+                        if (record.attachment.isNotBlank()) Icon(Icons.Outlined.AttachFile, "Melléklet", Modifier.size(16.dp), tint = c.onSurfaceVariant)
+                    }
+                    if (record.deadline.isNotBlank()) Text("Határidő: ${record.deadline}" + if (overdue) " · lejárt" else "", style = MaterialTheme.typography.bodySmall,
+                        color = if (overdue) c.error else c.onSurfaceVariant)
+                    if (record.notes.isNotBlank()) Text(record.notes, maxLines = 2, style = MaterialTheme.typography.bodySmall)
+                })
         }
+        item { ToolNote("A saját jelölés és a csatolmány nem küld be igazolást a KRÉTA-ba. A határidőt az iskolád szabályai szerint te állítod be.") }
     }
     editing?.let { original ->
         key(original.date) { ExcuseEditor(vm, original, onDismiss = { editing = null }) }
@@ -90,9 +116,9 @@ private fun ExcuseEditor(vm: GrafitViewModel, initial: ExcuseRecord, onDismiss: 
     AlertDialog(onDismissRequest = { dismiss(false) }, title = { Text("Igazolás · ${initial.date}") }, text = {
         Column(Modifier.fillMaxWidth().heightIn(max = 520.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Saját nyilvántartás · nem hivatalos KRÉTA-állapot", style = MaterialTheme.typography.labelMedium)
-            listOf("pending", "prepared", "submitted").forEach { status ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(draft.status == status, { draft = draft.copy(status = status) }); Text(excuseStatus(status))
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("pending", "prepared", "submitted").forEach { status ->
+                    FilterChip(draft.status == status, { draft = draft.copy(status = status) }, label = { Text(excuseStatus(status)) }, shape = CircleShape)
                 }
             }
             ExtraDateButton("Határidő", runCatching { LocalDate.parse(draft.deadline) }.getOrDefault(today().plusDays(7)), { draft = draft.copy(deadline = it.toString()) })

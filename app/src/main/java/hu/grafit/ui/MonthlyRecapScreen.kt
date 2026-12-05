@@ -78,23 +78,24 @@ internal fun MonthlyRecapScreen(vm: GrafitViewModel) {
     var reveal by remember(vm.activeAccount, vm.demo, vm.appearance.hideGrades) { mutableStateOf(!vm.appearance.hideGrades) }
     var confirm by remember { mutableStateOf(false) }
     val ongoing = month == current
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("A hónapod", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
-        Text("A saját iskolai történeted, hónapról hónapra.", style = MaterialTheme.typography.bodyLarge)
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { selected = month.minusMonths(1).toString() }, enabled = month > current.minusMonths(23)) { Icon(Icons.Outlined.ChevronLeft, "Előző hónap") }
-            Text(monthName(month).replaceFirstChar { it.uppercase(recapHu) }, Modifier.weight(1f), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
-            IconButton(onClick = { selected = month.plusMonths(1).toString() }, enabled = month < current) { Icon(Icons.Outlined.ChevronRight, "Következő hónap") }
+    ToolPage {
+        item {
+            PeriodSwitcher(monthName(month).replaceFirstChar { it.uppercase(recapHu) },
+                onPrevious = { selected = month.minusMonths(1).toString() }, onNext = { selected = month.plusMonths(1).toString() },
+                previousEnabled = month > current.minusMonths(23), nextEnabled = month < current,
+                previousLabel = "Előző hónap", nextLabel = "Következő hónap")
         }
-        GrafitCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.primary)
-            Text(if (ongoing) "A havi előzetesed már elérhető." else "Nézd vissza ezt a hónapot.", style = MaterialTheme.typography.headlineSmall)
-            Text(if (ongoing) "Nem kell megvárnod a hónap végét. A mostanáig mentett adataidból már ma megnézheted az összefoglalót." else "Jegyek, előrelépések, határidők és saját tervek a mentett adataid alapján.")
-            Button(onClick = { if (reveal) story = true else confirm = true }, enabled = recap != null, modifier = Modifier.fillMaxWidth()) { Text("Összefoglaló megnyitása") }
-        } }
-        Text("Alapból az előző lezárt hónap nyílik meg, ha van hozzá mentett adat; egyébként a mostani havi előzetes. Minden hónapban automatikusan új időszak indul; az összefoglaló bármelyik nap visszanézhető. A folyamatban lévő hónap az új szinkronok után frissül. Az első előzetes már ezzel a frissítéssel megnyílik.")
-        Text("Az összefoglaló kizárólag a mentett iskolai adatokból és saját terveidből készül. Nem tölt le külön adatokat, és nem állít teljes jelenléti vagy hivatalos tanulmányi kimutatást.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (recap == null) Text("Előbb töltsd le az iskolai adataidat, vagy próbáld ki bemutató módban.")
+        item {
+            ToolHero(Icons.Outlined.AutoAwesome, if (ongoing) "A havi előzetesed már elérhető." else "Nézd vissza ezt a hónapot.",
+                if (ongoing) "Nem kell megvárnod a hónap végét: a mostanáig mentett adataidból már ma megnézheted." else "Jegyek, előrelépések, határidők és saját tervek a mentett adataid alapján.") {
+                Spacer(Modifier.height(4.dp))
+                PillButton("Összefoglaló megnyitása", { if (reveal) story = true else confirm = true }, Modifier.fillMaxWidth(),
+                    icon = Icons.Outlined.PlayArrow, enabled = recap != null)
+            }
+        }
+        if (recap == null) item { ToolEmpty(Icons.Outlined.CloudDownload, "Előbb töltsd le az iskolai adataidat, vagy próbáld ki bemutató módban.") }
+        item { ToolNote("Alapból az előző lezárt hónap nyílik meg, ha van hozzá mentett adat, egyébként a mostani havi előzetes. A folyamatban lévő hónap az új szinkronok után frissül.") }
+        item { ToolNote("Az összefoglaló kizárólag a mentett iskolai adatokból és saját terveidből készül. Nem tölt le külön adatokat, és nem hivatalos tanulmányi kimutatás.") }
     }
     if (confirm) AlertDialog(onDismissRequest = { confirm = false }, title = { Text("Havi adatok felfedése?") },
         text = { Text("Az összefoglaló a rejtett jegyeidet és azok statisztikáit is megmutatja. Ez csak erre a megnyitásra vonatkozik.") },

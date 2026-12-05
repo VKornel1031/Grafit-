@@ -6,7 +6,16 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
@@ -53,28 +62,55 @@ internal fun RoomFinderScreen(vm: GrafitViewModel) {
             }
         }
     }
-    LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    ToolPage {
         item {
-            Text("Teremkereső", style = MaterialTheme.typography.headlineSmall)
-            Text("Add hozzá az iskolád alaprajzát, majd hosszan érintsd meg a tantermek helyét. Az alaprajzot te jelölöd, nincs automatikus iskolai térkép.")
-            OutlinedTextField(query, { query = it }, label = { Text("Terem keresése") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-            OutlinedButton(onClick = { picker.launch(arrayOf("image/*")) }, enabled = !vm.extrasBusy && floors.size < 10) { Text("Alaprajz hozzáadása · max. 8 MB") }
-            if (vm.extrasBusy) LinearProgressIndicator(Modifier.fillMaxWidth())
-            message?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            ToolHero(Icons.Outlined.Place, "Teremkereső", "Add hozzá az iskolád alaprajzát, majd hosszan érintsd meg a termek helyét.") {
+                OutlinedTextField(query, { query = it }, placeholder = { Text("Terem keresése") }, modifier = Modifier.fillMaxWidth(), singleLine = true,
+                    shape = CircleShape, leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                    trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, "Keresés törlése") } },
+                    colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = MaterialTheme.colorScheme.surface, unfocusedContainerColor = MaterialTheme.colorScheme.surface))
+            }
         }
-        items(floors.chunked(2)) { pair -> Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { pair.forEach { item -> FilterChip(item.id == floor?.id, { floorId = item.id }, label = { Text(item.name, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }, modifier = Modifier.weight(1f)) } } }
+        item {
+            PillButton("Alaprajz hozzáadása · max. 8 MB", { picker.launch(arrayOf("image/*")) }, Modifier.fillMaxWidth(), icon = Icons.Outlined.AddPhotoAlternate,
+                enabled = !vm.extrasBusy && floors.size < 10, tonal = floors.isNotEmpty())
+            if (vm.extrasBusy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 8.dp))
+            message?.let { Text(it, Modifier.padding(top = 8.dp), color = MaterialTheme.colorScheme.error) }
+        }
+        if (floors.isNotEmpty()) item {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                floors.forEach { item ->
+                    FilterChip(item.id == floor?.id, { floorId = item.id }, label = { Text(item.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        leadingIcon = { Icon(Icons.Outlined.Layers, null, Modifier.size(18.dp)) }, shape = CircleShape)
+                }
+            }
+        }
+        if (floors.isEmpty()) item { ToolEmpty(Icons.Outlined.Map, "Még nincs alaprajz. Fotózd le vagy töltsd fel az iskolád alaprajzát, és jelöld meg rajta a termeket.") }
         floor?.let { plan ->
             item {
-                Row { TextButton(onClick = { rename = true }) { Text("Alaprajz átnevezése") }; TextButton(onClick = { delete = true }) { Text("Törlés") } }
-                key(vm.activeAccount, plan.id) { FloorCanvas(vm, plan, query) { pins -> vm.updateExtras(vm.extras.copy(floors = vm.extras.floors.map { if (it.id == plan.id) it.copy(pins = pins) else it })) } }
+                ToolCard {
+                    ToolCardTitle(Icons.Outlined.Map, plan.name) {
+                        IconButton(onClick = { rename = true }) { Icon(Icons.Outlined.Edit, "Alaprajz átnevezése") }
+                        IconButton(onClick = { delete = true }) { Icon(Icons.Outlined.Delete, "Alaprajz törlése") }
+                    }
+                    key(vm.activeAccount, plan.id) { FloorCanvas(vm, plan, query) { pins -> vm.updateExtras(vm.extras.copy(floors = vm.extras.floors.map { if (it.id == plan.id) it.copy(pins = pins) else it })) } }
+                }
             }
             val pins = plan.pins.filter { searchKey(it.room).contains(searchKey(query)) }
-            if (pins.isEmpty()) item { Text(if (query.isBlank()) "Még nincs megjelölt terem. Hosszan érintsd meg a helyét a képen." else "Ezen az alaprajzon nincs ilyen megjelölt terem.") }
+            if (pins.isNotEmpty()) item { ToolLabel("Megjelölt termek") }
+            if (pins.isEmpty()) item { ToolEmpty(Icons.Outlined.TouchApp, if (query.isBlank()) "Még nincs megjelölt terem. Hosszan érintsd meg a helyét a képen." else "Ezen az alaprajzon nincs ilyen megjelölt terem.") }
             items(pins, key = { it.room }) { pin ->
-                GrafitCard(Modifier.fillMaxWidth(), onClick = { query = pin.room }) { Row(Modifier.padding(12.dp)) {
-                    Text("${plan.pins.indexOf(pin) + 1}. ${pin.room}", Modifier.weight(1f))
-                    TextButton(onClick = { vm.updateExtras(vm.extras.copy(floors = vm.extras.floors.map { if (it.id == plan.id) it.copy(pins = it.pins - pin) else it })) }) { Text("Jelölés törlése") }
-                } }
+                ToolListItem(title = pin.room, onClick = { query = pin.room },
+                    leading = {
+                        Box(Modifier.size(36.dp).background(MaterialTheme.colorScheme.primary, CircleShape), contentAlignment = Alignment.Center) {
+                            Text("${plan.pins.indexOf(pin) + 1}", color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.SemiBold)
+                        }
+                    },
+                    trailing = {
+                        IconButton(onClick = { vm.updateExtras(vm.extras.copy(floors = vm.extras.floors.map { if (it.id == plan.id) it.copy(pins = it.pins - pin) else it })) }) {
+                            Icon(Icons.Outlined.Close, "Jelölés törlése")
+                        }
+                    })
             }
         }
     }

@@ -33,7 +33,7 @@ if 'application-debuggable' in badging or "name='hu.grafit'" not in badging:
 permissions = subprocess.check_output([str(build_tools / 'aapt'), 'dump', 'permissions', str(apk)], text=True)
 requested = set(re.findall(r"uses-permission: name='([^']+)'", permissions))
 # Keep this explicit: notification/background permissions are part of the app,
-# while installer, exact-alarm, location, camera, and microphone access are not.
+# the in-app updater needs the installer permission, while exact-alarm, location, camera, and microphone access are not.
 allowed = {
     'android.permission.INTERNET',
     'android.permission.READ_CALENDAR',
@@ -42,6 +42,8 @@ allowed = {
     'android.permission.ACCESS_NETWORK_STATE',
     'android.permission.RECEIVE_BOOT_COMPLETED',
     'android.permission.POST_PROMOTED_NOTIFICATIONS',
+    # In-app updater: installs the signed APK of a GitHub Release after the user confirms.
+    'android.permission.REQUEST_INSTALL_PACKAGES',
     'hu.grafit.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION',
 }
 if not requested <= allowed:

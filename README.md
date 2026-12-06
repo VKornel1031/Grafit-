@@ -39,15 +39,14 @@ A Grafit **független alkalmazás**, nem a KRÉTA hivatalos kliense, és nem ál
 | Naptár | Nap-, hét- és hónapnézet, saját események, választható egyirányú Google Naptár-export |
 | Fiókok | Több titkosított KRÉTA-fiók, külön profilokkal, tervekkel és beállításokkal |
 | Android-widgetek | Mai órarend, következő tanóra, feladatok és rejtést támogató jegylista |
-| Bemutató mód | Kipróbálható felület kitalált adatokkal, KRÉTA-fiók nélkül |
 
 ## Telepítés
 
-A közzétett, aláírt telepítők a [GitHub Releases](https://github.com/VKornel1031/Grafit-/releases) oldalon találhatók. Az aktuális forrásverzió **3.2.1**; változásai a [kiadási jegyzetben](releases/3.2.1.md) olvashatók.
+A közzétett, aláírt telepítők a [GitHub Releases](https://github.com/VKornel1031/Grafit-/releases) oldalon találhatók. Az aktuális forrásverzió **3.5.0**; változásai a [kiadási jegyzetben](releases/3.5.0.md) olvashatók.
 
 1. Válassz egy közzétett kiadást, és töltsd le az APK-mellékletét.
 2. Nyisd meg a fájlt a telefonodon. Szükség esetén engedélyezd a telepítést a használt böngésző vagy fájlkezelő számára.
-3. Jelentkezz be a KRÉTA saját oldalán, vagy válaszd a bemutató módot.
+3. Jelentkezz be a KRÉTA saját oldalán, vagy válassz egy korábban mentett KRÉTA-fiókot.
 
 Az általános kiadáshoz **Android 8.0+** szükséges. A korai fejlesztői változathoz készült, `key-migration` nevű csomagok **Android 9.0+** rendszert igényelnek. A Material You dinamikus színei Android 12-től, a kiemelt élő állapotsávjelzés az azt támogató Android 16+ rendszereken érhetők el.
 

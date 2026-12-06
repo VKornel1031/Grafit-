@@ -2,7 +2,7 @@
 
 ## Első indítás
 
-Jelentkezz be a KRÉTA saját oldalán, vagy válaszd a bemutató módot. A bemutató kitalált adatokat használ, és nem igényel fiókot. Az alkalmazás magyar nyelvű és Android-telefonokra készül.
+A megújult üdvözlőképernyőn válaszd a **Bejelentkezés KRÉTA-fiókkal** gombot, vagy egy korábban mentett KRÉTA-fiókot. A belépés a KRÉTA saját oldalán történik; bemutatófelhasználó-gomb nincs. Az alkalmazás magyar nyelvű és Android-telefonokra készül.
 
 ## Órarend és szinkron
 

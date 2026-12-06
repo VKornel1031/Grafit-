@@ -33,7 +33,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import hu.grafit.BuildConfig
 
 internal enum class SettingsPage(val title: String, val icon: ImageVector, val keywords: String, val inHub: Boolean = true) {
     Appearance("Megjelenés", Icons.Outlined.Palette, "téma sötét világos material you szín kiemelőszín pill sáv fekete karácsony hóesés ünnep"),
@@ -68,6 +67,7 @@ internal fun Settings(vm: GrafitViewModel, page: SettingsPage?, onPage: (Setting
 private fun SettingsPageContent(vm: GrafitViewModel, page: SettingsPage?, onPage: (SettingsPage) -> Unit) {
     when (page) {
         null -> SettingsHub(vm, onPage)
+        SettingsPage.About -> AboutScreen(vm)
         else -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             when (page) {
@@ -84,7 +84,7 @@ private fun SettingsPageContent(vm: GrafitViewModel, page: SettingsPage?, onPage
                     }
                 }
                 SettingsPage.Motion -> MotionSettings(vm)
-                SettingsPage.About -> AboutSettings(vm)
+                SettingsPage.About -> Unit // Rendered as a dedicated page above.
             }
             Spacer(Modifier.height(24.dp))
         }
@@ -303,38 +303,6 @@ private fun MotionSettings(vm: GrafitViewModel) {
         SettingToggle("Rezgés lapváltáskor", a.haptics) { vm.customize(a.copy(haptics = it)) }
         SettingToggle("Ünneplés ötösnél", a.celebrations, "Konfetti, amikor új 5-öst kapsz") { vm.customize(a.copy(celebrations = it)) }
     }
-}
-
-@Composable
-private fun AboutSettings(vm: GrafitViewModel) {
-    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-    var about by remember { mutableStateOf(false) }
-    SettingsGroup {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Telepített változat: ${vm.updates.version}", style = MaterialTheme.typography.bodyLarge)
-            Button(onClick = { vm.updates.check(manual = true) }, enabled = !vm.updates.checking, shape = CircleShape, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Outlined.SystemUpdate, null, Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(if (vm.updates.checking) "Ellenőrzés…" else "GitHub-frissítés keresése")
-            }
-            vm.updates.message?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-            SettingsHint("Indításkor egyszer ellenőrizzük a stabil kiadásokat.")
-        }
-    }
-    SettingsGroup {
-        SettingsLink("A Grafitról és a licencről", "Firka-alapok, CC BY-NC-SA 4.0", Icons.Outlined.Info) { about = true }
-    }
-    if (about) SettingsDialog(Icons.Outlined.Info, "Grafit ${BuildConfig.VERSION_NAME}", { about = false }, "Rendben", { about = false }, dismissLabel = null) {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text("Natív Android kliens, Kotlin és Jetpack Compose alapokon.\n\nA KRÉTA-integráció és a navigáció a QwIT Development és közreműködői Firka projektjének adaptációja.\n\nCC BY-NC-SA 4.0 · Nem kereskedelmi felhasználás.\ngithub.com/QwIT-Development/firka\n\nA Grafit független alkalmazás.")
-                TextButton(onClick = { uriHandler.openUri("https://grafit.kodiweb.hu/") }, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Outlined.OpenInNew, null, Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text("grafit.kodiweb.hu")
-                }
-                Text("Made By Kodi ❤️", Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
-            }
-        }
 }
 
 // Shared building blocks so every settings page looks and behaves the same.

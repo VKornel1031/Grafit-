@@ -13,8 +13,8 @@ class GrafitFlowTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     @Test fun demoNavigationAndCustomizationWork() {
         val vm = GrafitViewModel(compose.activity.application, checkUpdatesOnStart = false)
+        compose.runOnUiThread { vm.startDemo() }
         compose.setContent { GrafitApp(vm) }
-        compose.onNodeWithText("Kipróbálom mintaadatokkal").performClick()
         compose.onNodeWithText("Bemutató mód · mintaadatok").assertIsDisplayed()
         compose.onAllNodesWithText("Órarend").onFirst().assertExists()
         compose.onNodeWithText("Jegyek").performClick()
@@ -37,8 +37,8 @@ class GrafitFlowTest {
         val original = profiles.read("demo")
         val appearance = vm.appearance
         try {
+            compose.runOnUiThread { vm.startDemo() }
             compose.setContent { GrafitApp(vm) }
-            compose.onNodeWithText("Kipróbálom mintaadatokkal").performClick()
             compose.onNodeWithContentDescription("Profil megnyitása").performClick()
             compose.onNode(hasScrollAction() and hasAnyDescendant(hasText("Beállítások")))
                 .performTouchInput { swipeUp() }
@@ -67,7 +67,7 @@ class GrafitFlowTest {
         }
     }
 
-    @Test fun loginLaunchesNativeBrowser() {
+    @Test fun welcomeLaunchesKretaLoginWithoutDemoButton() {
         val vm = GrafitViewModel(compose.activity.application, checkUpdatesOnStart = false)
         androidx.test.espresso.intent.Intents.init()
         try {
@@ -75,10 +75,30 @@ class GrafitFlowTest {
             androidx.test.espresso.intent.Intents.intending(target)
                 .respondWith(android.app.Instrumentation.ActivityResult(android.app.Activity.RESULT_CANCELED, null))
             compose.setContent { GrafitApp(vm) }
-            compose.onNodeWithText("Bejelentkezés KRÉTA-fiókkal").performClick()
+            compose.onNodeWithText("Kipróbálom mintaadatokkal").assertDoesNotExist()
+            compose.onNodeWithText("Bejelentkezés KRÉTA-fiókkal").performScrollTo().performClick()
             androidx.test.espresso.intent.Intents.intended(target)
         } finally {
             androidx.test.espresso.intent.Intents.release()
         }
     }
+    @Test fun aboutIsAFullPageWithIdentityAndBuildChannel() {
+        val vm = GrafitViewModel(compose.activity.application, checkUpdatesOnStart = false)
+        compose.runOnUiThread { vm.startDemo() }
+        compose.setContent { GrafitApp(vm) }
+        compose.onNodeWithContentDescription("Profil megnyitása").performClick()
+        compose.onNode(hasScrollAction() and hasAnyDescendant(hasText("Beállítások")))
+            .performTouchInput { swipeUp() }
+        compose.onNodeWithText("Beállítások").performScrollTo().performClick()
+        compose.onNodeWithText("A Grafitról").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Grafit alkalmazásikon").assertIsDisplayed()
+        compose.onNodeWithText("Grafit").assertIsDisplayed()
+        compose.onNodeWithText("${hu.grafit.BuildConfig.VERSION_NAME} · build ${hu.grafit.BuildConfig.VERSION_CODE}").assertIsDisplayed()
+        if (hu.grafit.BuildConfig.DEVELOPER_BETA) compose.onNodeWithText("Developer beta").assertIsDisplayed()
+        else compose.onNodeWithText("Developer beta").assertDoesNotExist()
+        compose.onNodeWithText("Made By Kodi ❤️").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Vissza").performClick()
+        compose.onNodeWithText("Beállítás keresése").assertIsDisplayed()
+    }
+
 }

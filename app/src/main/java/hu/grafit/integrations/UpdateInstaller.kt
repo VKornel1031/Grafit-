@@ -125,7 +125,7 @@ object UpdateInstaller {
     @Suppress("DEPRECATION")
     private fun certificates(info: PackageInfo): Set<String> {
         val signatures = if (Build.VERSION.SDK_INT >= 28) info.signingInfo?.let {
-            (it.apkContentsSigners.orEmpty() + it.signingCertificateHistory.orEmpty()).toList()
+            it.apkContentsSigners.orEmpty().toList() + it.signingCertificateHistory.orEmpty().toList()
         } else info.signatures?.toList()
         return signatures.orEmpty().map { it.toCharsString() }.toSet()
     }

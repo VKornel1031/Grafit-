@@ -187,6 +187,7 @@ private fun AppContent(vm: GrafitViewModel) {
         onSimulator = { simulatorSubject = it; simulator = true }) { hostModifier ->
     Scaffold(modifier = hostModifier,
         topBar = {
+            if (active || login) {
             val pill = vm.appearance.pillToolbar
             Surface(modifier = if (pill) Modifier.statusBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp) else Modifier,
                 shape = if (pill) CircleShape else RoundedCornerShape(0.dp),
@@ -211,6 +212,7 @@ private fun AppContent(vm: GrafitViewModel) {
                     ProfileBubble(vm, profileMenu, onClick = { profileMenu = true })
                 }
             })
+            }
             }
         }, bottomBar = {
             if (showNavigation && !vm.appearance.pillNavigation) {
@@ -339,7 +341,6 @@ private fun Home(vm: GrafitViewModel, timetable: () -> Unit, grades: () -> Unit,
     val next = day.next
     val recent = remember(data?.grades) { data?.grades.orEmpty().sortedByDescending { it.date }.take(3) }
     val tasks = remember(data?.tasks) { data?.tasks.orEmpty().sortedByDescending { it.date } }
-    val upcoming = remember(data?.tasks, dayDate) { data?.tasks.orEmpty().count { it.date.take(10) >= dayDate.toString() } }
     val shownTasks = if (allTasks) tasks else tasks.take(3)
     FirkaLoadedContent(loaded = data != null) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, top = 20.dp, end = 20.dp, bottom = 20.dp + bottomInset), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -386,7 +387,6 @@ private fun Home(vm: GrafitViewModel, timetable: () -> Unit, grades: () -> Unit,
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Metric("Átlag", if (vm.appearance.hideGrades) "••" else average(data?.grades.orEmpty())?.let { "%.2f".format(hu, it) } ?: "—", Modifier.weight(1f))
                 Metric("Mai óra", "${day.lessons.size}", Modifier.weight(1f))
-                Metric("Teendő", "${upcoming}", Modifier.weight(1f))
             }
         }
         if (vm.appearance.homeGrades) {

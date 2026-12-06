@@ -17,8 +17,10 @@ android {
         applicationId = "hu.grafit"
         minSdk = if (signingMigration) 28 else 26
         targetSdk = 35
-        versionCode = 32
-        versionName = "3.2.1"
+        versionCode = 34
+        versionName = "3.5.0"
+        // Set false for a future production build without the beta badge.
+        buildConfigField("boolean", "DEVELOPER_BETA", "true")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {

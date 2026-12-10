@@ -1,0 +1,12 @@
+1239cc89406530f27c45008824784d28d23b9758d50400786aec378a0b56f246  grafit-4.0.0-developer.apk
+683fba6ef5306410550ddf66b26de6e478e5602be638d1a8b7ad79ecde5a2e10  grafit-4.0.0-developer-full-source.zip
+0f3424b1b77f06a5840061c8492d69c54e7ce8824f31e777aa8da313d4610247  grafit-4.0.0-developer-release-assets.zip
+b06520a627050f07dfb69dd179839d602822b25e9f3ace5006c58af1960383b7  grafit-4.0.0-developer-build-report.json
+a8dc6d0c2d1391cc37f26514829f6d66a842d014f00587a15539138b660ce99a  grafit-szuloi-4.0.0-beta.apk
+517a417dc369c66ffe225884ef30b44b44dde13713b9dc45439e1c6575256255  grafit-szuloi-4.0.0-beta-full-source.zip
+ef852bccd1817fada7eaf3d24e557b9c5659a402e6c88b575962ac362aaf196c  grafit-szuloi-4.0.0-beta-release-assets.zip
+448fb66c8f19000ed4da98904f163434d54ca28e4f638b78a6fb5b1e730d6878  grafit-szuloi-4.0.0-beta-build-report.json
+95a4e7ac6e0024ee4315bf4d0787f6b2c518c4021e74048688f88322b4b979f8  grafit-tanari-4.0.0-beta.apk
+c04303b83e92edc38da5b0d80552c70a8d5e501e2b3c5a246bc65bc6f3e3b7c6  grafit-tanari-4.0.0-beta-full-source.zip
+9a8ca5062b47f13718cc3111e765998f6b6996fb6f220f96455e7ef599b46608  grafit-tanari-4.0.0-beta-release-assets.zip
+0e74eb33b25e342a6aea53133ee37d81f6ef5cd47df7fc7b2f4381870542af02  grafit-tanari-4.0.0-beta-build-report.json

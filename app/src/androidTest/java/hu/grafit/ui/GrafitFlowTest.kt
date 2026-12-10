@@ -94,14 +94,14 @@ class GrafitFlowTest {
         compose.onNodeWithContentDescription("Grafit alkalmazásikon").assertIsDisplayed()
         compose.onNodeWithText("Grafit").assertIsDisplayed()
         compose.onNodeWithText("${hu.grafit.BuildConfig.VERSION_NAME} · build ${hu.grafit.BuildConfig.VERSION_CODE}").assertIsDisplayed()
-        if (hu.grafit.BuildConfig.DEVELOPER_BETA) {
-            compose.onNodeWithText("Developer beta").assertIsDisplayed()
-            compose.onNodeWithText("Stable version").assertDoesNotExist()
-        } else {
-            compose.onNodeWithText("Stable version").assertIsDisplayed()
-            compose.onNodeWithText("Developer beta").assertDoesNotExist()
-        }
+        compose.onNodeWithText(hu.grafit.BuildConfig.BUILD_CHANNEL_LABEL).assertIsDisplayed()
+        compose.onNodeWithText("Developer beta").assertDoesNotExist()
+        compose.onNodeWithText("Stable version").assertDoesNotExist()
         compose.onNodeWithText("Made By Kodi ❤️").assertIsDisplayed()
+        compose.onNodeWithText("Licenc és közreműködők").performScrollTo().performClick()
+        compose.onNodeWithText("Licencek és közreműködők").assertIsDisplayed()
+        compose.onNodeWithText("Keresés név, verzió vagy licenc alapján").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Licencek bezárása").performClick()
         compose.onNodeWithContentDescription("Vissza").performClick()
         compose.onNodeWithText("Beállítás keresése").assertIsDisplayed()
     }

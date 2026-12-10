@@ -1,0 +1,5659 @@
+[
+  {
+    "coordinate": "androidx.activity:activity-compose:1.10.1",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-compose/1.10.1/activity-compose-1.10.1.pom",
+    "pomSha256": "e64db6b7126fb512394bc3cf4332a38828009daa8dd56ecbe6c0c7300b2127f5",
+    "artifacts": [
+      {
+        "name": "activity-compose-1.10.1.aar",
+        "sha256": "f89af1b26ccc834634387c857c2dd4f4654d37650890039c527c2fed07db6a61"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.activity:activity-ktx:1.10.1",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-ktx/1.10.1/activity-ktx-1.10.1.pom",
+    "pomSha256": "4213490e4ce2b5750e4445246dfe9de4f6655c2123c04a79a8248cc8893e2bf4",
+    "artifacts": [
+      {
+        "name": "activity-ktx-1.10.1.aar",
+        "sha256": "f396f58dbd772c065b873696b74a3d4d087554b3766280e63b49b25dbb53ab16"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.activity:activity:1.10.1",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/activity/activity/1.10.1/activity-1.10.1.pom",
+    "pomSha256": "0ae4de888974f5cef982660900ec32a33f10968750db7afa9438daec183f14e7",
+    "artifacts": [
+      {
+        "name": "activity-1.10.1.aar",
+        "sha256": "b62b528c917de9be497eb6f88830197c20e9d21267c3916c613492e5ee837d4d"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.annotation:annotation-experimental:1.4.1",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-experimental/1.4.1/annotation-experimental-1.4.1.pom",
+    "pomSha256": "fe57b228417f4d7c677903dc61fb4a7cf993d603499de26d8d8113e477cc4f1b",
+    "artifacts": [
+      {
+        "name": "annotation-experimental-1.4.1.aar",
+        "sha256": "6bd4c7c7476f8260cd3bdbb81183583e93fc9f790c27dea7dc314181cbf87aa0"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.annotation:annotation-jvm:1.9.1",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.pom",
+    "pomSha256": "89b99c218d60019316b50aab79816707bc21696c896a030e1b1ae038961bcb8e",
+    "artifacts": [
+      {
+        "name": "annotation-jvm-1.9.1.jar",
+        "sha256": "1e343917ebf27ba96fe4dc52b1cad7fd32b738fbc6355bb6cd5b3b305d7212d0"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.annotation:annotation:1.9.1",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation/1.9.1/annotation-1.9.1.pom",
+    "pomSha256": "c733881c2e17d5f7c8661cc02a9159cb160b7b2094a27d593916c87d3e250636",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.arch.core:core-common:2.2.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/arch/core/core-common/2.2.0/core-common-2.2.0.pom",
+    "pomSha256": "1e17d4af8d6425be2a69f8af4d654a87e0456259a9eef1542869bcb023547e28",
+    "artifacts": [
+      {
+        "name": "core-common-2.2.0.jar",
+        "sha256": "65308a06b1c00ee186cb9e19321383f043b993813f1522c47f4a3e3303bdba41"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.arch.core:core-runtime:2.2.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/arch/core/core-runtime/2.2.0/core-runtime-2.2.0.pom",
+    "pomSha256": "0f953706598140d9d8735cdd5aeb1fa35933f4e2f31c0bf3eb81a053a4c8c1a5",
+    "artifacts": [
+      {
+        "name": "core-runtime-2.2.0.aar",
+        "sha256": "a1be5e0caa2b07623862af6ae21b3ab0718123245184d0e30dea81b53f990a47"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.autofill:autofill:1.0.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/autofill/autofill/1.0.0/autofill-1.0.0.pom",
+    "pomSha256": "3677abead5d4e06cf76cbacb954151e051779c2274494451fb424e375aa9e450",
+    "artifacts": [
+      {
+        "name": "autofill-1.0.0.aar",
+        "sha256": "c9468f56e05006ea151a426c54957cd0799b8b83a579d2846dd22061f33e5ecd"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.collection:collection-jvm:1.5.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/collection/collection-jvm/1.5.0/collection-jvm-1.5.0.pom",
+    "pomSha256": "11c415864d3402f61d426e67210158dce1b04680412526a994f1823ecd3cb388",
+    "artifacts": [
+      {
+        "name": "collection-jvm-1.5.0.jar",
+        "sha256": "70b35924e4babcdffa37d0e575ee039c56a2d97123342624c48b603233704341"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.collection:collection-ktx:1.5.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/collection/collection-ktx/1.5.0/collection-ktx-1.5.0.pom",
+    "pomSha256": "983f8d0630d072d5bfcd166a498ac7213f3a44a98c09051004ce96429d867cea",
+    "artifacts": [
+      {
+        "name": "collection-ktx-1.5.0.jar",
+        "sha256": "939b4a8697640e77d83e4e8b4c4a9d18f8130198c5961194af8dd9db9dc7c353"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.collection:collection:1.5.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/collection/collection/1.5.0/collection-1.5.0.pom",
+    "pomSha256": "2d65c8d0b36d4b4faadc44aff9bade23d871d7159eedf2b3f02d802b34b77a57",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.animation:animation-android:1.8.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-android/1.8.0/animation-android-1.8.0.pom",
+    "pomSha256": "5afe8c2c1baf47624b13c8ce45cb8ed4da05e713a891406c2b64299a634f16a6",
+    "artifacts": [
+      {
+        "name": "animation.aar",
+        "sha256": "034633546fe3d2637843c1ed71fcba4af138add2768ff8cc21663fc7aa9193b6"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.animation:animation-core-android:1.8.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core-android/1.8.0/animation-core-android-1.8.0.pom",
+    "pomSha256": "1f3364a6b918290c10611aee1ccf5a28c154ec537a73eadfbdd5e500bb6dbb50",
+    "artifacts": [
+      {
+        "name": "animation-core-release.aar",
+        "sha256": "89e48f6849cb0e27b0b52ea1194c58a998fd57e4049518d7ac9c4b970fa280e6"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.animation:animation-core:1.8.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core/1.8.0/animation-core-1.8.0.pom",
+    "pomSha256": "4c2af4df35e043d8260f53b4e395b784212a580c4d3f98dd1c3ab128462553f9",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.animation:animation:1.8.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation/1.8.0/animation-1.8.0.pom",
+    "pomSha256": "d6fbae668b0461b581f1129b620f5c3e614db52bf32bfdf437566c5dbe8af2ce",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.foundation:foundation-android:1.8.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-android/1.8.0/foundation-android-1.8.0.pom",
+    "pomSha256": "41ba1cef0d715d1ca01edda8ea63ba36d7c8302765213bc4f61d6524bcb379f9",
+    "artifacts": [
+      {
+        "name": "foundation-release.aar",
+        "sha256": "65baff71c77bda622a21202c9bbc7427568fe6ffaec89430dbf74ef37716da54"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.foundation:foundation-layout-android:1.8.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout-android/1.8.0/foundation-layout-android-1.8.0.pom",
+    "pomSha256": "53ea29e86513668cab63746ea1e440571d0708dd5481a2e4c2328ca71d0166c8",
+    "artifacts": [
+      {
+        "name": "foundation-layout-release.aar",
+        "sha256": "e02d55c6dedef63926cfc2a88693e5cc2c569d000f349e43ae616c9c03bdb70e"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.foundation:foundation-layout:1.8.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout/1.8.0/foundation-layout-1.8.0.pom",
+    "pomSha256": "4ffabeb773e62d7269c11e6b23df119d6a8442967c7bb67fdccf26b27d9abd46",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.foundation:foundation:1.8.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation/1.8.0/foundation-1.8.0.pom",
+    "pomSha256": "355ee0963a9e71d494502c8b1b3ebf78f111c700a8c525abd9da801cef884305",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.material3:material3-android:1.3.2",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-android/1.3.2/material3-android-1.3.2.pom",
+    "pomSha256": "6f7aa2f96e971fab29637c01e1427116deed4f01b9be6ffb465a67520d9bdf74",
+    "artifacts": [
+      {
+        "name": "material3-release.aar",
+        "sha256": "847666d9fc2d4348b6ec76a6a6094f14fb60de631ee4f6992004ec71a4f44336"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.material3:material3:1.3.2",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/1.3.2/material3-1.3.2.pom",
+    "pomSha256": "2f338a1aa3a9c029b6e65871387faa8e975426faef1c6f7ab9f758c3955f58e7",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.material:material-android:1.8.0",
+    "scopes": [
+      "debug",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material-android/1.8.0/material-android-1.8.0.pom",
+    "pomSha256": "aef11d52d8d7c94ab7e912526bd7185c7944a32f5e28f5c8abf7d6bbc662f39c",
+    "artifacts": [
+      {
+        "name": "material-release.aar",
+        "sha256": "2c34f2427910afafad8bcafb21dc521a41bfaa797e5075e5936a1a5ad246234e"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.material:material-icons-core-android:1.7.8",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-core-android/1.7.8/material-icons-core-android-1.7.8.pom",
+    "pomSha256": "df671e1144120b43f83464e1e94ff828d0ded8132b3b15b86de07f1b82d0d932",
+    "artifacts": [
+      {
+        "name": "material-icons-core-release.aar",
+        "sha256": "332c06b25e662cc417fb087e76b8faa5cb249f4992ffa3360084a3d4ab882284"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.material:material-icons-core:1.7.8",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-core/1.7.8/material-icons-core-1.7.8.pom",
+    "pomSha256": "eeefc6cd1c66baf21dbf4e916c46504017787784cd2327233cec23806422299a",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.material:material-icons-extended-android:1.7.8",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-extended-android/1.7.8/material-icons-extended-android-1.7.8.pom",
+    "pomSha256": "e1582bfe84d5df59487c3ed2d3399601dc2a16241708ecb6721a25809df8558e",
+    "artifacts": [
+      {
+        "name": "material-icons-extended-release.aar",
+        "sha256": "64e86269f1106848981dd76f0046f81b46f3bd92efb22645de8fd044c0402b61"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.material:material-icons-extended:1.7.8",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-extended/1.7.8/material-icons-extended-1.7.8.pom",
+    "pomSha256": "dad3723163c1b04d0c4cce4d280e7ddc1041b08d73b8c4f8d07a67c755758515",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.material:material-ripple-android:1.8.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple-android/1.8.0/material-ripple-android-1.8.0.pom",
+    "pomSha256": "759255ac0ec8fd8775a6c84eb5b260e3319f0eb8816378da500111a4cb5e95f9",
+    "artifacts": [
+      {
+        "name": "material-ripple.aar",
+        "sha256": "5b1ad1a577c36068b1285afaf75cc55938c145f1eaaff4ef526411e70b692d37"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.material:material-ripple:1.8.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple/1.8.0/material-ripple-1.8.0.pom",
+    "pomSha256": "fe5cb9db3100b93c2b8e2e9b30f41cf7dcff661bee3354be425532f011ba4462",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.material:material:1.8.0",
+    "scopes": [
+      "debug",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material/1.8.0/material-1.8.0.pom",
+    "pomSha256": "5916ccb7d06a1f00408acb04e7ba85a38af8dfdb2075cd6b9495c63a3afa643d",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.runtime:runtime-android:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-android/1.8.0/runtime-android-1.8.0.pom",
+    "pomSha256": "c201852efd0d7159ea0962043f8f27c18ff71330b51a6ce0ebca660d97f50d12",
+    "artifacts": [
+      {
+        "name": "runtime-release.aar",
+        "sha256": "08026344536084655958120bcc3aa8fd812bb44e0b819b3fe2e7a023f421afd8"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.runtime:runtime-saveable-android:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-saveable-android/1.8.0/runtime-saveable-android-1.8.0.pom",
+    "pomSha256": "dc4b72c2f43f4e921ff64423073ae54caa66ad9df7f396167b2ae7a0d7753e60",
+    "artifacts": [
+      {
+        "name": "runtime-saveable-release.aar",
+        "sha256": "b47aad0ca15212fe95c15c4048b4f089ce054a6f798b1cb6c457f6bafb132918"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.runtime:runtime-saveable:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-saveable/1.8.0/runtime-saveable-1.8.0.pom",
+    "pomSha256": "5f8ff00d8fd3e46a45c88788198720ace5d55f371070c756340c5a645e35c3d1",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.runtime:runtime:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime/1.8.0/runtime-1.8.0.pom",
+    "pomSha256": "ec80f3cad5076bfc16f62be511564664ac15c11a9b853958dfca0c752bbcecfa",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-android:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-android/1.8.0/ui-android-1.8.0.pom",
+    "pomSha256": "9c32de96eb58db5f2434472c812bf5797e320cede3bd334798b64b5bdb93e685",
+    "artifacts": [
+      {
+        "name": "ui-release.aar",
+        "sha256": "afdb5045a34bbd5929000b798066e14ee8a2d17b9573e6d14dcd9e80245ec7b9"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-geometry-android:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-geometry-android/1.8.0/ui-geometry-android-1.8.0.pom",
+    "pomSha256": "7e4ae4cee089497c9e4193f4d5c3f1abe4bdebd6d2c82e7144698865efa438d6",
+    "artifacts": [
+      {
+        "name": "ui-geometry.aar",
+        "sha256": "6feafca0f09b6fa2d91b8c4216f534be9a59af01990dc2143b7e0829a8e1e58e"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-geometry:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-geometry/1.8.0/ui-geometry-1.8.0.pom",
+    "pomSha256": "dd5427647a5df5a46ae400b83f742e9d8f6a06c7d250fc9baa1e2ec9e33e82e9",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-graphics-android:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-graphics-android/1.8.0/ui-graphics-android-1.8.0.pom",
+    "pomSha256": "8a01ec69749e8a7aa65ea1fa246fc959229425f2c6a7e85cf221b9d57f5c6bb3",
+    "artifacts": [
+      {
+        "name": "ui-graphics-release.aar",
+        "sha256": "45fadd2d08b4527021651320149503c85ca6ed40b026470db17651661a1b30f4"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-graphics:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-graphics/1.8.0/ui-graphics-1.8.0.pom",
+    "pomSha256": "e0bc747927899f43bd4bab301bf4e1a4cb3c2f88bf12821db6659cddb2714b3c",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-test-android:1.8.0",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-test-android/1.8.0/ui-test-android-1.8.0.pom",
+    "pomSha256": "45e9ee12c0111b3aa9179c188612220f1e464e8dddcdfd1d5ed394f9a2f22dce",
+    "artifacts": [
+      {
+        "name": "ui-test-release.aar",
+        "sha256": "7d6a24fc86617bcd3fb1c87ffcab41c572e0517c6e8ddedc034d8db73ecee841"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-test-junit4-android:1.8.0",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-test-junit4-android/1.8.0/ui-test-junit4-android-1.8.0.pom",
+    "pomSha256": "fcfbf7b8280d2139d7d8ea9fb18d06e925153dff05cd483d188781e1d3fe06c0",
+    "artifacts": [
+      {
+        "name": "ui-test-junit4-release.aar",
+        "sha256": "1e540a541a64489f7f8b7506682489cc1c702afe12e0e0ce25359f5937198c1b"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-test-junit4:1.8.0",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-test-junit4/1.8.0/ui-test-junit4-1.8.0.pom",
+    "pomSha256": "c6459e7ff219a3434468eaf627d9777e91a795455ea94456a428da2b024b746b",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-test-manifest:1.8.0",
+    "scopes": [
+      "debug",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-test-manifest/1.8.0/ui-test-manifest-1.8.0.pom",
+    "pomSha256": "e865eef90c0d3a523a11606c0704dc919c3ff2c29ca2ca7b5973bb7c785f5080",
+    "artifacts": [
+      {
+        "name": "ui-test-manifest-1.8.0.aar",
+        "sha256": "2be40216ea6bc3a378db6bcfaf382e610d8d30c40fa3fbdb9450b73378047bba"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-test:1.8.0",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-test/1.8.0/ui-test-1.8.0.pom",
+    "pomSha256": "161e49789a30089606d5ad80ac28ea8ea4bb3a67b3b1c72014748429aaa399a7",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-text-android:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-text-android/1.8.0/ui-text-android-1.8.0.pom",
+    "pomSha256": "e0ecf5e3ab27d2787835ef0f8a4238fe196882ef30a3f13af92cf4e2e03da83b",
+    "artifacts": [
+      {
+        "name": "ui-text-release.aar",
+        "sha256": "1e229e09be640e3a84a952da01363b74eadb637f0e0b8a61d55947c813bfb90e"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-text:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-text/1.8.0/ui-text-1.8.0.pom",
+    "pomSha256": "16b8ac9493ba782086b705aec18b7944a5d8b86a85969a5fd2437cc590a09808",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-tooling-android:1.8.0",
+    "scopes": [
+      "debug",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-android/1.8.0/ui-tooling-android-1.8.0.pom",
+    "pomSha256": "9ab7744d27c46de52414ea94b4e460e2bc2d2cdd63881d78b637b57131e7642a",
+    "artifacts": [
+      {
+        "name": "ui-tooling-release.aar",
+        "sha256": "3fd98814504137b451c7e0a7a937d447e777cc334044899dc097c0b9372125a7"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-tooling-data-android:1.8.0",
+    "scopes": [
+      "debug",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-data-android/1.8.0/ui-tooling-data-android-1.8.0.pom",
+    "pomSha256": "793942ada997815a2fd0fb48baa24431708d5ddc87bc6a330431d357768eeda0",
+    "artifacts": [
+      {
+        "name": "ui-tooling-data.aar",
+        "sha256": "3b49013028a098560041cfbf650d9737d6b2e8129171ff232f2f47d2b726209c"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-tooling-data:1.8.0",
+    "scopes": [
+      "debug",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-data/1.8.0/ui-tooling-data-1.8.0.pom",
+    "pomSha256": "7b26f78bf8c3e14d7be866cf0af77abce0ea25b287995669cab0a5143a1b049a",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-tooling-preview-android:1.8.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-preview-android/1.8.0/ui-tooling-preview-android-1.8.0.pom",
+    "pomSha256": "c30780715a0e61491d6b0d901f445327feb0e61a646899d035f828e6d07bede3",
+    "artifacts": [
+      {
+        "name": "ui-tooling-preview.aar",
+        "sha256": "36dbe5fcce114b4610565d69c11ea61a44e0e1a622e7239c5ccc550051c51731"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-tooling-preview:1.8.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-preview/1.8.0/ui-tooling-preview-1.8.0.pom",
+    "pomSha256": "63b77c9128836c8dbc8cfc68944536cabc4018234baa70b881119963e761f219",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-tooling:1.8.0",
+    "scopes": [
+      "debug",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling/1.8.0/ui-tooling-1.8.0.pom",
+    "pomSha256": "08ad276185ab88c5309fdafe79894b711a5982df0e638af93f7c64f0dd2396c0",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-unit-android:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-unit-android/1.8.0/ui-unit-android-1.8.0.pom",
+    "pomSha256": "0566648f310a19cbbdcec21f8e73f41e886e7f8a8ffeead9c84a78d3f2f7ad9b",
+    "artifacts": [
+      {
+        "name": "ui-unit-release.aar",
+        "sha256": "948888d377c05d00709d1e84c65cbb8cf3d8dc567a06b97b22a1855c4fe72057"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-unit:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-unit/1.8.0/ui-unit-1.8.0.pom",
+    "pomSha256": "fe840d784262d56d9f5538967fef001a0fcebcfc41324983c4166eb2b5104757",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-util-android:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-util-android/1.8.0/ui-util-android-1.8.0.pom",
+    "pomSha256": "60f9b725ba72ba924d78ac83b10b4bee83c5397e6056ccdb5ec55d2db8fe5bc0",
+    "artifacts": [
+      {
+        "name": "ui-util-release.aar",
+        "sha256": "24c8c6fdd1ee2d883f2c7cb97c71db09fe91d5b49f12d5922db1633a23070be8"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui-util:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-util/1.8.0/ui-util-1.8.0.pom",
+    "pomSha256": "65fe81c1f48ad0cc4a9f962051a23292533c7fc54d86bd28e13fd3bc6e266cdf",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose.ui:ui:1.8.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui/1.8.0/ui-1.8.0.pom",
+    "pomSha256": "7020e111426a0de1dbb8b9105ee9cb10f9f074e16aa77d0361fe3b3d7e4f078f",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.compose:compose-bom:2025.04.01",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/2025.04.01/compose-bom-2025.04.01.pom",
+    "pomSha256": "ab8e88fe6b5e49616c2b8bb322c55a227fcc96b0056d45fea680af6cf98d872e",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.concurrent:concurrent-futures-ktx:1.1.0",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/concurrent/concurrent-futures-ktx/1.1.0/concurrent-futures-ktx-1.1.0.pom",
+    "pomSha256": "c903f8f51e3f4ea5e7e1f0a6fe3be873c357221227d103d08d7fd042f4b7570c",
+    "artifacts": [
+      {
+        "name": "concurrent-futures-ktx-1.1.0.jar",
+        "sha256": "1968bf52039e38636aa6f114cd17d7256919d1e8997417716fef9d1da1f24d85"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.concurrent:concurrent-futures:1.1.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/concurrent/concurrent-futures/1.1.0/concurrent-futures-1.1.0.pom",
+    "pomSha256": "748a34eb5d13d19d187adecaea82667fded5f1b0b98a655e13ed2e4a8b3d8ae6",
+    "artifacts": [
+      {
+        "name": "concurrent-futures-1.1.0.jar",
+        "sha256": "0ce067c514a0d1049d1bebdf709e344ed3266fe9744275682937cdcb13334e9e"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.core:core-ktx:1.13.1",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/1.13.1/core-ktx-1.13.1.pom",
+    "pomSha256": "31cc345b8c6cdd2046dcf67872df8a8cb4f44ea0cade4df80002caa7e3b71809",
+    "artifacts": [
+      {
+        "name": "core-ktx-1.13.1.aar",
+        "sha256": "19ba50d094c7368ede1b4ccf1195ceb83e35970736593f823e5af716f8d05d70"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.core:core-viewtree:1.0.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/core/core-viewtree/1.0.0/core-viewtree-1.0.0.pom",
+    "pomSha256": "d4f2ed1176fa8c5612b80f74c952a8799142a9ed36022a1a238fde5b140580d9",
+    "artifacts": [
+      {
+        "name": "core-viewtree-1.0.0.aar",
+        "sha256": "dc1b678d58ebcf2bfa1587be68ff826694ce3d221251b9ef30d4d4b36297e6de"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.core:core:1.13.1",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/core/core/1.13.1/core-1.13.1.pom",
+    "pomSha256": "527abfa5a8d6af748b37e1c0162d1633a2d5ea4387b0205a8b436b6214ba1cf6",
+    "artifacts": [
+      {
+        "name": "core-1.13.1.aar",
+        "sha256": "2c27de199535675005553066597a4b20fa1eea7c228ab4ef6b32b5fe39ca1f59"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.customview:customview-poolingcontainer:1.0.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/customview/customview-poolingcontainer/1.0.0/customview-poolingcontainer-1.0.0.pom",
+    "pomSha256": "9fa62196c4c4e79b6a58dbb38a8c022bef8db21989d7dae2da0f6f5b66289a9c",
+    "artifacts": [
+      {
+        "name": "customview-poolingcontainer-1.0.0.aar",
+        "sha256": "3584102fc49bf399c56e3b7be4bfe12000c46112320cd8cf85cc0a8f93f3e752"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.databinding:databinding-common:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/databinding/databinding-common/8.9.2/databinding-common-8.9.2.pom",
+    "pomSha256": "ef747437820d6300ff7fb04234f27dfc43a4931b76f1c61e72dd06bd7b0fad6f",
+    "artifacts": [
+      {
+        "name": "databinding-common-8.9.2.jar",
+        "sha256": "66cab82639dac0f6c2433464c093b074d608c4bb887ec38a9b8bc4ac98126732"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.databinding:databinding-compiler-common:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/databinding/databinding-compiler-common/8.9.2/databinding-compiler-common-8.9.2.pom",
+    "pomSha256": "4a2ba129e5452569ee6c1a48876aa39cb8a8851a9b6d0e65c82f0d3c8d04a01a",
+    "artifacts": [
+      {
+        "name": "databinding-compiler-common-8.9.2.jar",
+        "sha256": "1a0e56a5e6ca68e2525d89ad0c907ce27863251e6db4b99cc2a225cf95850c05"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.emoji2:emoji2:1.4.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0.pom",
+    "pomSha256": "1f67221484f7d1260eb6e2b490cd4e7046bf5cb536276d79f972ad3f198b474d",
+    "artifacts": [
+      {
+        "name": "emoji2-1.4.0.aar",
+        "sha256": "433febd3434a45667176c76a64f3f205ca6335a6b544c5b5d57f25a38a375242"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.exifinterface:exifinterface:1.4.1",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/exifinterface/exifinterface/1.4.1/exifinterface-1.4.1.pom",
+    "pomSha256": "944e867584e20748613cc7610bd5fa10a968cc98cb59fdfdb863e9f0201df289",
+    "artifacts": [
+      {
+        "name": "exifinterface-1.4.1.aar",
+        "sha256": "17e17a6b86bb54074d3a7ecfa695ab920eaff4cf667a8371ed82e377580cfcf6"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.graphics:graphics-path:1.0.1",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-path/1.0.1/graphics-path-1.0.1.pom",
+    "pomSha256": "866fb357c7146f5f7678ad44e4bc6c2823d568defce1ed2805bb6c899606b228",
+    "artifacts": [
+      {
+        "name": "graphics-path-1.0.1.aar",
+        "sha256": "8ca4032b6d79b351f0b59ad4b580eddbb9423e1652f7c958830687f1eee2ec03"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.interpolator:interpolator:1.0.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/interpolator/interpolator/1.0.0/interpolator-1.0.0.pom",
+    "pomSha256": "0ddc07cc39699f48ecd9ec894b5830c0f09e22e82959294edf37217224c88b7b",
+    "artifacts": [
+      {
+        "name": "interpolator-1.0.0.aar",
+        "sha256": "33193135a64fe21fa2c35eec6688f1a76e512606c0fc83dc1b689e37add7732a"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-common-java8:2.9.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common-java8/2.9.0/lifecycle-common-java8-2.9.0.pom",
+    "pomSha256": "cf39cf63ce66ddeb9f3b307d62c1044657acfee1fd9bfe438956cfa27955ef3d",
+    "artifacts": [
+      {
+        "name": "lifecycle-common-java8-2.9.0.jar",
+        "sha256": "497dd84de9f2fd46324f25f9a3af032d3a23d087e87af515c4b19435f6d6a651"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-common-jvm:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common-jvm/2.9.0/lifecycle-common-jvm-2.9.0.pom",
+    "pomSha256": "54beadc62da90fbe038dc30ead0605522b3697b61d91f76e4969b60202483cc1",
+    "artifacts": [
+      {
+        "name": "lifecycle-common-jvm-2.9.0.jar",
+        "sha256": "37d89b2101f074ac6c260917dabb185607645ee200aa3018c7c5bde70edcf184"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-common:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common/2.9.0/lifecycle-common-2.9.0.pom",
+    "pomSha256": "68635facb41349b06b869ce8fb2c630edd25a57c97e5ff098bbad15ffcf31ff6",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-livedata-core:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-livedata-core/2.9.0/lifecycle-livedata-core-2.9.0.pom",
+    "pomSha256": "20363ac987c763e48870234a0ed8fc7fd9a0597583e7c8b3b8416def7354a271",
+    "artifacts": [
+      {
+        "name": "lifecycle-livedata-core-2.9.0.aar",
+        "sha256": "64f96b52c70895807f3020e2e8fa11f3ec2da9c157f62aae21a2c9d3b484a747"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-process:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-process/2.9.0/lifecycle-process-2.9.0.pom",
+    "pomSha256": "ad86f00646155856b83456ed6f04c3165c4f9205088d555b93c7e7deaf560916",
+    "artifacts": [
+      {
+        "name": "lifecycle-process-2.9.0.aar",
+        "sha256": "c15ce972cc28936a596a9cd256b32f22768a61d5dd810fa56ba945522a0ee7a5"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-runtime-android:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-android/2.9.0/lifecycle-runtime-android-2.9.0.pom",
+    "pomSha256": "5db05802cf540514dcc2ea581a4f67f996546cba568d9bb14bf273b29cd0233c",
+    "artifacts": [
+      {
+        "name": "lifecycle-runtime-release.aar",
+        "sha256": "d4223ae6a8447677267dff22863b6d6988ca68b4d27ca6d74b81046b04794257"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-runtime-compose-android:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-compose-android/2.9.0/lifecycle-runtime-compose-android-2.9.0.pom",
+    "pomSha256": "e3dbf11d16a7872fa98add5916522f4b179eb3d5f4fc1e04748d38f5910df060",
+    "artifacts": [
+      {
+        "name": "lifecycle-runtime-compose-release.aar",
+        "sha256": "5f68bcea0cf1daac5320a2fd57157237e30945cf7e6586717fbc714b35b32e6f"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-runtime-compose:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-compose/2.9.0/lifecycle-runtime-compose-2.9.0.pom",
+    "pomSha256": "5d48bc6e62c8075b3b30bc9f12fc0c376a69a95388f47a442117bc6b18392099",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-ktx-android/2.9.0/lifecycle-runtime-ktx-android-2.9.0.pom",
+    "pomSha256": "8dd817a9b6767b2b9e93698bda6b6c9dd72306a530c028f807bcdf36b31cb119",
+    "artifacts": [
+      {
+        "name": "lifecycle-runtime-ktx.aar",
+        "sha256": "333fa2ce6db70ac372b791dfeba99c02c0d97b1a8b4ab4a84d4762466d12b207"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-runtime-ktx:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-ktx/2.9.0/lifecycle-runtime-ktx-2.9.0.pom",
+    "pomSha256": "b4545401dbd055fd04903d4698623d5bb406dde2e32800d80a61e5824f477da9",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-runtime:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime/2.9.0/lifecycle-runtime-2.9.0.pom",
+    "pomSha256": "d0142198185e44992924aa0e8c67b0795b127139203abc8715957c56756957f8",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-viewmodel-android:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-android/2.9.0/lifecycle-viewmodel-android-2.9.0.pom",
+    "pomSha256": "75d3a8e143aaaf489b07434c4e30030942b1a82a699b229bf887377b603c3f91",
+    "artifacts": [
+      {
+        "name": "lifecycle-viewmodel-release.aar",
+        "sha256": "fa9d7511a8fe0d5edc53099706d64f37621dcfeb9f2c557369ed83645fc87a23"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-viewmodel-compose-android:2.9.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-compose-android/2.9.0/lifecycle-viewmodel-compose-android-2.9.0.pom",
+    "pomSha256": "f4b04cb11e1a921c09ea6739d4a80ce1529898434770772844c67d999d8b5dfc",
+    "artifacts": [
+      {
+        "name": "lifecycle-viewmodel-compose-release.aar",
+        "sha256": "7d7ffc0cc76c9581413ca8a9ae3f67696e49eca80b3643cbad924287911f4e80"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-viewmodel-compose:2.9.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-compose/2.9.0/lifecycle-viewmodel-compose-2.9.0.pom",
+    "pomSha256": "d3375ede03d92b2d4f513e1eb1a6060545c78f068e75387f781dd6f43baa015b",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-ktx/2.9.0/lifecycle-viewmodel-ktx-2.9.0.pom",
+    "pomSha256": "99c4a88d509f4c43a681d14d20948182641691b74f6dd6c4d6996caabbd4c677",
+    "artifacts": [
+      {
+        "name": "lifecycle-viewmodel-ktx-2.9.0.aar",
+        "sha256": "af42fd84f4e52b44dcabaf9ecf94120553929bc1a059beb2240a9ec1dbee814f"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.9.0/lifecycle-viewmodel-savedstate-android-2.9.0.pom",
+    "pomSha256": "02f383e140adfc2bd5c94e15ec994d9069a4d4538a3700f5cf31b2774f156768",
+    "artifacts": [
+      {
+        "name": "lifecycle-viewmodel-savedstate-release.aar",
+        "sha256": "db367838716e55866823c6deed62fcec23fce487bf2a8fa565a36f149ab3d1ef"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-savedstate/2.9.0/lifecycle-viewmodel-savedstate-2.9.0.pom",
+    "pomSha256": "76ca959ea12a33a3c608fd1f2448a48909d38e930d8f38c580374ea60f1a38cc",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-viewmodel:2.9.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel/2.9.0/lifecycle-viewmodel-2.9.0.pom",
+    "pomSha256": "f49d4b68b6854111e4d193c90c9a4b75840ad2f373b2ed1842cb56ac50b6a846",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.profileinstaller:profileinstaller:1.4.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/profileinstaller/profileinstaller/1.4.0/profileinstaller-1.4.0.pom",
+    "pomSha256": "d5fe39981a3b4b7c39585130da0bfc93835054c834a438d3e63e065e5f78be55",
+    "artifacts": [
+      {
+        "name": "profileinstaller-1.4.0.aar",
+        "sha256": "d502141fcce902430f62b674c32aecd0f75262e7ee2cd15c74adb617cd13130a"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.savedstate:savedstate-android:1.3.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-android/1.3.0/savedstate-android-1.3.0.pom",
+    "pomSha256": "22ebd3d8b1e2c8bfa0ded23fe2f0179961683daa25b476deb991350c6ca94c38",
+    "artifacts": [
+      {
+        "name": "savedstate-release.aar",
+        "sha256": "210b6909bbd515dbf415905cbb220fca93a87fa546838f754077ebc8e0488590"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.savedstate:savedstate-ktx:1.3.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-ktx/1.3.0/savedstate-ktx-1.3.0.pom",
+    "pomSha256": "757560e597520f07044b1e033bbde439bf1fbe47eec916186735eed0999cd3e7",
+    "artifacts": [
+      {
+        "name": "savedstate-ktx-1.3.0.aar",
+        "sha256": "45c5f6412840f50de7bf7d9b1c4a8c81ea236832487a1138cb320b8c997416f2"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.savedstate:savedstate:1.3.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate/1.3.0/savedstate-1.3.0.pom",
+    "pomSha256": "dc5a6c42f3f4ecd3747f6dfece0cdf68b67842c70945686af17c74030df9e515",
+    "artifacts": []
+  },
+  {
+    "coordinate": "androidx.startup:startup-runtime:1.1.1",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/startup/startup-runtime/1.1.1/startup-runtime-1.1.1.pom",
+    "pomSha256": "f4114b5c6859bb1bc3caf281cb6d6f25998fa7f7292c64ceaea74a93210e746b",
+    "artifacts": [
+      {
+        "name": "startup-runtime-1.1.1.aar",
+        "sha256": "e0a6329a371262fe4c450372b70fdaf33b769ef6917094723787cfce896b1dd3"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.test.espresso:espresso-core:3.6.1",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/test/espresso/espresso-core/3.6.1/espresso-core-3.6.1.pom",
+    "pomSha256": "da9426b4af8e2c8d0fbcb28d1397868d92d5e07e1d3d88e37a9cee0f5ac2b764",
+    "artifacts": [
+      {
+        "name": "espresso-core-3.6.1.aar",
+        "sha256": "2495daa4d35cc0e6e6de4566d53a6e04cc13c316fe32c1a7ede13571ff11ffdd"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.test.espresso:espresso-idling-resource:3.6.1",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/test/espresso/espresso-idling-resource/3.6.1/espresso-idling-resource-3.6.1.pom",
+    "pomSha256": "8dcb942e951ab2954e74003ddfcd4f899d26537d04be9209e10518069810645f",
+    "artifacts": [
+      {
+        "name": "espresso-idling-resource-3.6.1.aar",
+        "sha256": "bc63a8780f1c707724e389f530cb2e1a6847da97f6a8114604c002aba2fd86ca"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.test.espresso:espresso-intents:3.6.1",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/test/espresso/espresso-intents/3.6.1/espresso-intents-3.6.1.pom",
+    "pomSha256": "9b833ef41f1c7a1b9235763ae5a1ebc5f8c4b26bc4ba7b893c6949795353af94",
+    "artifacts": [
+      {
+        "name": "espresso-intents-3.6.1.aar",
+        "sha256": "6a2c181d5eac8b3c036e341c00a3a0b7279aaf312503266db25a3a333b7ccc42"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.test.ext:junit:1.2.1",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/test/ext/junit/1.2.1/junit-1.2.1.pom",
+    "pomSha256": "983e474e47aafea0d078c4bd0b72aab1a292aceac198856371a02e1e1cb51751",
+    "artifacts": [
+      {
+        "name": "junit-1.2.1.aar",
+        "sha256": "7b146a73c545b983430d2fae0081df67c76722c19a9abd2904e131696a8c5b20"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.test.services:storage:1.5.0",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/test/services/storage/1.5.0/storage-1.5.0.pom",
+    "pomSha256": "81aa4b6bacb955c15edbe9bb2ed600b7e97d2c094b0369f4eec86eca3b23465d",
+    "artifacts": [
+      {
+        "name": "storage-1.5.0.aar",
+        "sha256": "d59621845cff5ff5e8a6906445ef1b2d83624d796cbfad9a52e86a3ab42f8c48"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.test:core:1.6.1",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/test/core/1.6.1/core-1.6.1.pom",
+    "pomSha256": "44d102e5879664a4a4e1006881f2e6d886af99db362d20cb9a659d997b32464b",
+    "artifacts": [
+      {
+        "name": "core-1.6.1.aar",
+        "sha256": "7a7af31c21785ddb7c4319c838847e6d4d9b5bb531f3a951481ec3b98780bf51"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.test:monitor:1.7.2",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/test/monitor/1.7.2/monitor-1.7.2.pom",
+    "pomSha256": "388fe58cf6062ffcce209853ac5c006d1d6efee9ba76b16fabfb45a7f26521ce",
+    "artifacts": [
+      {
+        "name": "monitor-1.7.2.aar",
+        "sha256": "868cc120d10d024b886fa157e1e1eaee0e6a8e5d55e7f765ef41d8fc0fea775b"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.test:rules:1.6.1",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/test/rules/1.6.1/rules-1.6.1.pom",
+    "pomSha256": "95e4d7a15e6ba497f43357687ec45b46f8e17e1a75d7586a326a96522692c636",
+    "artifacts": [
+      {
+        "name": "rules-1.6.1.aar",
+        "sha256": "49159517c0112e7f2c4174e50d0dfc4d198f2f2e26138473638d8d58e473e06f"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.test:runner:1.6.2",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/test/runner/1.6.2/runner-1.6.2.pom",
+    "pomSha256": "e6abf0cb643a79f3e120b3d6a03dd8906f8d6a9edb73cfbb7a64048d073a4f16",
+    "artifacts": [
+      {
+        "name": "runner-1.6.2.aar",
+        "sha256": "d8eac6d9864f432b15962b2c2739a7b31685c87777364ac97323c9e4b2c94744"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.tracing:tracing:1.0.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing/1.0.0/tracing-1.0.0.pom",
+    "pomSha256": "cd0299a90d4720d78f1cfb5ff7505f4dbc1a70d05fe23fd9f4d4b77ea59ca05e",
+    "artifacts": [
+      {
+        "name": "tracing-1.0.0.aar",
+        "sha256": "07b8b6139665b884a162eccf97891ca50f7f56831233bf25168ae04f7b568612"
+      }
+    ]
+  },
+  {
+    "coordinate": "androidx.versionedparcelable:versionedparcelable:1.1.1",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1.pom",
+    "pomSha256": "5f51e65873ca612de3838fa90d2ee95b8d040efd31b9c390a19bf94d615cdb2f",
+    "artifacts": [
+      {
+        "name": "versionedparcelable-1.1.1.aar",
+        "sha256": "57e8d93260d18d5b9007c9eed3c64ad159de90c8609ebfc74a347cbd514535a4"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.application:com.android.application.gradle.plugin:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/application/com.android.application.gradle.plugin/8.9.2/com.android.application.gradle.plugin-8.9.2.pom",
+    "pomSha256": "d087fd83e95cd3a11368aa37f4c7b7f8b8b0fc48cdc51c84ae3665716463010c",
+    "artifacts": []
+  },
+  {
+    "coordinate": "com.android.databinding:baseLibrary:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/databinding/baseLibrary/8.9.2/baseLibrary-8.9.2.pom",
+    "pomSha256": "51a0b6a0a6c8634e89f60d759c485398840f18fd1f879273dcc1a052bfc0b10a",
+    "artifacts": [
+      {
+        "name": "baseLibrary-8.9.2.jar",
+        "sha256": "794113709dab21b06c262b3795e73cb708fbacae61715f34361e1af6237a1870"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.analytics-library:crash:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/crash/31.9.2/crash-31.9.2.pom",
+    "pomSha256": "cbd6063ad6441c9fad930471b35b0c38dbf1e90e3feacd78af9b2ca0c7a9d956",
+    "artifacts": [
+      {
+        "name": "crash-31.9.2.jar",
+        "sha256": "cca97ac29a1329bd310a3e832b6e57f46227e501aa529c00a63df217c5d7df41"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.analytics-library:protos:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/protos/31.9.2/protos-31.9.2.pom",
+    "pomSha256": "957fa43da6268df97e5b4a5f7b6d11f555a2f1c629e1fd5fbb6f182aaefee37d",
+    "artifacts": [
+      {
+        "name": "protos-31.9.2.jar",
+        "sha256": "dd20d4e47ca890b7c352f6f73c87c22f14c218083f1e5ebad9c013e8ba7e4af0"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.analytics-library:shared:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/shared/31.9.2/shared-31.9.2.pom",
+    "pomSha256": "44c09e47e62a614d21deb2ddcdb554cdc934ecb474ce2f66c217eee1ea3aa528",
+    "artifacts": [
+      {
+        "name": "shared-31.9.2.jar",
+        "sha256": "38d3fda1ac4cb0f8974a4868da1361a03cfab930e52e5729d99bade40382459c"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.analytics-library:tracker:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/tracker/31.9.2/tracker-31.9.2.pom",
+    "pomSha256": "6ad685c3103d452ef644358be6db8ded1c68e973807f5436ee755baa7ac5c88d",
+    "artifacts": [
+      {
+        "name": "tracker-31.9.2.jar",
+        "sha256": "0fc55e4d215f4b021d881172acef82464061d962dfebb113a0540dc7045928e5"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.pom",
+    "pomSha256": "5c9d42e6b7e35d4d8d02e0a322cf26693b3ec3642b107c8f0be5a721d45a0c6d",
+    "artifacts": [
+      {
+        "name": "jetifier-core-1.0.0-beta10.jar",
+        "sha256": "26abb4a13927d9062169c504c9e94fe80e9ae3a4f7b5ab8875ab007536a91f5e"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.pom",
+    "pomSha256": "33b17f396989404a49174748569bc8edf4e39a62a42a35ce93dca5c0e4ba0842",
+    "artifacts": [
+      {
+        "name": "jetifier-processor-1.0.0-beta10.jar",
+        "sha256": "c5067a7b928237a1271a5e9cb5710e9f80b4973293945bc51e3a4c864ea4bfed"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build:aapt2-proto:8.9.2-12782657",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/8.9.2-12782657/aapt2-proto-8.9.2-12782657.pom",
+    "pomSha256": "f8c8b34cb022b8b30cb35eb53d5eddf1d38b84d42a356284cb7853cbecd8219e",
+    "artifacts": [
+      {
+        "name": "aapt2-proto-8.9.2-12782657.jar",
+        "sha256": "cfbafb9b5ed4b3ae666cf08595d4fcb5784ff5b2f312d982ca378b7f0e47bdaf"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build:aaptcompiler:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/8.9.2/aaptcompiler-8.9.2.pom",
+    "pomSha256": "50e3f66d3429d2ae1a1f22a75cf5b6bd954298f1601c75c4b43bd2eaed6266a6",
+    "artifacts": [
+      {
+        "name": "aaptcompiler-8.9.2.jar",
+        "sha256": "20b87ab9048ae93fd5eeb851563333bc612dfc9a819b81c6b1168bd600d5e160"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build:apksig:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/apksig/8.9.2/apksig-8.9.2.pom",
+    "pomSha256": "bed256eaedc203ab2b634cf0a48c4c9dcff1fdbaf99fa85f51f818ac4a8dfbf3",
+    "artifacts": [
+      {
+        "name": "apksig-8.9.2.jar",
+        "sha256": "c070ed1394629d74641aa0906f60b2ffa1ee77e6366a1f93437f59717b1aeb89"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build:apkzlib:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/apkzlib/8.9.2/apkzlib-8.9.2.pom",
+    "pomSha256": "15eb193f9bc609fdbf728e2ef354a0a34c0a044392c32e9830d72903fb39c5dc",
+    "artifacts": [
+      {
+        "name": "apkzlib-8.9.2.jar",
+        "sha256": "1c1a67d6f4f186427ac166ebaa0dd867f595d5144fc925252b05ffb9d1a156b7"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build:builder-model:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/8.9.2/builder-model-8.9.2.pom",
+    "pomSha256": "bd70ddc049b7471b0cb5f8577fb2dd6448b9c6e33fcde39d2aa1765bf7ab651c",
+    "artifacts": [
+      {
+        "name": "builder-model-8.9.2.jar",
+        "sha256": "4c9d14c92e25b5e7bf22485bfbceb30ff15d85fe31fee9b7ef6ed39a1722799d"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build:builder-test-api:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/8.9.2/builder-test-api-8.9.2.pom",
+    "pomSha256": "7210269b5766266f5e0b1c1d3c5aeccde75d0d3fef646922e1f7989eeb1f8ef3",
+    "artifacts": [
+      {
+        "name": "builder-test-api-8.9.2.jar",
+        "sha256": "cc8b03a689d59c0dcc998c516ae66270cf3a5777f441d71b8c5272c720907363"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build:builder:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/8.9.2/builder-8.9.2.pom",
+    "pomSha256": "7c68addb3cdfa0dd247296b5b0cdbd1af0fd3eab5775a8699776845d493d4ac8",
+    "artifacts": [
+      {
+        "name": "builder-8.9.2.jar",
+        "sha256": "7dc1d36d12ee81300c5b1672aaae336d1c3cfe90a7b26b2b551389604150e53b"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build:bundletool:1.17.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/bundletool/1.17.2/bundletool-1.17.2.pom",
+    "pomSha256": "f342d06b5180e6eaba076a2a18a8e7fd66ae9b5f048964afb6ef42a023fa3752",
+    "artifacts": [
+      {
+        "name": "bundletool-1.17.2.jar",
+        "sha256": "166855cb81e10f2328a2931006f4801f422d8f4de5d717ec0f7f16fc2049a089"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build:gradle-api:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/8.9.2/gradle-api-8.9.2.pom",
+    "pomSha256": "64f45e96d9911a124b79a51812b2d54b42fc3d84d2e3e262926541a718f28132",
+    "artifacts": [
+      {
+        "name": "gradle-api-8.9.2.jar",
+        "sha256": "b63622110f239b02c9155a32c67aa7bf7c7afe54957ef2c961e3a3277c4db28f"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build:gradle-settings-api:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/8.9.2/gradle-settings-api-8.9.2.pom",
+    "pomSha256": "6b82533cf882c571964f9ddc3786fd2e2777643175df34de6b23af3f084cce53",
+    "artifacts": [
+      {
+        "name": "gradle-settings-api-8.9.2.jar",
+        "sha256": "a9454b5d1db19e004907a16d26c082b77f577cadc3ca87fd3e43f6834b6782a5"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build:gradle:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/8.9.2/gradle-8.9.2.pom",
+    "pomSha256": "97719184aefa93d3c5e8296c39860532227b8801a34c73376c0d9d0db7aa5580",
+    "artifacts": [
+      {
+        "name": "gradle-8.9.2.jar",
+        "sha256": "6c313d24d07ac393cfc7db5d63c5029e7d20b278781c42b2d22adf9bcc7dba30"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build:manifest-merger:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/31.9.2/manifest-merger-31.9.2.pom",
+    "pomSha256": "933a9f294571e53f174e056a1df3b8e7c0ad8706482072910f01e179b978f326",
+    "artifacts": [
+      {
+        "name": "manifest-merger-31.9.2.jar",
+        "sha256": "6663749b34182327c15fa5d888f868b467765d19730629789fedd3ff8c404492"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.build:transform-api:2.0.0-deprecated-use-gradle-api",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/build/transform-api/2.0.0-deprecated-use-gradle-api/transform-api-2.0.0-deprecated-use-gradle-api.pom",
+    "pomSha256": "7c62f3856e8abca1d79257925f26c12668693f5d95904056bbac88605cfd8575",
+    "artifacts": [
+      {
+        "name": "transform-api-2.0.0-deprecated-use-gradle-api.jar",
+        "sha256": "4de4a3d05e1c534c2db9e4588bf34082bb2bd232d8abb9727c430290ce225740"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.ddms:ddmlib:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/ddms/ddmlib/31.9.2/ddmlib-31.9.2.pom",
+    "pomSha256": "7a149763d4861a0f19409c714b9e12eb1bf9d8288ab6420c8214ecf160273739",
+    "artifacts": [
+      {
+        "name": "ddmlib-31.9.2.jar",
+        "sha256": "9cdca206e08fbc1f01daa1a0d64ead2a62b8ccc5941569f5181e27e4a6f5fba0"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.layoutlib:layoutlib-api:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/layoutlib/layoutlib-api/31.9.2/layoutlib-api-31.9.2.pom",
+    "pomSha256": "6ad001cef7d58acfab03ce753dd45a97c286c3075c09fd43dfd4425e1e66fee4",
+    "artifacts": [
+      {
+        "name": "layoutlib-api-31.9.2.jar",
+        "sha256": "29232e6007625b569e82798d2d8f559d8941ece630fe276e842cd818ebf94b17"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.lint:lint-model:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint-model/31.9.2/lint-model-31.9.2.pom",
+    "pomSha256": "8958b597bd989626129b8d041e9dc35ed448e449c88c06d05f33a3b04849547f",
+    "artifacts": [
+      {
+        "name": "lint-model-31.9.2.jar",
+        "sha256": "fd5c7d6609eaa2df61dee20dfed464072838e06d2fb2e82f434a8e0b97863374"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.lint:lint-typedef-remover:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint-typedef-remover/31.9.2/lint-typedef-remover-31.9.2.pom",
+    "pomSha256": "708a18814706c687c6da91b88399f8bb01757d3e39ebede89ec01b70b8c93823",
+    "artifacts": [
+      {
+        "name": "lint-typedef-remover-31.9.2.jar",
+        "sha256": "4a3ba3babfd79e6fc67bcef647fb4ecfeaf59b481b108f7c2eba4d1c5c6dea8e"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.utp:android-device-provider-ddmlib-proto:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/android-device-provider-ddmlib-proto/31.9.2/android-device-provider-ddmlib-proto-31.9.2.pom",
+    "pomSha256": "62368a3924d5348b8c4ccb0f7163d124ac4dcf7d4fa4225e4e51518bfce2606d",
+    "artifacts": [
+      {
+        "name": "android-device-provider-ddmlib-proto-31.9.2.jar",
+        "sha256": "047aecdd66e106137f77a52c442f1b83db7d6e8496899800251f206c7f39de65"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.utp:android-device-provider-gradle-proto:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/android-device-provider-gradle-proto/31.9.2/android-device-provider-gradle-proto-31.9.2.pom",
+    "pomSha256": "e72c8e345e8f57fb1c2d7847f0edbd3b468b52c68613d52595bed7c96ca3a042",
+    "artifacts": [
+      {
+        "name": "android-device-provider-gradle-proto-31.9.2.jar",
+        "sha256": "65a8291604bfde1f6f75ca8532a381439ec81fd958f32782ab0047fb61d9a7a1"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.utp:android-device-provider-profile-proto:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/android-device-provider-profile-proto/31.9.2/android-device-provider-profile-proto-31.9.2.pom",
+    "pomSha256": "06bc3609c6181b32ce982d0753b39edb9ce21b1659540b2927967ce3655a761a",
+    "artifacts": [
+      {
+        "name": "android-device-provider-profile-proto-31.9.2.jar",
+        "sha256": "3e7b098f6e3ecae31b6f7909c343b4ec09aa18d8a89f41bf92077ba4b056f453"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.utp:android-test-plugin-host-additional-test-output-proto:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/android-test-plugin-host-additional-test-output-proto/31.9.2/android-test-plugin-host-additional-test-output-proto-31.9.2.pom",
+    "pomSha256": "36028acc4bae69b817fcfb094d84142fc2115a04caf9952ba142ace4ac74dce2",
+    "artifacts": [
+      {
+        "name": "android-test-plugin-host-additional-test-output-proto-31.9.2.jar",
+        "sha256": "6ba7e6ac2208d74c1bb5f1d1464abafc6a45d8710b20455a2dc02adf8726bc83"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.utp:android-test-plugin-host-apk-installer-proto:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/android-test-plugin-host-apk-installer-proto/31.9.2/android-test-plugin-host-apk-installer-proto-31.9.2.pom",
+    "pomSha256": "024701499398b9801de94ce739dcabe9bc284555869829ec3d8ca3f73765df93",
+    "artifacts": [
+      {
+        "name": "android-test-plugin-host-apk-installer-proto-31.9.2.jar",
+        "sha256": "45705d61b21006e8533e6cf8ab7958a7de6decace68ed6c09db8ade1216d859c"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.utp:android-test-plugin-host-coverage-proto:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/android-test-plugin-host-coverage-proto/31.9.2/android-test-plugin-host-coverage-proto-31.9.2.pom",
+    "pomSha256": "4cce377fa23d85080ef6649a013a608d854a5393ec8f90b60b3190d2f6345db0",
+    "artifacts": [
+      {
+        "name": "android-test-plugin-host-coverage-proto-31.9.2.jar",
+        "sha256": "fa86719a3dc5de465f7e0c023184414c27f8fd53a34fd557289c0bf6df340244"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.utp:android-test-plugin-host-emulator-control-proto:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/android-test-plugin-host-emulator-control-proto/31.9.2/android-test-plugin-host-emulator-control-proto-31.9.2.pom",
+    "pomSha256": "4a291f96a0af6910acd6fb772c92d97df567937faa5bca4d989492a1f4b5b94c",
+    "artifacts": [
+      {
+        "name": "android-test-plugin-host-emulator-control-proto-31.9.2.jar",
+        "sha256": "a4f34aae0f9ffa026dbf7151436dd7ae53becb72622b40f2c479cac8943d9319"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.utp:android-test-plugin-host-logcat-proto:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/android-test-plugin-host-logcat-proto/31.9.2/android-test-plugin-host-logcat-proto-31.9.2.pom",
+    "pomSha256": "9b1bfde1a162f4d8bdfd158b5543c70c01a9f55f066a43d6b5a8aeb65b27d00b",
+    "artifacts": [
+      {
+        "name": "android-test-plugin-host-logcat-proto-31.9.2.jar",
+        "sha256": "c1f6ebbacdad559b6efe4eaa29561552b33156395f069cd9703fda09c462dea6"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.utp:android-test-plugin-host-retention-proto:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/android-test-plugin-host-retention-proto/31.9.2/android-test-plugin-host-retention-proto-31.9.2.pom",
+    "pomSha256": "bc6f29d54cf929019ab40489c75cb2829c8d915829fee46582b329c9a13522c4",
+    "artifacts": [
+      {
+        "name": "android-test-plugin-host-retention-proto-31.9.2.jar",
+        "sha256": "08f1af96115b2bd02cd4b684e194f5c5c2763f01c8f59e011d9aeccb3fef1863"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools.utp:android-test-plugin-result-listener-gradle-proto:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/android-test-plugin-result-listener-gradle-proto/31.9.2/android-test-plugin-result-listener-gradle-proto-31.9.2.pom",
+    "pomSha256": "6091529c81a823fdcf1d9f0fc16310c5d7f7ef060640d75a60704676e5893795",
+    "artifacts": [
+      {
+        "name": "android-test-plugin-result-listener-gradle-proto-31.9.2.jar",
+        "sha256": "d429b9312dffa0503381d1ee1b18a999bd901e7456612b2fb48c6a5d5a2caf88"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools:annotations:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/annotations/31.9.2/annotations-31.9.2.pom",
+    "pomSha256": "a275147e84ad1e356387442bb79a69f33e98bb24f1da8d32f8fe6c61bde2b347",
+    "artifacts": [
+      {
+        "name": "annotations-31.9.2.jar",
+        "sha256": "b25995fa7b220d35fbb8e325df071f8291691bfbaff9734c98e38f45ec2a73ee"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools:common:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/common/31.9.2/common-31.9.2.pom",
+    "pomSha256": "a583e879aaa64efd3a06c606f9aeff4497047dbcbaee4af06c64ef2fed779ac8",
+    "artifacts": [
+      {
+        "name": "common-31.9.2.jar",
+        "sha256": "2abaf6fc5590540de598719c4707bf1ae04ce7fef0b180c4a4e7378ce5ee8324"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools:dvlib:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/dvlib/31.9.2/dvlib-31.9.2.pom",
+    "pomSha256": "24c56fe010e17231935fc81b9e9f783da869b655d4878c1087267cfc2e631c15",
+    "artifacts": [
+      {
+        "name": "dvlib-31.9.2.jar",
+        "sha256": "e3cf3fdc947788dee8d5baa76cb72a66571174bc4741edf0e3bab97a7ca90e1b"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools:repository:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/repository/31.9.2/repository-31.9.2.pom",
+    "pomSha256": "b0829b45fa6ddcd84ddf7f802a55c23ee2dfbd27de384905daaed60019f4f96c",
+    "artifacts": [
+      {
+        "name": "repository-31.9.2.jar",
+        "sha256": "ee7331131b6d80dc83ea7d78fb6600847300733f2964d18861709c4d23075e08"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools:sdk-common:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/sdk-common/31.9.2/sdk-common-31.9.2.pom",
+    "pomSha256": "ac5df79119886bcca9c893b1074d6d7d2e34abbf5e27f94b4a64698ec336e18e",
+    "artifacts": [
+      {
+        "name": "sdk-common-31.9.2.jar",
+        "sha256": "8943a58b67ac7fb1a0321e7a52a87cfaaec248d3912536c3d728a8dc071fff24"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android.tools:sdklib:31.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://dl.google.com/dl/android/maven2/com/android/tools/sdklib/31.9.2/sdklib-31.9.2.pom",
+    "pomSha256": "b61aaf853824012e54a61b1e0cb55d3694a5f788323cb8f4c6eda02c020da370",
+    "artifacts": [
+      {
+        "name": "sdklib-31.9.2.jar",
+        "sha256": "ee9d81187dab97900640c41e2ae30c0ebaf4572dd56a7d7e34447c93d794c2fd"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android:signflinger:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/android/signflinger/8.9.2/signflinger-8.9.2.pom",
+    "pomSha256": "603073d348b52bb0a043d1c8f694ad2cd3fac6bc892657224c9e77e1960addc9",
+    "artifacts": [
+      {
+        "name": "signflinger-8.9.2.jar",
+        "sha256": "c1dca2c683634ee1a294298f9c7179578af6a86e080bdc40f961915bc5c8142f"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.android:zipflinger:8.9.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/android/zipflinger/8.9.2/zipflinger-8.9.2.pom",
+    "pomSha256": "3cf626b9b15eee96fe7eacc8f59b0416ac0a647cd14f6b9a0bd6c01d11fae372",
+    "artifacts": [
+      {
+        "name": "zipflinger-8.9.2.jar",
+        "sha256": "ba1f32aa255abe4dab66571dd9195305d3027f261f9f4f465898b30cdffd09b3"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.android:annotations:4.1.1.4",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/android/annotations/4.1.1.4/annotations-4.1.1.4.pom",
+    "pomSha256": "e4bb54753c36a27a0e5d70154a5034fedd8feac4282295034bfd483d6c7aae78",
+    "artifacts": [
+      {
+        "name": "annotations-4.1.1.4.jar",
+        "sha256": "ba734e1e84c09d615af6a09d33034b4f0442f8772dec120efb376d86a565ae15"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.api.grpc:proto-google-common-protos:2.17.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/api/grpc/proto-google-common-protos/2.17.0/proto-google-common-protos-2.17.0.pom",
+    "pomSha256": "3f028153a585c59f558b3e43a7c9809a601a8bb5e91061d6c658fffa24cb8e26",
+    "artifacts": [
+      {
+        "name": "proto-google-common-protos-2.17.0.jar",
+        "sha256": "4ef1fe0c327fc1521d1d753b0b1c4a875a54bd14ebded3afff0ca395320b6ea9"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.auto.value:auto-value-annotations:1.6.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.6.2/auto-value-annotations-1.6.2.pom",
+    "pomSha256": "1c76cd462fc96e7aa96dc70ce82f0d54063d6df16db35c9c7d9cc0d1a99d3fff",
+    "artifacts": [
+      {
+        "name": "auto-value-annotations-1.6.2.jar",
+        "sha256": "b48b04ddba40e8ac33bf036f06fc43995fc5084bd94bdaace807ce27d3bea3fb"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+    "scopes": [
+      "android-test",
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom",
+    "pomSha256": "19889dbdf1b254b2601a5ee645b8147a974644882297684c798afe5d63d78dfe",
+    "artifacts": [
+      {
+        "name": "jsr305-3.0.2.jar",
+        "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.code.gson:gson:2.11.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom",
+    "pomSha256": "c0e547bea998888e6e25c5886a90e762272bc88b5275343dd2c05ded6ca2e360",
+    "artifacts": [
+      {
+        "name": "gson-2.11.0.jar",
+        "sha256": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.crypto.tink:tink:1.7.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom",
+    "pomSha256": "2aee3523715f8f2cd10b2603c8d19e561ac758310b7e2c9853946d2c5e7b4bf7",
+    "artifacts": [
+      {
+        "name": "tink-1.7.0.jar",
+        "sha256": "88970a456a08ba4c66b01b23e5846ca1095cc14e54cb48363e5d2e15a1307308"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.dagger:dagger:2.28.3",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/dagger/dagger/2.28.3/dagger-2.28.3.pom",
+    "pomSha256": "265ba959a8e13c3a06133f04b539169c1018daffd4d33f53c453ab4cb386f570",
+    "artifacts": [
+      {
+        "name": "dagger-2.28.3.jar",
+        "sha256": "f1dd23f8ae34a8e91366723991ead0d6499d1a3e9163ce550c200b02d76a872b"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.errorprone:error_prone_annotations:2.18.0",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.18.0/error_prone_annotations-2.18.0.pom",
+    "pomSha256": "920135797dcca5917b5a5c017642a58d340a4cd1bcd12f56f892a5663bd7bddc",
+    "artifacts": [
+      {
+        "name": "error_prone_annotations-2.18.0.jar",
+        "sha256": "9e6814cb71816988a4fd1b07a993a8f21bb7058d522c162b1de849e19bea54ae"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.errorprone:error_prone_annotations:2.27.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom",
+    "pomSha256": "4ca5a35d61235e16549ac346d1e34551cdf0fe27e84aa57e03cbeb255ea4e5da",
+    "artifacts": [
+      {
+        "name": "error_prone_annotations-2.27.0.jar",
+        "sha256": "24c923372c58e35d0b9f16a028929bb9aedc77521867c274f2bd0735df5ba1f5"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.flatbuffers:flatbuffers-java:1.12.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License V2.0",
+        "url": "https://raw.githubusercontent.com/google/flatbuffers/master/LICENSE.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/flatbuffers/flatbuffers-java/1.12.0/flatbuffers-java-1.12.0.pom",
+    "pomSha256": "cb226baf546260770f21e8152a6aa88ba15230d739f750df480f2a668d43e0eb",
+    "artifacts": [
+      {
+        "name": "flatbuffers-java-1.12.0.jar",
+        "sha256": "3f8c088b4dd04a9858721f2e162508c94db0dd86f961e306ee63ef2eda871bf7"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.guava:failureaccess:1.0.1",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.pom",
+    "pomSha256": "e96042ce78fecba0da2be964522947c87b40a291b5fd3cd672a434924103c4b9",
+    "artifacts": [
+      {
+        "name": "failureaccess-1.0.1.jar",
+        "sha256": "a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.guava:guava:32.0.1-jre",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/guava/guava/32.0.1-jre/guava-32.0.1-jre.pom",
+    "pomSha256": "42c257f7f736d377b31afeeee978ab26d730cd70af60dde7662e182352e2482a",
+    "artifacts": [
+      {
+        "name": "guava-32.0.1-jre.jar",
+        "sha256": "bd7fa227591fb8509677d0d1122cf95158f3b8a9f45653f58281d879f6dc48c5"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.guava:listenablefuture:1.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.pom",
+    "pomSha256": "53873caf26bc1ed8a567ea6c939ab2aaa3f47a5e32d5cade95ddf5080d23238a",
+    "artifacts": [
+      {
+        "name": "listenablefuture-1.0.jar",
+        "sha256": "e4ad7607e5c0477c6f890ef26a49cb8d1bb4dffb650bab4502afee64644e3069"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom",
+    "pomSha256": "18d4b1db26153d4e55079ce1f76bb1fe05cdb862ef9954a88cbcc4ff38b8679b",
+    "artifacts": [
+      {
+        "name": "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+        "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.j2objc:j2objc-annotations:2.8",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/2.8/j2objc-annotations-2.8.pom",
+    "pomSha256": "37f87798b18385113c918bfa9e1276fe50735ef8fa849b5800c519d54dbf11f8",
+    "artifacts": [
+      {
+        "name": "j2objc-annotations-2.8.jar",
+        "sha256": "f02a95fa1a5e95edb3ed859fd0fb7df709d121a35290eff8b74dce2ab7f4d6ed"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.jimfs:jimfs:1.1",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/jimfs/jimfs/1.1/jimfs-1.1.pom",
+    "pomSha256": "efa86e5cd922f17b472fdfcae57234d8d4ac3e148b6250737dfce454af7a7a44",
+    "artifacts": [
+      {
+        "name": "jimfs-1.1.jar",
+        "sha256": "c4828e28d7c0a930af9387510b3bada7daa5c04d7c25a75c7b8b081f1c257ddd"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.protobuf:protobuf-java-util:3.22.3",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "BSD-3-Clause",
+        "url": "https://opensource.org/licenses/BSD-3-Clause"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.22.3/protobuf-java-util-3.22.3.pom",
+    "pomSha256": "b44701b06a064865ec9b5614a93e9e28fadd7d4dfc4b460f21c819ef53dbe2d6",
+    "artifacts": [
+      {
+        "name": "protobuf-java-util-3.22.3.jar",
+        "sha256": "c615f76879dc5c303e4df5b94a6afa39534058c7545db2d483fd95d9f63c8bfe"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.protobuf:protobuf-java:3.24.4",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "BSD-3-Clause",
+        "url": "https://opensource.org/licenses/BSD-3-Clause"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.24.4/protobuf-java-3.24.4.pom",
+    "pomSha256": "3941221ca657819ddebd95fe8b740f470af7abf30460b13ea1c9ab79f10fab91",
+    "artifacts": [
+      {
+        "name": "protobuf-java-3.24.4.jar",
+        "sha256": "e5655522be1aa5cc1f2f092aa036b0445157f294928eedf1332ac938c7b69686"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.google.testing.platform:core-proto:0.0.9-alpha03",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/google/testing/platform/core-proto/0.0.9-alpha03/core-proto-0.0.9-alpha03.pom",
+    "pomSha256": "3bb45280df1dd1c96b9a01724a614566b7d60d33453fcd52c2c741f9999c3a4e",
+    "artifacts": [
+      {
+        "name": "core-proto-0.0.9-alpha03.jar",
+        "sha256": "d001eb0ccbbfc8cb9eaa193a358e63712974639775647be949ab232c2b29b407"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.googlecode.juniversalchardet:juniversalchardet:1.0.3",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Mozilla Public License 1.1 (MPL 1.1)",
+        "url": "http://www.mozilla.org/MPL/MPL-1.1.html"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/googlecode/juniversalchardet/juniversalchardet/1.0.3/juniversalchardet-1.0.3.pom",
+    "pomSha256": "7846399b35c7cd642a9b3a000c3e2d62d04eb37a4547b6933cc8b18bcc2f086b",
+    "artifacts": [
+      {
+        "name": "juniversalchardet-1.0.3.jar",
+        "sha256": "757bfe906193b8b651e79dc26cd67d6b55d0770a2cdfb0381591504f779d4a76"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.squareup.okhttp3:mockwebserver:4.12.0",
+    "scopes": [
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/mockwebserver/4.12.0/mockwebserver-4.12.0.pom",
+    "pomSha256": "ed28edc919b887e11741d931be686a256f3c30ab8616d5a909de799d637206ef",
+    "artifacts": [
+      {
+        "name": "mockwebserver-4.12.0.jar",
+        "sha256": "6784673687f4ac8f21679b9d4bc7cdb46e1a1ce1be9d3133b36bede59a741561"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.squareup.okhttp3:okhttp:4.12.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp/4.12.0/okhttp-4.12.0.pom",
+    "pomSha256": "7c737040a9419522e7c50cc027416a70fe7c7629e52b219935ade6b4119c7d38",
+    "artifacts": [
+      {
+        "name": "okhttp-4.12.0.jar",
+        "sha256": "b1050081b14bb7a3a7e55a4d3ef01b5dcfabc453b4573a4fc019767191d5f4e0"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.squareup.okio:okio-jvm:3.6.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.6.0/okio-jvm-3.6.0.pom",
+    "pomSha256": "61b4d7c515a0894ffad925fd7052620c1425a86433fd35113b5fab0de890a57f",
+    "artifacts": [
+      {
+        "name": "okio-jvm-3.6.0.jar",
+        "sha256": "67543f0736fc422ae927ed0e504b98bc5e269fda0d3500579337cb713da28412"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.squareup.okio:okio:3.6.0",
+    "scopes": [
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio/3.6.0/okio-3.6.0.pom",
+    "pomSha256": "aeb3b70a24c103ed0c54541f35f5c511d27ce60cae376a596d7d653697f8cc95",
+    "artifacts": []
+  },
+  {
+    "coordinate": "com.squareup:javapoet:1.10.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/squareup/javapoet/1.10.0/javapoet-1.10.0.pom",
+    "pomSha256": "1690340a222279f2cbadf373e88826fa20f7f3cc3ec0252f36818fed32701ab1",
+    "artifacts": [
+      {
+        "name": "javapoet-1.10.0.jar",
+        "sha256": "20ef4b82e43ff7c652281a21313cf3b941092467add3fa73509c26f6969efdab"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.squareup:javawriter:2.5.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/squareup/javawriter/2.5.0/javawriter-2.5.0.pom",
+    "pomSha256": "e1abd7f1116cf5e0c59947693e2189208ec94296b2a3394c959e3511d399a7b0",
+    "artifacts": [
+      {
+        "name": "javawriter-2.5.0.jar",
+        "sha256": "fcfb09fb0ea0aa97d3cfe7ea792398081348e468f126b3603cb3803f240197f0"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.sun.activation:javax.activation:1.2.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "CDDL/GPLv2+CE",
+        "url": "https://github.com/javaee/activation/blob/master/LICENSE.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/sun/activation/javax.activation/1.2.0/javax.activation-1.2.0.pom",
+    "pomSha256": "f879b6e945854c6900b0dbee1c8384d7ab3de7e157fd7ac84937405c416d2a5e",
+    "artifacts": [
+      {
+        "name": "javax.activation-1.2.0.jar",
+        "sha256": "993302b16cd7056f21e779cc577d175a810bb4900ef73cd8fbf2b50f928ba9ce"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.sun.istack:istack-commons-runtime:3.0.8",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Eclipse Distribution License - v 1.0",
+        "url": "http://www.eclipse.org/org/documents/edl-v10.php"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/sun/istack/istack-commons-runtime/3.0.8/istack-commons-runtime-3.0.8.pom",
+    "pomSha256": "c2e014d34cb84ed287d064986c45c305a4124228a7337eccf6c421d14d708f1c",
+    "artifacts": [
+      {
+        "name": "istack-commons-runtime-3.0.8.jar",
+        "sha256": "4ffabb06be454a05e4398e20c77fa2b6308d4b88dfbef7ca30a76b5b7d5505ef"
+      }
+    ]
+  },
+  {
+    "coordinate": "com.sun.xml.fastinfoset:FastInfoset:1.2.16",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "http://www.opensource.org/licenses/apache2.0.php"
+      },
+      {
+        "name": "Eclipse Distribution License - v 1.0",
+        "url": "http://www.eclipse.org/org/documents/edl-v10.php"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/com/sun/xml/fastinfoset/FastInfoset/1.2.16/FastInfoset-1.2.16.pom",
+    "pomSha256": "e147d258ab6e6691f70599a952400e6e6c7558f8c9c028dbe1be23178308e830",
+    "artifacts": [
+      {
+        "name": "FastInfoset-1.2.16.jar",
+        "sha256": "056f3a1e144409f21ed16afc26805f58e9a21f3fce1543c42d400719d250c511"
+      }
+    ]
+  },
+  {
+    "coordinate": "commons-codec:commons-codec:1.11",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.11/commons-codec-1.11.pom",
+    "pomSha256": "c1e7140d1dea8fdf3528bc1e3c5444ac0b541297311f45f9806c213ec3ee9a10",
+    "artifacts": [
+      {
+        "name": "commons-codec-1.11.jar",
+        "sha256": "e599d5318e97aa48f42136a2927e6dfa4e8881dff0e6c8e3109ddbbff51d7b7d"
+      }
+    ]
+  },
+  {
+    "coordinate": "commons-io:commons-io:2.16.1",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom",
+    "pomSha256": "5777d292251c7895c04a4c57015683ec3b353a12486c9b3e7178e9b0b3c38fff",
+    "artifacts": [
+      {
+        "name": "commons-io-2.16.1.jar",
+        "sha256": "f41f7baacd716896447ace9758621f62c1c6b0a91d89acee488da26fc477c84f"
+      }
+    ]
+  },
+  {
+    "coordinate": "commons-logging:commons-logging:1.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.pom",
+    "pomSha256": "c91ab5aa570d86f6fd07cc158ec6bc2c50080402972ee9179fe24100739fbb20",
+    "artifacts": [
+      {
+        "name": "commons-logging-1.2.jar",
+        "sha256": "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.grpc:grpc-api:1.57.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "https://opensource.org/licenses/Apache-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/grpc/grpc-api/1.57.2/grpc-api-1.57.2.pom",
+    "pomSha256": "c7df4551a64f0282a766e809514d4238450a7429055f9c7718881d16a310a026",
+    "artifacts": [
+      {
+        "name": "grpc-api-1.57.2.jar",
+        "sha256": "42b72e6572c084055ac3ce03e6efe433eb05ef620b3daf5136a4359fc72cc3e1"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.grpc:grpc-context:1.57.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "https://opensource.org/licenses/Apache-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/grpc/grpc-context/1.57.2/grpc-context-1.57.2.pom",
+    "pomSha256": "8927f77d6381e24487682708196a6ca728368b8fd7cebb104fd9324b6b124917",
+    "artifacts": [
+      {
+        "name": "grpc-context-1.57.2.jar",
+        "sha256": "9b8ac88d9cef2819daffed7bdbd2f22680237d482c6c671fe02d36da3f08cf00"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.grpc:grpc-core:1.57.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "https://opensource.org/licenses/Apache-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/grpc/grpc-core/1.57.2/grpc-core-1.57.2.pom",
+    "pomSha256": "0a97201afe17874f035f8a25ffb970678e49aadf2992c7d97c6ff9fb1d5da211",
+    "artifacts": [
+      {
+        "name": "grpc-core-1.57.2.jar",
+        "sha256": "5a10070abfeb4966ec4d580961dcc4e7f69fa83ab25242f92c1765efb07b8606"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.grpc:grpc-netty:1.57.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "https://opensource.org/licenses/Apache-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/grpc/grpc-netty/1.57.2/grpc-netty-1.57.2.pom",
+    "pomSha256": "8b12161cf2aacfbf398fb5afc3b0d73a21af206ba50c3d8f7bf4f6c4b375ebf8",
+    "artifacts": [
+      {
+        "name": "grpc-netty-1.57.2.jar",
+        "sha256": "9809d4c10c94d11e7b2946cdeb5b2884be20a09510289544f37569f02c877a21"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.grpc:grpc-protobuf-lite:1.57.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "https://opensource.org/licenses/Apache-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/grpc/grpc-protobuf-lite/1.57.2/grpc-protobuf-lite-1.57.2.pom",
+    "pomSha256": "60778c1ea407a3ba0a7f0f09df099e8272278e8abc29822c9cf50e1a052f1b75",
+    "artifacts": [
+      {
+        "name": "grpc-protobuf-lite-1.57.2.jar",
+        "sha256": "fc4917dc5d419ac810fb3f27523c14e75e1fe50372154fab29324215ee6a955a"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.grpc:grpc-protobuf:1.57.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "https://opensource.org/licenses/Apache-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/grpc/grpc-protobuf/1.57.2/grpc-protobuf-1.57.2.pom",
+    "pomSha256": "c5e2292802053977f04610b170484a9a1ea6af1541c144b27d18840ac544fa9d",
+    "artifacts": [
+      {
+        "name": "grpc-protobuf-1.57.2.jar",
+        "sha256": "31630d8a9e9f08a959862015e30a4863908be3680c3a686f4c1f08d2ffeaf706"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.grpc:grpc-stub:1.57.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "https://opensource.org/licenses/Apache-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/grpc/grpc-stub/1.57.2/grpc-stub-1.57.2.pom",
+    "pomSha256": "2159e614a8794775eb98e2e1c85834ab4e5911be1c4a75c7163a993e9c892bac",
+    "artifacts": [
+      {
+        "name": "grpc-stub-1.57.2.jar",
+        "sha256": "84d2af12719168f76375f2afdfd6eb5133a865edba9244d40e6b968e3adde1d3"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.netty:netty-buffer:4.1.93.Final",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/netty/netty-buffer/4.1.93.Final/netty-buffer-4.1.93.Final.pom",
+    "pomSha256": "83fbc54e2b73b86d55b208f618d1a2a156910ec146f7ece57565007b750add78",
+    "artifacts": [
+      {
+        "name": "netty-buffer-4.1.93.Final.jar",
+        "sha256": "007c7d9c378df02d390567d0d7ddf542ffddb021b7313dbf502392113ffabb08"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.netty:netty-codec-http2:4.1.93.Final",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-http2/4.1.93.Final/netty-codec-http2-4.1.93.Final.pom",
+    "pomSha256": "084433b42d541f7ac4b59287dd253285cfda3a3d65de72e7368bb7ec3d367271",
+    "artifacts": [
+      {
+        "name": "netty-codec-http2-4.1.93.Final.jar",
+        "sha256": "d96cc09045a1341c6d47494352aa263b87b72fb1d2ea9eca161aa73820bfe8bb"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.netty:netty-codec-http:4.1.93.Final",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-http/4.1.93.Final/netty-codec-http-4.1.93.Final.pom",
+    "pomSha256": "a3dafff071b6d284e8063d96843de2bb83cf3b889eae0cc9e0adb64a57a31b82",
+    "artifacts": [
+      {
+        "name": "netty-codec-http-4.1.93.Final.jar",
+        "sha256": "dacf78ce78ab2d29570325db4cd2451ea589639807de95881a0fa7155a9e6b55"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.netty:netty-codec-socks:4.1.93.Final",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-socks/4.1.93.Final/netty-codec-socks-4.1.93.Final.pom",
+    "pomSha256": "8cd816ed991a946041bab4cb24bd9c8e41ee0692512511f2d83cef538eb605d7",
+    "artifacts": [
+      {
+        "name": "netty-codec-socks-4.1.93.Final.jar",
+        "sha256": "0ea47b5ba23ca1da8eb9146c8fc755c1271414633b1e2be2ce1df764ba0fff2a"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.netty:netty-codec:4.1.93.Final",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/netty/netty-codec/4.1.93.Final/netty-codec-4.1.93.Final.pom",
+    "pomSha256": "19cded267a070dff1abc9d029b552fad262acc1aba5c6c67b2278fca113a26ab",
+    "artifacts": [
+      {
+        "name": "netty-codec-4.1.93.Final.jar",
+        "sha256": "990c378168dc6364c6ff569701f4f2f122fffe8998b3e189eba4c4d868ed1084"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.netty:netty-common:4.1.93.Final",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/netty/netty-common/4.1.93.Final/netty-common-4.1.93.Final.pom",
+    "pomSha256": "42d883b13eb38cabf549616462c5f331f5333bf0c8fc9215744f83c0180a4f6b",
+    "artifacts": [
+      {
+        "name": "netty-common-4.1.93.Final.jar",
+        "sha256": "443bb316599fb16e3baeba2fb58881814d7ff0b7af176fe76e38071a6e86f8c0"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.netty:netty-handler-proxy:4.1.93.Final",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/netty/netty-handler-proxy/4.1.93.Final/netty-handler-proxy-4.1.93.Final.pom",
+    "pomSha256": "6dc50da0e67f597812874f81eaa45404f7d076b8199ea9088932a85c1b610245",
+    "artifacts": [
+      {
+        "name": "netty-handler-proxy-4.1.93.Final.jar",
+        "sha256": "2ac5f7fbefa0b73ef783889069344d5515505a14b2303be693c5002c486df2b4"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.netty:netty-handler:4.1.93.Final",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/netty/netty-handler/4.1.93.Final/netty-handler-4.1.93.Final.pom",
+    "pomSha256": "84a1525cac0b4759efaef2997a47fe19b9b5642f9273fa0fd58a2e76c7a059fe",
+    "artifacts": [
+      {
+        "name": "netty-handler-4.1.93.Final.jar",
+        "sha256": "4e5f563ae14ed713381816d582f5fcfd0615aefb29203486cdfb782d8a00a02b"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.netty:netty-resolver:4.1.93.Final",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/netty/netty-resolver/4.1.93.Final/netty-resolver-4.1.93.Final.pom",
+    "pomSha256": "5b350c3c91e9e55d29cbe68cfe4ef2116cc1f0328677ebf9f615bab7082c79f4",
+    "artifacts": [
+      {
+        "name": "netty-resolver-4.1.93.Final.jar",
+        "sha256": "e59770b66e81822e5d111ac4e544d7eb0c543e0a285f52628e53941acd8ed759"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.netty:netty-transport-native-unix-common:4.1.93.Final",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-native-unix-common/4.1.93.Final/netty-transport-native-unix-common-4.1.93.Final.pom",
+    "pomSha256": "15bc25b67ff0a49272b270ef2b8cffd620057ca16cb29dff7ad5661adca2ae12",
+    "artifacts": [
+      {
+        "name": "netty-transport-native-unix-common-4.1.93.Final.jar",
+        "sha256": "774165a1c4dbaacb17f9c1ad666b3569a6a59715ae828e7c3d47703f479a53e7"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.netty:netty-transport:4.1.93.Final",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/netty/netty-transport/4.1.93.Final/netty-transport-4.1.93.Final.pom",
+    "pomSha256": "0dd62a0eb3cb1ea001a4d0426e4f5c08df1c70d9265675bffa5c583613422d43",
+    "artifacts": [
+      {
+        "name": "netty-transport-4.1.93.Final.jar",
+        "sha256": "a5a78019bc1cd43dbc3c7b7cdd3801912ca26d1f498fb560514fee497864ba96"
+      }
+    ]
+  },
+  {
+    "coordinate": "io.perfmark:perfmark-api:0.26.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache 2.0",
+        "url": "https://opensource.org/licenses/Apache-2.0"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/io/perfmark/perfmark-api/0.26.0/perfmark-api-0.26.0.pom",
+    "pomSha256": "7edee48616e17b61297eae3a82eb483a85e56d2567929378aa46f30a950322da",
+    "artifacts": [
+      {
+        "name": "perfmark-api-0.26.0.jar",
+        "sha256": "b7d23e93a34537ce332708269a0d1404788a5b5e1949e82f5535fce51b3ea95b"
+      }
+    ]
+  },
+  {
+    "coordinate": "jakarta.activation:jakarta.activation-api:1.2.1",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "EDL 1.0",
+        "url": "http://www.eclipse.org/org/documents/edl-v10.php"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/jakarta/activation/jakarta.activation-api/1.2.1/jakarta.activation-api-1.2.1.pom",
+    "pomSha256": "42585cb07dda7f23aa04eb5e0940061944a246a67ad3d16942fbe569ff03cd31",
+    "artifacts": [
+      {
+        "name": "jakarta.activation-api-1.2.1.jar",
+        "sha256": "8b0a0f52fa8b05c5431921a063ed866efaa41dadf2e3a7ee3e1961f2b0d9645b"
+      }
+    ]
+  },
+  {
+    "coordinate": "jakarta.xml.bind:jakarta.xml.bind-api:2.3.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Eclipse Distribution License - v 1.0",
+        "url": "http://www.eclipse.org/org/documents/edl-v10.php"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api/2.3.2/jakarta.xml.bind-api-2.3.2.pom",
+    "pomSha256": "b537b388dbab4cc0690b9d2fb0c74124d672531734567acf6e53130eab131ad6",
+    "artifacts": [
+      {
+        "name": "jakarta.xml.bind-api-2.3.2.jar",
+        "sha256": "69156304079bdeed9fc0ae3b39389f19b3cc4ba4443bc80508995394ead742ea"
+      }
+    ]
+  },
+  {
+    "coordinate": "javax.annotation:javax.annotation-api:1.3.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "CDDL + GPLv2 with classpath exception",
+        "url": "https://github.com/javaee/javax.annotation/blob/master/LICENSE"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.pom",
+    "pomSha256": "46a4a251ca406e78e4853d7a2bae83282844a4992851439ee9a1f23716f06b97",
+    "artifacts": [
+      {
+        "name": "javax.annotation-api-1.3.2.jar",
+        "sha256": "e04ba5195bcd555dc95650f7cc614d151e4bcd52d29a10b8aa2197f3ab89ab9b"
+      }
+    ]
+  },
+  {
+    "coordinate": "javax.inject:javax.inject:1",
+    "scopes": [
+      "android-test",
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache-2.0",
+        "url": "https://repo.maven.apache.org/maven2/javax/inject/javax.inject/1/javax.inject-1-sources.jar"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/javax/inject/javax.inject/1/javax.inject-1.pom",
+    "pomSha256": "943e12b100627804638fa285805a0ab788a680266531e650921ebfe4621a8bfa",
+    "artifacts": [
+      {
+        "name": "javax.inject-1.jar",
+        "sha256": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
+      }
+    ]
+  },
+  {
+    "coordinate": "junit:junit:4.13.2",
+    "scopes": [
+      "android-test",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "Eclipse Public License 1.0",
+        "url": "http://www.eclipse.org/legal/epl-v10.html"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2.pom",
+    "pomSha256": "569b6977ee4603c965c1c46c3058fa6e969291b0160eb6964dd092cd89eadd94",
+    "artifacts": [
+      {
+        "name": "junit-4.13.2.jar",
+        "sha256": "8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3"
+      }
+    ]
+  },
+  {
+    "coordinate": "net.java.dev.jna:jna-platform:5.6.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "LGPL, version 2.1",
+        "url": "http://www.gnu.org/licenses/licenses.html"
+      },
+      {
+        "name": "Apache License v2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/net/java/dev/jna/jna-platform/5.6.0/jna-platform-5.6.0.pom",
+    "pomSha256": "1beb35cb4184e6c906a7e32eaebd852dd3da0a263962e99134ab945832394e28",
+    "artifacts": [
+      {
+        "name": "jna-platform-5.6.0.jar",
+        "sha256": "9ecea8bf2b1b39963939d18b70464eef60c508fed8820f9dcaba0c35518eabf7"
+      }
+    ]
+  },
+  {
+    "coordinate": "net.java.dev.jna:jna:5.6.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "LGPL, version 2.1",
+        "url": "http://www.gnu.org/licenses/licenses.html"
+      },
+      {
+        "name": "Apache License v2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.6.0/jna-5.6.0.pom",
+    "pomSha256": "5fe81b0255978f24616d37b10608b79498a5f3073e1d9b2038d8736a831f2608",
+    "artifacts": [
+      {
+        "name": "jna-5.6.0.jar",
+        "sha256": "5557e235a8aa2f9766d5dc609d67948f2a8832c2d796cea9ef1d6cbe0b3b7eaf"
+      }
+    ]
+  },
+  {
+    "coordinate": "net.sf.jopt-simple:jopt-simple:4.9",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The MIT License",
+        "url": "http://www.opensource.org/licenses/mit-license.php"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9.pom",
+    "pomSha256": "7af7e2d8b24b4798f04c2b7da24c9fbd1b7557b4e017c2054481565916079092",
+    "artifacts": [
+      {
+        "name": "jopt-simple-4.9.jar",
+        "sha256": "26c5856e954b5f864db76f13b86919b59c6eecf9fd930b96baa8884626baf2f5"
+      }
+    ]
+  },
+  {
+    "coordinate": "net.sf.kxml:kxml2:2.3.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "MIT",
+        "url": "https://repo.maven.apache.org/maven2/net/sf/kxml/kxml2/2.3.0/kxml2-2.3.0-sources.jar"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/net/sf/kxml/kxml2/2.3.0/kxml2-2.3.0.pom",
+    "pomSha256": "31ce606f4e9518936299bb0d27c978fa61e185fd1de7c9874fe959a53e34a685",
+    "artifacts": [
+      {
+        "name": "kxml2-2.3.0.jar",
+        "sha256": "f264dd9f79a1fde10ce5ecc53221eff24be4c9331c830b7d52f2f08a7b633de2"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.apache.commons:commons-compress:1.21",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.21/commons-compress-1.21.pom",
+    "pomSha256": "675bb023c9beedde3232949979b9742a5fea946280a55a1b462d4ca7801088cd",
+    "artifacts": [
+      {
+        "name": "commons-compress-1.21.jar",
+        "sha256": "6aecfd5459728a595601cfa07258d131972ffc39b492eb48bdd596577a2f244a"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.apache.httpcomponents:httpclient:4.5.14",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.pom",
+    "pomSha256": "f18355af4cf80a8a4ef04ebd742a47e90a7eaf080c725b2095dbc4fc5dbdefb7",
+    "artifacts": [
+      {
+        "name": "httpclient-4.5.14.jar",
+        "sha256": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.apache.httpcomponents:httpcore:4.4.16",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.pom",
+    "pomSha256": "3cbad849b35dacfe6cec31adada2c623c026c3261141b0d26eec7e399c6cd7fa",
+    "artifacts": [
+      {
+        "name": "httpcore-4.4.16.jar",
+        "sha256": "6c9b3dd142a09dc468e23ad39aad6f75a0f2b85125104469f026e52a474e464f"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.apache.httpcomponents:httpmime:4.5.6",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom",
+    "pomSha256": "dfbfd6ffe2a784ca9817c46365aa7f8a578320b805bde39d6f55a0b09d8aa8ca",
+    "artifacts": [
+      {
+        "name": "httpmime-4.5.6.jar",
+        "sha256": "0b2b1102c18d3c7e05a77214b9b7501a6f6056174ae5604e0e256776eda7553e"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.bitbucket.b_c:jose4j:0.9.5",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/bitbucket/b_c/jose4j/0.9.5/jose4j-0.9.5.pom",
+    "pomSha256": "bad024180a1b469cbd94e5f2db12841bcac5443d9545607f673cfde677c1d872",
+    "artifacts": [
+      {
+        "name": "jose4j-0.9.5.jar",
+        "sha256": "808fb3166f3e67dad9811c331029ab1681242fd52b735bc3f33f281167fcc72e"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.bouncycastle:bcpkix-jdk18on:1.79",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "MIT",
+        "url": "https://raw.githubusercontent.com/bcgit/bc-java/r1rv79/LICENSE.html"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk18on/1.79/bcpkix-jdk18on-1.79.pom",
+    "pomSha256": "35e49f4134de2ac326c3a50a25762cbb4db56f3802fa3f730cc85b653ad0987b",
+    "artifacts": [
+      {
+        "name": "bcpkix-jdk18on-1.79.jar",
+        "sha256": "3639a24ddf9ba4b7eba0659b44770e91eba816421888e571f285aadefe532cd6"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.bouncycastle:bcprov-jdk18on:1.79",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "MIT",
+        "url": "https://raw.githubusercontent.com/bcgit/bc-java/r1rv79/LICENSE.html"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.79/bcprov-jdk18on-1.79.pom",
+    "pomSha256": "d8f1a06b149d746e9d98de54e2f7aa9b2eb613fb35ca67d8ae396ceaac661ee4",
+    "artifacts": [
+      {
+        "name": "bcprov-jdk18on-1.79.jar",
+        "sha256": "0d81ecc3124536b539bce9aa3fe9621b7f84c9cee371b635a5b31c78b79ab1da"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.bouncycastle:bcutil-jdk18on:1.79",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "MIT",
+        "url": "https://raw.githubusercontent.com/bcgit/bc-java/r1rv79/LICENSE.html"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcutil-jdk18on/1.79/bcutil-jdk18on-1.79.pom",
+    "pomSha256": "e24c1fb4cf1605405a6988e9e4d6e4b2e1f4393fc73a89a9452ae625ee311d02",
+    "artifacts": [
+      {
+        "name": "bcutil-jdk18on-1.79.jar",
+        "sha256": "c70b88ada58938cbc2f005d40329054078bcfa1149e6ffc03e9242eb6ab21836"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.checkerframework:checker-qual:3.33.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The MIT License",
+        "url": "http://opensource.org/licenses/MIT"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/checkerframework/checker-qual/3.33.0/checker-qual-3.33.0.pom",
+    "pomSha256": "f55a922027a78fdd8b3ea15a0d8bfe3fec6a5ceac30c86aa8afa4a5b9b0df603",
+    "artifacts": [
+      {
+        "name": "checker-qual-3.33.0.jar",
+        "sha256": "e316255bbfcd9fe50d165314b85abb2b33cb2a66a93c491db648e498a82c2de1"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.codehaus.mojo:animal-sniffer-annotations:1.23",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "MIT license",
+        "url": "https://spdx.org/licenses/MIT.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/codehaus/mojo/animal-sniffer-annotations/1.23/animal-sniffer-annotations-1.23.pom",
+    "pomSha256": "5610db06b733641acbc7a0c48a80c40069db627bad043f8c7c8d7afb4f6a3d27",
+    "artifacts": [
+      {
+        "name": "animal-sniffer-annotations-1.23.jar",
+        "sha256": "9ffe526bf43a6348e9d8b33b9cd6f580a7f5eed0cf055913007eda263de974d0"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.glassfish.jaxb:jaxb-runtime:2.3.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Eclipse Distribution License - v 1.0",
+        "url": "http://www.eclipse.org/org/documents/edl-v10.php"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.pom",
+    "pomSha256": "9448a5ad7fa68a6083dfbe4f42c8c83e082b9202a105401fc68e944c26548b34",
+    "artifacts": [
+      {
+        "name": "jaxb-runtime-2.3.2.jar",
+        "sha256": "e6e0a1e89fb6ff786279e6a0082d5cef52dc2ebe67053d041800737652b4fd1b"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.glassfish.jaxb:txw2:2.3.2",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Eclipse Distribution License - v 1.0",
+        "url": "http://www.eclipse.org/org/documents/edl-v10.php"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/glassfish/jaxb/txw2/2.3.2/txw2-2.3.2.pom",
+    "pomSha256": "a79dd002fb038183ff286a2635be2e68c103b87e0e64717d8d44bfd017fd33ea",
+    "artifacts": [
+      {
+        "name": "txw2-2.3.2.jar",
+        "sha256": "4a6a9f483388d461b81aa9a28c685b8b74c0597993bf1884b04eddbca95f48fe"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.hamcrest:hamcrest-core:1.3",
+    "scopes": [
+      "android-test",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "New BSD License",
+        "url": "http://www.opensource.org/licenses/bsd-license.php"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.pom",
+    "pomSha256": "fde386a7905173a1b103de6ab820727584b50d0e32282e2797787c20a64ffa93",
+    "artifacts": [
+      {
+        "name": "hamcrest-core-1.3.jar",
+        "sha256": "66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.hamcrest:hamcrest-library:1.3",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "New BSD License",
+        "url": "http://www.opensource.org/licenses/bsd-license.php"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest-library/1.3/hamcrest-library-1.3.pom",
+    "pomSha256": "1ceb4bfb0f098ae29b935044b2363e11323313fe3ed2055df8b79737d5056277",
+    "artifacts": [
+      {
+        "name": "hamcrest-library-1.3.jar",
+        "sha256": "711d64522f9ec410983bd310934296da134be4254a125080a0416ec178dfad1c"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jdom:jdom2:2.0.6",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "JDOM (BSD-style)",
+        "url": "https://github.com/hunterhacker/jdom"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jdom/jdom2/2.0.6/jdom2-2.0.6.pom",
+    "pomSha256": "47b23a79fe336b741b82434c6e049d68165256e405e75c10921fd72fa8a65d8d",
+    "artifacts": [
+      {
+        "name": "jdom2-2.0.6.jar",
+        "sha256": "1345f11ba606d15603d6740551a8c21947c0215640770ec67271fe78bea97cf5"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.intellij.deps:trove4j:1.0.20200330",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "GNU LESSER GENERAL PUBLIC LICENSE 2.1",
+        "url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.en.html"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/intellij/deps/trove4j/1.0.20200330/trove4j-1.0.20200330.pom",
+    "pomSha256": "87721cbaa65a3c97d8b1ba9d207840f164c9fe38759fc9ea10ffe26565f8d3e9",
+    "artifacts": [
+      {
+        "name": "trove4j-1.0.20200330.jar",
+        "sha256": "c5fd725bffab51846bf3c77db1383c60aaaebfe1b7fe2f00d23fe1b7df0a439d"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin.android:org.jetbrains.kotlin.android.gradle.plugin:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/android/org.jetbrains.kotlin.android.gradle.plugin/2.1.20/org.jetbrains.kotlin.android.gradle.plugin-2.1.20.pom",
+    "pomSha256": "257be484f06af3ea02181c956c1f34a84f8993ca986897270a6f64c98270cb82",
+    "artifacts": []
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/plugin/compose/org.jetbrains.kotlin.plugin.compose.gradle.plugin/2.1.20/org.jetbrains.kotlin.plugin.compose.gradle.plugin-2.1.20.pom",
+    "pomSha256": "5cf19d9507c9f18598b53803821990d6df357e2eca83e31871e4d5009212cff7",
+    "artifacts": []
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.1.20/compose-compiler-gradle-plugin-2.1.20.pom",
+    "pomSha256": "02e7460b078a608b3d6ebaa62016d98b97123ed213814ed0a2b18bdabdbe5335",
+    "artifacts": [
+      {
+        "name": "compose-compiler-gradle-plugin-2.1.20-gradle85.jar",
+        "sha256": "0a909146ca663ac5557bd19cc32ba6ec26e4e967f5d5f0e953c8889b17b79f78"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.1.20/fus-statistics-gradle-plugin-2.1.20.pom",
+    "pomSha256": "a1103a70a6f8ffc1084ddc081b24bab26a5644972f9ccd141b8994d9f5054478",
+    "artifacts": [
+      {
+        "name": "fus-statistics-gradle-plugin-2.1.20-gradle85.jar",
+        "sha256": "6674f29755d326addc756a2fdcabf2bb602f00004a0ed2db669da3df4e848006"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-build-statistics:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-statistics/2.1.20/kotlin-build-statistics-2.1.20.pom",
+    "pomSha256": "391f6d734b834c91b7a801e223adfc736b580dbdce0f139a7e4bd47649c04ca3",
+    "artifacts": [
+      {
+        "name": "kotlin-build-statistics-2.1.20.jar",
+        "sha256": "4d28f183a76c30a8cac20e7a3fa87054c2dd1db8864b3c9cd389e18dd997d31e"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-build-tools-api:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-api/2.1.20/kotlin-build-tools-api-2.1.20.pom",
+    "pomSha256": "927f61f797261c59e4b5310314d69fd4a3ab8ef4f7039f7a5326075c42a4173a",
+    "artifacts": [
+      {
+        "name": "kotlin-build-tools-api-2.1.20.jar",
+        "sha256": "533c36cb362e6ed2d15f58732e7f4c6d2bed5c9d5179b897bc4b09d16d605377"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-compiler-embeddable:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.1.20/kotlin-compiler-embeddable-2.1.20.pom",
+    "pomSha256": "227404eac6d809bc0d94def89336dfdf7d9a7d538792a234d52bdbafc2ae85af",
+    "artifacts": [
+      {
+        "name": "kotlin-compiler-embeddable-2.1.20.jar",
+        "sha256": "c54a00718c8c0e3ee858bf42771c7f401c5e3c1738861e18e9536371042fa1b3"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-compiler-runner:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-runner/2.1.20/kotlin-compiler-runner-2.1.20.pom",
+    "pomSha256": "c6035d2372804534802c37ce554e8c8cbaaae84514a7bad6cc096424d8f24945",
+    "artifacts": [
+      {
+        "name": "kotlin-compiler-runner-2.1.20.jar",
+        "sha256": "de3b5423d8fbf86ea2bd1334d401bc4aa84e28ec48945952d11c00b10b1402b6"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-compose-compiler-plugin-embeddable:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compose-compiler-plugin-embeddable/2.1.20/kotlin-compose-compiler-plugin-embeddable-2.1.20.pom",
+    "pomSha256": "f424c5cc5b9a4a9cce80ce0663690c0388dff723c8f1f438bdd934ab61792580",
+    "artifacts": [
+      {
+        "name": "kotlin-compose-compiler-plugin-embeddable-2.1.20.jar",
+        "sha256": "cf87503abc96914f169c9ed61d30a097578c26b0da2666fdd172ec7cff2fac5d"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-daemon-client:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-client/2.1.20/kotlin-daemon-client-2.1.20.pom",
+    "pomSha256": "faaa60be4270e9149b59439266396192beb47ff5e3a40985deedc54e591722d2",
+    "artifacts": [
+      {
+        "name": "kotlin-daemon-client-2.1.20.jar",
+        "sha256": "3630a30182c63570eb519ae65aaa9419217dbad0814fede42c8dde704465a4c6"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-daemon-embeddable:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.1.20/kotlin-daemon-embeddable-2.1.20.pom",
+    "pomSha256": "b1d38c0afd6e1d15c48c1c5d156ce60578f433136bec523f4eb199f7af3f8229",
+    "artifacts": [
+      {
+        "name": "kotlin-daemon-embeddable-2.1.20.jar",
+        "sha256": "d9e83df1d847a201ba3c016a786ced091be9503997d09f6a9cf1796ee489f374"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-annotations/2.1.20/kotlin-gradle-plugin-annotations-2.1.20.pom",
+    "pomSha256": "c0ab34e9f7d00afdcb22fd03e52e8f859a4647d958e0b87b7d0cd26344163a5a",
+    "artifacts": [
+      {
+        "name": "kotlin-gradle-plugin-annotations-2.1.20.jar",
+        "sha256": "b24f526d0dfefb0296ae0f4ab362f9d6ca0257725cc273083a9ae337ea28267d"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.1.20/kotlin-gradle-plugin-api-2.1.20.pom",
+    "pomSha256": "b74dbfea495c83ac564704baa839a4e7a5b791188c8f79656c9c19dd77de2f18",
+    "artifacts": [
+      {
+        "name": "kotlin-gradle-plugin-api-2.1.20-gradle85.jar",
+        "sha256": "7e3619966fe389df48579f43b18f2c0b073696559915377c9442eba8cfbbfbf6"
+      },
+      {
+        "name": "kotlin-gradle-plugin-api-2.1.20.jar",
+        "sha256": "7e3619966fe389df48579f43b18f2c0b073696559915377c9442eba8cfbbfbf6"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea-proto/2.1.20/kotlin-gradle-plugin-idea-proto-2.1.20.pom",
+    "pomSha256": "3dd61e6936dc51006ce4c37effe43efe1400b841e09ec4b1ee4a94f6b919382a",
+    "artifacts": [
+      {
+        "name": "kotlin-gradle-plugin-idea-proto-2.1.20.jar",
+        "sha256": "eaf10b20bba3923a07f8fb182fb8cd565699e157ee73d12599af1f5caba25040"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.1.20/kotlin-gradle-plugin-idea-2.1.20.pom",
+    "pomSha256": "0a30b145d498d47db255d0d4cd6a7784c5f1f90c8bf9882cba95822a3bf33070",
+    "artifacts": [
+      {
+        "name": "kotlin-gradle-plugin-idea-2.1.20.jar",
+        "sha256": "00f6f843abc930d0c61abb4e3e302c8d17761291f9b2bc2586fe12b0cb975ead"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-model:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-model/2.1.20/kotlin-gradle-plugin-model-2.1.20.pom",
+    "pomSha256": "d7c09157c7a1badb8dae4e89bf9e0df4545b04cd03aaa40966a266f3b846d2c3",
+    "artifacts": [
+      {
+        "name": "kotlin-gradle-plugin-model-2.1.20.jar",
+        "sha256": "d637fba470b3bf713b0a65e6717ad5dd03a8725fcc94530289473ab26b42e82b"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.1.20/kotlin-gradle-plugin-2.1.20.pom",
+    "pomSha256": "1f63a8c25c1366696579dd952f3eb7f42a0a4a7b3f6af691a482231306fcdac9",
+    "artifacts": [
+      {
+        "name": "kotlin-gradle-plugin-2.1.20-gradle85.jar",
+        "sha256": "fb016e643b58e0aa2aec89110eaf14e78b3768c157f254345795fd6aa10493eb"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.1.20/kotlin-gradle-plugins-bom-2.1.20.pom",
+    "pomSha256": "639ca6c7653e1a9da95df2a3bae26ccb701c03afd58c797ab6bf6f255f64c301",
+    "artifacts": []
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-klib-commonizer-api:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-klib-commonizer-api/2.1.20/kotlin-klib-commonizer-api-2.1.20.pom",
+    "pomSha256": "2d96b256f0fc91eb12bceb6e4761e13d701ff1353f0592fc572988dae6a2d19b",
+    "artifacts": [
+      {
+        "name": "kotlin-klib-commonizer-api-2.1.20.jar",
+        "sha256": "132198115986095904b0cb01efaae1d81249641ef9149e05b344f864aae975f4"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-native-utils:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-native-utils/2.1.20/kotlin-native-utils-2.1.20.pom",
+    "pomSha256": "d4679ce80b04458e5fccbd69b5e314bf1c0c167987e0439546fdfecfb53e3346",
+    "artifacts": [
+      {
+        "name": "kotlin-native-utils-2.1.20.jar",
+        "sha256": "a7256273abb9df2235924d80fdd36d678b458467c3076c66851c42437bdd3c66"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-reflect:1.6.10",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/1.6.10/kotlin-reflect-1.6.10.pom",
+    "pomSha256": "57905524274a00ae028aaccc27283f6bc5925a934a046c1cc5d06c8ee4d6d5a9",
+    "artifacts": [
+      {
+        "name": "kotlin-reflect-1.6.10.jar",
+        "sha256": "3277ac102ae17aad10a55abec75ff5696c8d109790396434b496e75087854203"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-reflect:2.0.21",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.0.21/kotlin-reflect-2.0.21.pom",
+    "pomSha256": "02ab7aeab03c68f40103026e5e9c277360cbc360818a5b2e36b9a3a9d8e8b049",
+    "artifacts": [
+      {
+        "name": "kotlin-reflect-2.0.21.jar",
+        "sha256": "3ad2fcad0c09ddc0922debab4444d612144b7b465b75a8bb7587e20ddfafd799"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-script-runtime:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-script-runtime/2.1.20/kotlin-script-runtime-2.1.20.pom",
+    "pomSha256": "0f83b5a90156c61a6ff109557b2d988e2710ee3fbe9f4a4257a6ea0d8748c3d6",
+    "artifacts": [
+      {
+        "name": "kotlin-script-runtime-2.1.20.jar",
+        "sha256": "ae4397fbb3aa2a1ada09290e753bba99a4114548977c3115526b9958f4cb1a04"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-stdlib-common:2.1.20",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/2.1.20/kotlin-stdlib-common-2.1.20.pom",
+    "pomSha256": "d622e30005660629744268fa89128fb7ded4d42e174ceb081f67f7056ac9a8bb",
+    "artifacts": []
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.10",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.9.10/kotlin-stdlib-jdk7-1.9.10.pom",
+    "pomSha256": "c7fa67c7961320b89d85a3ca59a2e18c2c65850845595dcae4b46af6945edcd5",
+    "artifacts": [
+      {
+        "name": "kotlin-stdlib-jdk7-1.9.10.jar",
+        "sha256": "ac6361bf9ad1ed382c2103d9712c47cdec166232b4903ed596e8876b0681c9b7"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.1.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.1.0/kotlin-stdlib-jdk7-2.1.0.pom",
+    "pomSha256": "06fbc14ecb14a0af47b5a3f8d34763f4933d5cba5a3d245045bfe2f2bdb91b1e",
+    "artifacts": [
+      {
+        "name": "kotlin-stdlib-jdk7-2.1.0.jar",
+        "sha256": "fdea6c4203724f42e8e64bef2f0bf79129ccd1df1edf1ccffdc22de7df498c76"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.10",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.9.10/kotlin-stdlib-jdk8-1.9.10.pom",
+    "pomSha256": "5f4b94dd3065a7764c37fa15de2ad6d81f40d59f8cb33f17d181c6384fb7a72e",
+    "artifacts": [
+      {
+        "name": "kotlin-stdlib-jdk8-1.9.10.jar",
+        "sha256": "a4c74d94d64ce1abe53760fe0389dd941f6fc558d0dab35e47c085a11ec80f28"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.1.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/2.1.0/kotlin-stdlib-jdk8-2.1.0.pom",
+    "pomSha256": "e762b8c45690ae8a6a35df584f54be9c9da65885e61a905426aeafca5937e1ce",
+    "artifacts": [
+      {
+        "name": "kotlin-stdlib-jdk8-2.1.0.jar",
+        "sha256": "238d3c7e492f119b50da1c22546dd762462e55f22409611f5e53dd77625cd544"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.0.21",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.0.21/kotlin-stdlib-2.0.21.pom",
+    "pomSha256": "fcbada4cd2e9f39658293570ef613752331db69fd1dad1cabaa60548403e17da",
+    "artifacts": [
+      {
+        "name": "kotlin-stdlib-2.0.21.jar",
+        "sha256": "f31cc53f105a7e48c093683bbd5437561d1233920513774b470805641bedbc09"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.1.20",
+    "scopes": [
+      "android-test",
+      "build-tool",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.1.20/kotlin-stdlib-2.1.20.pom",
+    "pomSha256": "6750e1799ee502077dae5c3d599796f667606f60d35e95cb790448dc7912b40b",
+    "artifacts": [
+      {
+        "name": "kotlin-stdlib-2.1.20.jar",
+        "sha256": "1bcc74e8ce84e2c25eaafde10f1248349cce3062b6e36978cbeec610db1e930a"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-tooling-core:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-tooling-core/2.1.20/kotlin-tooling-core-2.1.20.pom",
+    "pomSha256": "3cef1c4b7c82eca8cc01c30caedd1549059e65f2f9d4162c8c9d77fba2413176",
+    "artifacts": [
+      {
+        "name": "kotlin-tooling-core-2.1.20.jar",
+        "sha256": "b4fbb523e8662d4a8451b9a36a9e7fd43f637cb0cd6a9b9e3681719665dabd8d"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-util-io:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-io/2.1.20/kotlin-util-io-2.1.20.pom",
+    "pomSha256": "7924277ed2020b8510d45f0dd10811126568103007d83f9971fc184660bd84a3",
+    "artifacts": [
+      {
+        "name": "kotlin-util-io-2.1.20.jar",
+        "sha256": "82a3b29a611d47ce634ae2e6c509cde2a86f94b23b86be30864eb3d4b8fe8e7e"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-util-klib-metadata:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-klib-metadata/2.1.20/kotlin-util-klib-metadata-2.1.20.pom",
+    "pomSha256": "842755b95c31db4bdb92cf6d42c8541a1701fa2bdcf2521a8706bcb032a0a197",
+    "artifacts": [
+      {
+        "name": "kotlin-util-klib-metadata-2.1.20.jar",
+        "sha256": "f2d5e684715b920b6084968e6c33c8bb05b0b6b97919800e2f221d9418240c7d"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-util-klib:2.1.20",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-klib/2.1.20/kotlin-util-klib-2.1.20.pom",
+    "pomSha256": "a6cdd38d775dfd07d07bd159d342cf7a0a96838a87e7482e220c63aed96e1280",
+    "artifacts": [
+      {
+        "name": "kotlin-util-klib-2.1.20.jar",
+        "sha256": "ff79c5b0e6e42d920ebb1c76ba10cc2ddbf224e805645a8eeacade4916e2aace"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.7.3/kotlinx-coroutines-android-1.7.3.pom",
+    "pomSha256": "020515246d19e176d5626eb118f80f97f7876d1accd8cec15b1a4159257d5054",
+    "artifacts": [
+      {
+        "name": "kotlinx-coroutines-android-1.7.3.jar",
+        "sha256": "59fffb26bee12c32dadcfa5d420c2a7db85d3253518128b170efda726613256d"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.7.3",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.7.3/kotlinx-coroutines-bom-1.7.3.pom",
+    "pomSha256": "4e5d1900e6379ef3f5970d04a8f30529adc82f859e8cc107c21ce8149ef666c4",
+    "artifacts": []
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.7.3",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.7.3/kotlinx-coroutines-core-jvm-1.7.3.pom",
+    "pomSha256": "753858753decbbb2397343e2b871f062f697812e9422e41c9ee46a66b93eee30",
+    "artifacts": [
+      {
+        "name": "kotlinx-coroutines-core-jvm-1.7.3.jar",
+        "sha256": "1ab3acc38f3e7355c4f9d1ec62107a46fa73c899f3070d055e5d4373dfe67e12"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom",
+    "pomSha256": "a5633abd53467ceb91622d81f2e982080877145e0b76e1b75788715434885d0b",
+    "artifacts": [
+      {
+        "name": "kotlinx-coroutines-core-jvm-1.8.0.jar",
+        "sha256": "9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.7.3/kotlinx-coroutines-core-1.7.3.pom",
+    "pomSha256": "ed6eb0398717035e29f1c1d60a4e3ddbb89858f3db9e07b57ad759d374dae829",
+    "artifacts": []
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm:1.7.3",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.7.3/kotlinx-coroutines-test-jvm-1.7.3.pom",
+    "pomSha256": "0438a69ab3778c6cf91f354e9f909e3833993086c627ef991dfa34cb6fa2ca92",
+    "artifacts": [
+      {
+        "name": "kotlinx-coroutines-test-jvm-1.7.3.jar",
+        "sha256": "d19742a65dbdabc9ffdcb9f84a15c776e511a14da602d54ea4e078d6f7227a26"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3",
+    "scopes": [
+      "android-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-test/1.7.3/kotlinx-coroutines-test-1.7.3.pom",
+    "pomSha256": "af428cb14dc6a056c79c154e9c4179be42f8d5d75e32f01dc18492a884eee0be",
+    "artifacts": []
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-bom/1.7.3/kotlinx-serialization-bom-1.7.3.pom",
+    "pomSha256": "4226a491c5b59ce909f73b65aa98944191c8dcac3825637c6be1069e6b589a46",
+    "artifacts": []
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.7.3/kotlinx-serialization-core-jvm-1.7.3.pom",
+    "pomSha256": "734f5f749208dd0bef3d98caa594cf9222afdf0fee5b6843347a8fe64e240427",
+    "artifacts": [
+      {
+        "name": "kotlinx-serialization-core-jvm-1.7.3.jar",
+        "sha256": "f0adde45864144475385cf4aa7e0b7feb27f61fcf9472665ed98cc971b06b1eb"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.7.3/kotlinx-serialization-core-1.7.3.pom",
+    "pomSha256": "31d111776b9af777ca167103f2d61fbeeaa32dae6dd6635906b76d8278ba5730",
+    "artifacts": []
+  },
+  {
+    "coordinate": "org.jetbrains:annotations:13.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom",
+    "pomSha256": "965aeb2bedff369819bdde1bf7a0b3b89b8247dd69c88b86375d76163bb8c397",
+    "artifacts": [
+      {
+        "name": "annotations-13.0.jar",
+        "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains:annotations:23.0.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/23.0.0/annotations-23.0.0.pom",
+    "pomSha256": "c9490f655132328df2cfbcfdf743f53fc3916d6c1d10437175a6ca6e3a67771c",
+    "artifacts": [
+      {
+        "name": "annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.json:json:20240303",
+    "scopes": [
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "Public Domain",
+        "url": "https://github.com/stleary/JSON-java/blob/master/LICENSE"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/json/json/20240303/json-20240303.pom",
+    "pomSha256": "994baf5d89bf4caa5ce968e4c4eab135c8f9783ecf4d2b7b0e9d1c8a4ddf1e4f",
+    "artifacts": [
+      {
+        "name": "json-20240303.jar",
+        "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jspecify:jspecify:1.0.0",
+    "scopes": [
+      "android-test",
+      "debug",
+      "runtime",
+      "unit-test"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.pom",
+    "pomSha256": "cdab929a3b95211f43d2090c5e2d0dfe8465960e378bc32b35841dab324433a6",
+    "artifacts": [
+      {
+        "name": "jspecify-1.0.0.jar",
+        "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.jvnet.staxex:stax-ex:1.8.1",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "Eclipse Distribution License - v 1.0",
+        "url": "http://www.eclipse.org/org/documents/edl-v10.php"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/jvnet/staxex/stax-ex/1.8.1/stax-ex-1.8.1.pom",
+    "pomSha256": "8fc84f36ce6da6ce8c893b6538199a7f69a69a0706d9b17a3ee6a3a09452eed6",
+    "artifacts": [
+      {
+        "name": "stax-ex-1.8.1.jar",
+        "sha256": "20522549056e9e50aa35ef0b445a2e47a53d06be0b0a9467d704e2483ffb049a"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.ow2.asm:asm-analysis:9.7",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "BSD-3-Clause",
+        "url": "https://asm.ow2.io/license.html"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.7/asm-analysis-9.7.pom",
+    "pomSha256": "9c33080ebcb631ae4f77eb62ed67bfc40cb872e8cfd058ac863e445c1dd973df",
+    "artifacts": [
+      {
+        "name": "asm-analysis-9.7.jar",
+        "sha256": "7bc6bcbc21379948a0c8c467fb0f864206e5b818f6bc0b546872f5c9f941556f"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.ow2.asm:asm-commons:9.7",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "BSD-3-Clause",
+        "url": "https://asm.ow2.io/license.html"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.7/asm-commons-9.7.pom",
+    "pomSha256": "5acee3ee7252ed90b8074c755d022787499a95fafff98ac4a685107c4da409b4",
+    "artifacts": [
+      {
+        "name": "asm-commons-9.7.jar",
+        "sha256": "389bc247958e049fc9a0408d398c92c6d370c18035120395d4cba1d9d9304b7a"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.ow2.asm:asm-tree:9.7",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "BSD-3-Clause",
+        "url": "https://asm.ow2.io/license.html"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.7/asm-tree-9.7.pom",
+    "pomSha256": "a34ea1e3e4128c01038db43c6976e88c779cf5af84b0505da266dfe6965668ec",
+    "artifacts": [
+      {
+        "name": "asm-tree-9.7.jar",
+        "sha256": "62f4b3bc436045c1acb5c3ba2d8ec556ec3369093d7f5d06c747eb04b56d52b1"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.ow2.asm:asm-util:9.7",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "BSD-3-Clause",
+        "url": "https://asm.ow2.io/license.html"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.7/asm-util-9.7.pom",
+    "pomSha256": "5d014d8c870d4871825bd2ddb5567b21ef6dac8ec48bbb8dbb465b0b3a2bf452",
+    "artifacts": [
+      {
+        "name": "asm-util-9.7.jar",
+        "sha256": "37a6414d36641973f1af104937c95d6d921b2ddb4d612c66c5a9f2b13fc14211"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.ow2.asm:asm:9.7",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "BSD-3-Clause",
+        "url": "https://asm.ow2.io/license.html"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.7/asm-9.7.pom",
+    "pomSha256": "de00115f1d84f3a0b2ee3a4b6f6192d066f86d185d67b9d1522f2c80feac5f00",
+    "artifacts": [
+      {
+        "name": "asm-9.7.jar",
+        "sha256": "adf46d5e34940bdf148ecdd26a9ee8eea94496a72034ff7141066b3eea5c4e9d"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.slf4j:slf4j-api:1.7.30",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "MIT License",
+        "url": "http://www.opensource.org/licenses/mit-license.php"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.pom",
+    "pomSha256": "7e0747751e9b67e19dcb5206f04ea22cc03d250c422426402eadd03513f2c314",
+    "artifacts": [
+      {
+        "name": "slf4j-api-1.7.30.jar",
+        "sha256": "cdba07964d1bb40a0761485c6b1e8c2f8fd9eb1d19c53928ac0d7f9510105c57"
+      }
+    ]
+  },
+  {
+    "coordinate": "org.tensorflow:tensorflow-lite-metadata:0.2.0",
+    "scopes": [
+      "build-tool"
+    ],
+    "licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "pomUrl": "https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.2.0/tensorflow-lite-metadata-0.2.0.pom",
+    "pomSha256": "0fe31326e83b7622cbcd9c75d467b291f01ffe3cc6e3e76651ac05a1c1c7a360",
+    "artifacts": [
+      {
+        "name": "tensorflow-lite-metadata-0.2.0.jar",
+        "sha256": "e9f18b8a41f017e9033cb0ed85c8a2ba2307292cdfe25eae365923e7a31d2a70"
+      }
+    ]
+  }
+]

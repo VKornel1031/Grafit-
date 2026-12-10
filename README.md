@@ -110,3 +110,5 @@ A projekt **[CC BY-NC-SA 4.0](LICENSE.txt)** licenc alatt érhető el: névfelt�
 **Made By Kodi ❤️**
 
 </div>
+
+A felhasznált könyvtárak, buildeszközök és teljes licencszövegek jegyzéke: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Az alkalmazásban a **Névjegy → Licenc és közreműködők** menüpontból internet nélkül is olvasható.

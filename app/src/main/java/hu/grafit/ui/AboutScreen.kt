@@ -39,7 +39,7 @@ internal fun AboutScreen(vm: GrafitViewModel) {
                     Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically) {
                         Icon(if (BuildConfig.DEVELOPER_BETA) Icons.Outlined.Science else Icons.Outlined.CheckCircle, null, Modifier.size(18.dp))
-                        Text(if (BuildConfig.DEVELOPER_BETA) "Developer beta" else "Stable version", style = MaterialTheme.typography.labelLarge)
+                        Text(BuildConfig.BUILD_CHANNEL_LABEL, style = MaterialTheme.typography.labelLarge)
                     }
                 }
                 Text("Made By Kodi ❤️", style = MaterialTheme.typography.titleMedium)
@@ -70,15 +70,10 @@ internal fun AboutScreen(vm: GrafitViewModel) {
                     uriHandler.openUri("https://github.com/VKornel1031/Grafit-")
                 }
                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))
-                SettingsLink("Licenc és közreműködők", "Firka · CC BY-NC-SA 4.0", Icons.Outlined.Info) { licence = !licence }
-                if (licence) {
-                    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text("Natív Android kliens, Kotlin és Jetpack Compose alapokon.\n\nA KRÉTA-integráció és a navigáció a QwIT Development és közreműködői Firka projektjének adaptációja.\n\nCC BY-NC-SA 4.0 · Nem kereskedelmi felhasználás.\n\nA Grafit független alkalmazás.",
-                            style = MaterialTheme.typography.bodyMedium)
-                        TextButton(onClick = { uriHandler.openUri("https://github.com/QwIT-Development/firka") }) { Text("Firka projekt a GitHubon") }
-                    }
-                }
+                SettingsLink("Licenc és közreműködők", "Könyvtárak, eszközök és teljes licencszövegek", Icons.Outlined.Info) { licence = true }
+
             }
         }
     }
+    if (licence) OpenSourceLicenses { licence = false }
 }

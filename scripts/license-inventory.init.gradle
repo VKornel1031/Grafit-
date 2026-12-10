@@ -1,0 +1,44 @@
+import groovy.json.JsonOutput
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.maven.MavenModule
+import org.gradle.maven.MavenPomArtifact
+
+gradle.projectsEvaluated {
+    rootProject.tasks.register('grafitLicenseInventory') {
+        doLast {
+            def app = rootProject.project(':app')
+            def components = [:]
+            def artifacts = [:]
+            def collect = { configuration, scope ->
+                configuration.incoming.resolutionResult.allComponents.each { component ->
+                    if (component.id instanceof ModuleComponentIdentifier) {
+                        def id=component.id
+                        def key="${id.group}:${id.module}:${id.version}".toString()
+                        if (!components.containsKey(key)) components[key]=[id:id, scopes:[] as Set]
+                        components[key].scopes.add(scope)
+                    }
+                }
+                configuration.resolvedConfiguration.resolvedArtifacts.each { artifact ->
+                    def m=artifact.moduleVersion.id
+                    def key="${m.group}:${m.name}:${m.version}".toString()
+                    if (!artifacts.containsKey(key)) artifacts[key]=[] as Set
+                    artifacts[key].add(artifact.file.absolutePath)
+                }
+            }
+            ['releaseRuntimeClasspath':'runtime', 'debugRuntimeClasspath':'debug', 'debugUnitTestRuntimeClasspath':'unit-test', 'debugAndroidTestRuntimeClasspath':'android-test'].each { name, scope -> collect(app.configurations.getByName(name), scope) }
+            collect(rootProject.buildscript.configurations.getByName('classpath'), 'build-tool')
+            app.configurations.findAll { it.canBeResolved && (it.name == 'lintClassPath' || it.name == 'kotlinCompilerClasspath' || it.name.startsWith('kotlinCompilerPluginClasspath')) }.each { collect(it, 'build-tool') }
+            def poms=[:]
+            def result=app.dependencies.createArtifactResolutionQuery().forComponents(components.values().collect { it.id }).withArtifacts(MavenModule, MavenPomArtifact).execute()
+            result.resolvedComponents.each { component ->
+                def id=component.id
+                def key="${id.group}:${id.module}:${id.version}".toString()
+                component.getArtifacts(MavenPomArtifact).each { pom -> if (pom.hasProperty('file')) poms[key]=pom.file.absolutePath }
+            }
+            def inventory=components.sort().collect { key, v -> [coordinate:key, scopes:v.scopes.sort(), pom:poms[key], artifacts:(artifacts[key] ?: []).sort()] }
+            def out=new File(app.findProperty('grafitLicenseOutput') ?: '/tmp/grafit-license-inventory.json')
+            out.text=JsonOutput.prettyPrint(JsonOutput.toJson(inventory))+'\n'
+            println("Licence inventory: ${inventory.size()} components -> ${out}")
+        }
+    }
+}

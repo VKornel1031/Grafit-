@@ -20,7 +20,8 @@ android {
         versionCode = 35
         versionName = "4.0.0"
         // Select the developer or stable About badge for this release.
-        buildConfigField("boolean", "DEVELOPER_BETA", "false")
+        buildConfigField("boolean", "DEVELOPER_BETA", "true")
+        buildConfigField("String", "BUILD_CHANNEL_LABEL", "\"Developer version\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {

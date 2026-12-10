@@ -62,8 +62,8 @@ internal fun AboutScreen(vm: GrafitViewModel) {
         }
         item {
             SettingsGroup {
-                SettingsLink("Weboldal", "grafit.kodiweb.hu", Icons.Outlined.Language) {
-                    uriHandler.openUri("https://grafit.kodiweb.hu/")
+                SettingsLink("Weboldal", "grafitnaplo.hu", Icons.Outlined.Language) {
+                    uriHandler.openUri("https://grafitnaplo.hu/")
                 }
                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                 SettingsLink("GitHub", "VKornel1031/Grafit-", Icons.Outlined.Code) {

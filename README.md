@@ -21,34 +21,15 @@ A Grafit az órarendedet, jegyeidet, hiányzásaidat és iskolai teendőidet hoz
 
 A Grafit **független alkalmazás**, nem a KRÉTA hivatalos kliense, és nem áll kapcsolatban a KRÉTA üzemeltetőjével.
 
-## Funkciók
-
-| Terület | Mit kínál? |
-| --- | --- |
-| Kezdőlap | Következő tanóra, napi órarend, legutóbbi jegyek és hírek; jelzés, ha nincs tanítás vagy véget ért a nap |
-| Órarend | Heti és napi navigáció, tanterem, tanár, tananyag és megnyitható feladatrészletek; a további hetek betöltése igény szerint |
-| Jegyek | Tantárgyi és éves átlag, részletes értékelések, technikumi ösztöndíjbecslés |
-| Hiányzások | Igazolt, igazolatlan és igazolásra váró mulasztások, késések |
-| Teendők | Házi feladatok, bejelentett dolgozatok, faliújság és tanári feljegyzések, felugró részletes nézettel |
-| Értesítések | Választható háttérellenőrzés, saját üzenetsablonok és állítható gyengébbjegy-határ |
-| Élő tanóra | Alapból monokróm visszaszámlálás a tanóra végéig; testre szabható szöveg és megjelenés |
-| Személyre szabás | Material You, saját paletta és jegyszínek, CSS-témaváltozók, kapszula eszköztárak, kártyák és betűk |
-| Helyi profil | Saját megjelenített név és profilkép, fiókonként elkülönítve |
-| Mozgás | Animált navigáció, órarendváltás és jegyfelfedés; választható 60 / 120 Hz a megfelelő kijelzőkön |
-| Iskolai eszköztár | Jegyszimulátor és célátlag, heti tanulási terv, statisztikák, dolgozatfelkészülés és helyi keresés |
-| Naptár | Nap-, hét- és hónapnézet, saját események, választható egyirányú Google Naptár-export |
-| Fiókok | Több titkosított KRÉTA-fiók, külön profilokkal, tervekkel és beállításokkal |
-| Android-widgetek | Mai órarend, következő tanóra, feladatok és rejtést támogató jegylista |
-
 ## Telepítés
 
-A közzétett, aláírt telepítők a [GitHub Releases](https://github.com/VKornel1031/Grafit-/releases) oldalon találhatók. Az aktuális forrásverzió **3.5.0**; változásai a [kiadási jegyzetben](releases/3.5.0.md) olvashatók.
+A közzétett, aláírt telepítők a [GitHub Releases](https://github.com/VKornel1031/Grafit-/releases) oldalon találhatók. Az aktuális forrásverzió **4.0.0**; 
 
 1. Válassz egy közzétett kiadást, és töltsd le az APK-mellékletét.
 2. Nyisd meg a fájlt a telefonodon. Szükség esetén engedélyezd a telepítést a használt böngésző vagy fájlkezelő számára.
 3. Jelentkezz be a KRÉTA saját oldalán, vagy válassz egy korábban mentett KRÉTA-fiókot.
 
-Az általános kiadáshoz **Android 8.0+** szükséges. A korai fejlesztői változathoz készült, `key-migration` nevű csomagok **Android 9.0+** rendszert igényelnek. A Material You dinamikus színei Android 12-től, a kiemelt élő állapotsávjelzés az azt támogató Android 16+ rendszereken érhetők el.
+Az általános kiadáshoz **Android 8.0+** szükséges. A Material You dinamikus színei Android 12-től, a kiemelt élő állapotsávjelzés az azt támogató Android 16+ rendszereken érhetők el.
 
 A hivatalos, azonos aláírással készült kiadásokat a meglévő alkalmazásra telepítsd az adatok megtartásához. Eltérő fejlesztői aláírásnál olvasd el az [aláírási útmutatót](docs/SIGNING_MIGRATION.md). A GitHub Actions debug csomagjai fejlesztői tesztelésre valók, és nem helyettesítik az aláírt kiadásokat.
 
@@ -59,16 +40,6 @@ A teljes szinkron indításkor, bejelentkezés után és kézi frissítéskor fu
 Az értesítéseket a **Beállítások → Értesítések** menüben kapcsolhatod be. Külön választható az új jegy, a gyengébb jegy, a házi feladat és a bejelentett dolgozat; a címük és szövegük is módosítható. A háttérellenőrzést az Android körülbelül 15 percenként ütemezi: ez nem a hivatalos KRÉTA push szolgáltatása, és az energiatakarékosság késleltetheti.
 
 Az élő tanórai értesítés a helyi órarend alapján számol vissza. A számlálót az Android frissíti; a kiemelt állapotsávjelzés elérhetőségét és megjelenését a rendszer szabályozza. [Részletek és korlátok](docs/NOTIFICATIONS.md).
-
-## Újdonságok a 2.0-ban
-
-A **Profil → Eszközök / Egyéb → A hónapod** animált, lapozható havi összefoglalót nyit. Az első összefoglaló már most elérhető: az előző lezárt hónap adataival, vagy az aktuális havi előzetessel. Bármikor visszanézhető, hónapváltáskor pedig automatikusan új időszak indul. Új eszköz az **Órarend-változások**, a **Hiányoztam**, a **Terheléstérkép**, az **Igazoláskövető** és a saját alaprajzos **Teremkereső** is. [Részletes használat](docs/SCHOOL_EXTRAS.md).
-
-A **Jegyek → Mi lenne, ha?** kártyán próbajegyekkel tervezheted a célátlagot. A tantárgyak külön oldalon, időrendi jegygrafikonnal és az adott tárgyra előkészített szimulátorral nyílnak meg. A jobb felső profilmenü **Eszközök / Egyéb** pontjából saját tanulási blokkokat és emlékeztetőket hozhatsz létre, statisztikákat nézhetsz, dolgozatokra készülhetsz és kereshetsz a mentett adatokban. A saját tervek és jegyzetek fiókonként, titkosítva maradnak a készüléken.
-
-A közös naptár órákat, határidőket és saját eseményeket mutat. Külön engedéllyel, választott kategóriákból exportálhat a telefonon lévő Google-naptárba; a felhőszinkront az Android Google-fiókja végzi. Ez egyirányú kapcsolat, és csak a következő 90 nap mentett adataira vonatkozik. Több fiók között új bejelentkezés nélkül válthatsz; a háttérfunkciók az aktív fiókot használják. Négy Android-kezdőképernyős widget is hozzáadható.
-
-[Részletes 2.0-s használati útmutató](docs/TOOLS.md).
 
 ## Adatvédelem
 

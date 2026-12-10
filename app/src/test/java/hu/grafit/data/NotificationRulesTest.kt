@@ -79,4 +79,36 @@ class NotificationRulesTest {
         assertEquals(configured, NotificationOptions.parse(configured.json()))
         assertEquals(4, NotificationOptions.parse(JSONObject().put("badGradeThreshold", 99).toString()).badGradeThreshold)
     }
+    private fun loggedLesson(id: String, state: String) = JSONObject().put("Uid", id)
+        .put("Tantargy", JSONObject().put("Nev", "Matematika")).put("Allapot", JSONObject().put("Nev", state))
+        .put("KezdetIdopont", "2026-12-10T08:00:00").put("VegIdopont", "2026-12-10T08:45:00").put("Tema", "Törtek")
+
+    @Test fun loggedLessonsNotifyOnTransitionOnceAndRecognizeHungarianState() {
+        val store = EventStore()
+        val tracker = NotificationTracker(store)
+        tracker.update("loggedLessons", JSONArray().put(loggedLesson("lesson", "Tervezett")), enabled)
+        val logged = JSONArray().put(loggedLesson("lesson", "Naplózott"))
+        assertEquals(SchoolEventKind.LoggedLesson, tracker.update("loggedLessons", logged, enabled).single().kind)
+        assertTrue(NotificationTracker(store).update("loggedLessons", logged, enabled).isEmpty())
+        assertFalse(isLoggedLesson(loggedLesson("holiday", "Elmaradt")))
+        assertFalse(isLoggedLesson(loggedLesson("holiday", "Naplózott").removeSubject()))
+    }
+    private fun JSONObject.removeSubject(): JSONObject { remove("Tantargy"); return this }
+
+    @Test fun disablingLoggedLessonsPersistsAndDoesNotReplayWhileOtherCategoriesStayOn() {
+        val tracker = NotificationTracker(EventStore())
+        val options = enabled.copy(categories = enabled.categories - SchoolEventKind.LoggedLesson)
+        assertEquals(options, NotificationOptions.parse(options.json()))
+        tracker.update("loggedLessons", JSONArray(), options)
+        val row = JSONArray().put(loggedLesson("lesson", "Naplozott"))
+        assertTrue(tracker.update("loggedLessons", row, options).isEmpty())
+        assertTrue(tracker.update("loggedLessons", row, enabled).isEmpty())
+    }
+    @Test fun resettingNotificationsCreatesASilentBaselineForReenabledAccounts() {
+        val tracker = NotificationTracker(EventStore())
+        tracker.update("grades", JSONArray().put(grade("old", 5)), enabled)
+        tracker.reset()
+        assertTrue(tracker.update("grades", JSONArray().put(grade("new", 1)), enabled).isEmpty())
+    }
+
 }

@@ -201,9 +201,12 @@ class KretaSyncTest {
         val background = KretaApi(store, OkHttpClient(), "test-agent", server.url("/token").toString(),
             { server.url("/").toString().trimEnd('/') }, pause = {}, onCollectionUpdated = { key, _ -> updated.add(key) })
         background.checkNotificationUpdates()
-        assertEquals(listOf("grades", "homework", "tests"), updated)
-        assertEquals(setOf("Ertekelesek", "HaziFeladatok", "BejelentettSzamonkeresek"), requests.map { it.requestUrl!!.encodedPath.substringAfterLast('/') }.toSet())
-        assertEquals(3, requests.size)
+        assertEquals(listOf("grades", "homework", "tests", "loggedLessons"), updated)
+        assertEquals(setOf("Ertekelesek", "HaziFeladatok", "BejelentettSzamonkeresek", "OrarendElemek"), requests.map { it.requestUrl!!.encodedPath.substringAfterLast('/') }.toSet())
+        assertEquals(4, requests.size)
+        val logged = requests.single { it.requestUrl!!.encodedPath.endsWith("OrarendElemek") }.requestUrl!!
+        assertEquals(today().minusDays(7).toString(), logged.queryParameter("datumTol"))
+        assertEquals(today().plusDays(1).toString(), logged.queryParameter("datumIg"))
     }
 
     @Test fun backgroundPartialFailureDoesNotBlockOtherNotificationsOrClearGrades() {
@@ -214,7 +217,7 @@ class KretaSyncTest {
             { server.url("/").toString().trimEnd('/') }, pause = {}, onCollectionUpdated = { key, _ -> updated.add(key) })
         try { background.checkNotificationUpdates(); fail("Expected partial failure") }
         catch (e: ApiFailure) { assertEquals(503, e.status) }
-        assertEquals(listOf("homework", "tests"), updated)
+        assertEquals(listOf("homework", "tests", "loggedLessons"), updated)
         assertEquals(1, requireNotNull(background.cached()).grades.size)
     }
 

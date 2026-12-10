@@ -19,9 +19,11 @@ import hu.grafit.data.*
 object SchoolServices {
     internal val accountLock = Any()
     @Volatile private var client: KretaApi? = null
+    private var tracker: NotificationTracker? = null
+    fun resetBaseline(context: Context) { api(context); tracker?.reset() }
     @Synchronized fun api(context: Context): KretaApi = client ?: run {
         val app = context.applicationContext
-        val tracker = NotificationTracker(SecureStore(app))
+        val tracker = NotificationTracker(SecureStore(app)).also { this.tracker = it }
         KretaApi(SecureStore(app), onCollectionUpdated = { key, rows ->
             val options = SchoolNotifications.options(app)
             val events = tracker.update(key, rows, options)
@@ -33,12 +35,16 @@ object SchoolServices {
 object SchoolNotifications {
     private const val CHANNEL = "school_updates"
     private const val JOB_ID = 1201
+    private const val CHECK_JOB_ID = 1202
     fun options(context: Context): NotificationOptions = NotificationOptions.parse(
         context.getSharedPreferences("notifications", 0).getString("options", null))
 
     @Synchronized fun save(context: Context, options: NotificationOptions) {
+        val previous = options(context)
+        if (options.enabled && (!previous.enabled || previous.categories.isEmpty() && options.categories.isNotEmpty())) SchoolServices.resetBaseline(context)
         context.getSharedPreferences("notifications", 0).edit().putString("options", options.json()).apply()
         schedule(context)
+        if (options.enabled && !previous.enabled) checkNow(context)
         LessonLiveNotification.requestUpdate(context)
         if (!options.enabled) context.getSystemService(NotificationManager::class.java).cancelAll()
     }
@@ -52,12 +58,20 @@ object SchoolNotifications {
         val api = SchoolServices.api(context)
         val calendarEnabled = api.profileKey?.let { StudyStore(context).read(it).calendarSync } == true && hu.grafit.integrations.GoogleCalendarSync.permitted(context)
         val enabled = api.signedIn && ((options(context).enabled && options(context).categories.isNotEmpty() && canNotify(context)) || calendarEnabled)
-        if (!enabled) { scheduler.cancel(JOB_ID); return }
+        if (!enabled) { scheduler.cancel(JOB_ID); scheduler.cancel(CHECK_JOB_ID); return }
         // Keep an existing schedule: repeated app opens must not postpone the next check.
         if (scheduler.getPendingJob(JOB_ID) == null) scheduler.schedule(JobInfo.Builder(JOB_ID,
             ComponentName(context, NotificationJobService::class.java))
             .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true)
             .setPeriodic(15 * 60 * 1000L).build())
+    }
+
+    fun checkNow(context: Context) {
+        val selected = options(context)
+        if (!selected.enabled || selected.categories.isEmpty() || !canNotify(context) || !SchoolServices.api(context).signedIn) return
+        context.getSystemService(android.app.job.JobScheduler::class.java).schedule(JobInfo.Builder(CHECK_JOB_ID,
+            ComponentName(context, NotificationJobService::class.java)).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+            .setMinimumLatency(0).setBackoffCriteria(30_000, JobInfo.BACKOFF_POLICY_EXPONENTIAL).build())
     }
 
     internal fun contentIntent(context: Context): PendingIntent = PendingIntent.getActivity(context, 0,
@@ -69,7 +83,7 @@ object SchoolNotifications {
         if (!latest.enabled || (!preview && event.kind !in latest.categories) || !canNotify(context)) return
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(NotificationChannel(CHANNEL, "Iskolai újdonságok", NotificationManager.IMPORTANCE_DEFAULT).apply {
-            description = "Új jegyek, házi feladatok és bejelentett dolgozatok"
+            description = "Új jegyek, házi feladatok, dolgozatok és naplózott órák"
             lockscreenVisibility = Notification.VISIBILITY_PRIVATE
         })
         val title = renderNotification(options.title(event.kind), event.values)

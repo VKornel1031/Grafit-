@@ -8,7 +8,8 @@ enum class SchoolEventKind(val label: String, val defaultTitle: String, val defa
     Grade("Új jegy", "Új jegy érkezett", "{tantargy}: {jegy} · {tema}"),
     BadGrade("Gyengébb jegy", "Új gyengébb jegy", "{tantargy}: {jegy}. A következő sikerülhet jobban!"),
     Homework("Házi feladat", "Új házi feladat", "{tantargy}: {feladat} · Határidő: {datum}"),
-    Test("Bejelentett dolgozat", "Új dolgozat", "{tantargy}: {feladat} · {datum}")
+    Test("Bejelentett dolgozat", "Új dolgozat", "{tantargy}: {feladat} · {datum}"),
+    LoggedLesson("Naplózott óra", "Új naplózott óra", "{tantargy}: {tema} · {datum}")
 }
 
 data class NotificationOptions(
@@ -56,14 +57,19 @@ data class SchoolEvent(val id: String, val kind: SchoolEventKind, val values: Ma
 
 /** Persist only IDs in the encrypted account store. First response establishes a silent baseline. */
 class NotificationTracker(private val store: StringStore) {
+    @Synchronized fun reset() = store.write("notification_seen", "{}")
     @Synchronized fun update(key: String, rows: JSONArray, options: NotificationOptions): List<SchoolEvent> {
-        require(key in setOf("grades", "homework", "tests"))
+        require(key in setOf("grades", "homework", "tests", "loggedLessons"))
         val state = store.read("notification_seen")?.let(::JSONObject) ?: JSONObject()
         val previous = state.optJSONArray(key)
         val seen = previous?.let { a -> (0 until a.length()).map { a.getString(it) }.toSet() }.orEmpty()
-        val records = rows.objects().associateBy { it.getString("Uid") }
+        val records = rows.objects().filter { key != "loggedLessons" || isLoggedLesson(it) }.associateBy { it.getString("Uid") }
         val events = if (previous == null || !options.enabled) emptyList() else records.filterKeys { it !in seen }.map { (id, j) ->
-            if (key == "grades") {
+            if (key == "loggedLessons") {
+                val lesson = Lesson.parse(j)
+                SchoolEvent(id, SchoolEventKind.LoggedLesson, mapOf("tantargy" to lesson.subject, "tema" to lesson.topic,
+                    "tanar" to lesson.teacher, "datum" to lesson.start.toLocalDate().toString()))
+            } else if (key == "grades") {
                 val grade = Grade.parse(j)
                 val kind = if (grade.number != null && grade.number <= options.badGradeThreshold && grade.valueType == "Osztalyzat")
                     SchoolEventKind.BadGrade else SchoolEventKind.Grade
@@ -79,4 +85,12 @@ class NotificationTracker(private val store: StringStore) {
         store.write("notification_seen", state.toString())
         return events
     }
+}
+
+/** Only explicit logged states count; cancelled days and ordinary scheduled lessons never notify. */
+fun isLoggedLesson(row: JSONObject): Boolean {
+    val state = java.text.Normalizer.normalize(row.optJSONObject("Allapot")?.text("Nev").orEmpty(), java.text.Normalizer.Form.NFD)
+        .filterNot { java.lang.Character.getType(it) == java.lang.Character.NON_SPACING_MARK.toInt() }.lowercase(java.util.Locale.ROOT)
+    return row.optJSONObject("Tantargy")?.text("Nev")?.isNotBlank() == true &&
+        (row.optBoolean("IsNaplozott") || row.optBoolean("Naplozott") || state == "naplozott")
 }

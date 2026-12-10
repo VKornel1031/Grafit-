@@ -34,6 +34,7 @@ internal fun NotificationSettings(vm: GrafitViewModel) {
     var editing by remember { mutableStateOf<SchoolEventKind?>(null) }
     LifecycleResumeEffect(Unit) {
         allowed = SchoolNotifications.canNotify(context)
+        SchoolNotifications.schedule(context)
         onPauseOrDispose { }
     }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -52,6 +53,7 @@ internal fun NotificationSettings(vm: GrafitViewModel) {
         }
         if (denied || (options.enabled && !allowed)) Text("Az értesítéseket az Android beállításaiban is engedélyezned kell.",
             color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+        NotificationBackgroundInfo(options.enabled && allowed && vm.signedIn) { SchoolNotifications.checkNow(context) }
         SettingsLabel("Miről kapj értesítést?")
         SettingsGroup {
             SchoolEventKind.entries.forEach { kind ->
@@ -95,7 +97,7 @@ internal fun NotificationSettings(vm: GrafitViewModel) {
             OutlinedTextField(title, { title = it.take(120) }, label = { Text("Cím") }, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium)
             OutlinedTextField(body, { body = it.take(500) }, label = { Text("Üzenet") }, minLines = 3, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium)
             Text("Változók: {tantargy}, {datum}, {tema}" + if (kind in setOf(SchoolEventKind.Grade, SchoolEventKind.BadGrade))
-                ", {jegy}, {tanar}" else ", {feladat}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                ", {jegy}, {tanar}" else if (kind == SchoolEventKind.LoggedLesson) ", {tanar}" else ", {feladat}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             TextButton(onClick = { title = kind.defaultTitle; body = kind.defaultMessage }) { Text("Alapértelmezett szöveg") }
         }
     }

@@ -219,7 +219,7 @@ class KretaApi(
         return result
     }
 
-    /** Background notifications fetch no timetable and do not refresh unrelated collections. */
+    /** Background checks fetch notification collections and a bounded eight-day logged-lesson window. */
     @Synchronized fun checkNotificationUpdates() {
         if (!signedIn) return
         session()
@@ -227,7 +227,12 @@ class KretaApi(
         val jobs = listOf<() -> Unit>(
             { replace("grades", "Ertekelesek", validate = Grade::parse) },
             { replace("homework", "HaziFeladatok", SchoolCache.firstSchoolDay(today()), SchoolTask::homework) },
-            { replace("tests", "BejelentettSzamonkeresek", validate = SchoolTask::exam) }
+            { replace("tests", "BejelentettSzamonkeresek", validate = SchoolTask::exam) },
+            {
+                val rows = collection(endpoint("OrarendElemek", today().minusDays(7), today().plusDays(1)))
+                rows.objects().forEach(Lesson::parse)
+                runCatching { onCollectionUpdated("loggedLessons", rows) }
+            }
         )
         for (job in jobs) {
             if (Thread.currentThread().isInterrupted) throw InterruptedException()

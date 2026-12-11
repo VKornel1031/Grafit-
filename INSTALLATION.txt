@@ -1,0 +1,6 @@
+Grafit iOS 4.0.0 · Developer version · build 35
+
+This is an UNSIGNED arm64 iPhone/iPad IPA compiled by Xcode.
+It cannot be installed by tapping the file. Re-sign it using your own Apple signing identity and provisioning before installation.
+The embedded widget extension and App Group also require matching provisioning. The Android release key cannot sign iOS apps.
+No signing credentials are included. No simulator or real-account login test was run.

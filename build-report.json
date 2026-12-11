@@ -1,0 +1,31 @@
+{
+  "version": "4.0.0",
+  "build": "35",
+  "badge": "Developer version",
+  "signed": false,
+  "requiresSigningBeforeInstallation": true,
+  "bundleIdentifier": "hu.grafit",
+  "products": [
+    {
+      "bundleIdentifier": "hu.grafit",
+      "executable": "Grafit",
+      "architecture": "arm64",
+      "platform": "iOS",
+      "minimumOS": "16.0"
+    },
+    {
+      "bundleIdentifier": "hu.grafit.widgets",
+      "executable": "GrafitWidgets",
+      "architecture": "arm64",
+      "platform": "iOS",
+      "minimumOS": "16.1"
+    }
+  ],
+  "ipa": "grafit-4.0.0-ios-developer-unsigned.ipa",
+  "bytes": 3954759,
+  "sha256": "3495314e771627610ec444685557e75603fb498cd73dbfbd6b499b869bbe7b1e",
+  "commit": "08f1e5b2de74a1e7b55d35134c490b823e5185f7",
+  "xcode": "Xcode 16.4\nBuild version 16F6",
+  "simulatorUsed": false,
+  "launchStoryboard": "LaunchScreen"
+}

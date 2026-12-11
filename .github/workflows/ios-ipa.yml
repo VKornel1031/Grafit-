@@ -32,3 +32,23 @@ jobs:
             dist/xcodebuild.log
             dist/xcode-version.txt
           if-no-files-found: ignore
+
+  publish:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: grafit-ios-*
+          path: collected
+          merge-multiple: true
+      - name: Publish public unsigned output and diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: python3 scripts/publish-ios-results.py

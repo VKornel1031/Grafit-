@@ -36,6 +36,7 @@ struct WidgetSnapshot: Codable {
 
 #if canImport(ActivityKit)
 /// Live Activity for the ongoing lesson (the iOS counterpart of Android's live countdown notification).
+@available(iOS 16.1, *)
 struct LessonActivityAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable {
         var title: String

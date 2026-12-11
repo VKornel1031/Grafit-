@@ -1,0 +1,2 @@
+b1ced7ab999fd9cc15117e92612173ae6d8e7922dec51916f3a31626674af7ca  grafit-4.0.0-developer-messages.apk
+28001759a2c93f84ca040276c9f36596b74dacc66b6991d5e48df79bafa331c3  grafit-4.0.0-developer-messages-full-source.zip

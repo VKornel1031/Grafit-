@@ -1,0 +1,37 @@
+{
+  "version": "4.0.0",
+  "versionCode": 35,
+  "package": "hu.grafit",
+  "minSdk": 28,
+  "currentSignerSha256": "aab2c2a885e1411941c536306af963580325c8f048e503b66d31b1838743bdd7",
+  "previousSignerSha256": "85d10f526e36f3ff08217e65c16b3777803acd8834f2751b9109b20f50432595",
+  "installedDataMigration": true,
+  "debuggable": false,
+  "sha256": "b1ced7ab999fd9cc15117e92612173ae6d8e7922dec51916f3a31626674af7ca",
+  "minified": true,
+  "resourcesShrunk": true,
+  "applicationPayloadUnchangedBySigning": true,
+  "commit": "c4f0617da8e2fe7254c5c6da0951f8a6a52fbfd3",
+  "badge": "Developer version",
+  "edition": "Android developer",
+  "tests": {
+    "tests": 156,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lintErrors": 0,
+  "simulatorUsed": false,
+  "realAccountMessagesTested": false,
+  "apk": "grafit-4.0.0-developer-messages.apk",
+  "apkBytes": 3268410,
+  "source": "grafit-4.0.0-developer-messages-full-source.zip",
+  "sourceBytes": 1598327,
+  "features": [
+    "Local grade modes with per-account persistence",
+    "KRÉTA inbox, sent mail, full message, reply, composer and encrypted drafts",
+    "Optional background message notifications"
+  ],
+  "attachmentSupport": "Names shown; download through official KRÉTA website; upload not implemented",
+  "sourceSha256": "28001759a2c93f84ca040276c9f36596b74dacc66b6991d5e48df79bafa331c3"
+}

@@ -1,0 +1,27 @@
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+         ^
+    nonisolated 
+/Users/runner/work/Grafit-/Grafit-/Grafit/App/Services.swift:161:32: error: 'end(_:dismissalPolicy:)' is only available in iOS 16.2 or newer
+                await activity.end(nil, dismissalPolicy: .immediate)
+                               ^
+/Users/runner/work/Grafit-/Grafit-/Grafit/UI/Root/GrafitRoot.swift:194:30: error: main actor-isolated property 'profileBusy' can not be referenced from a nonisolated context
+    guard !nav.login, !model.profileBusy else { return }
+                             ^
+/Users/runner/work/Grafit-/Grafit-/Grafit/App/AppModel.swift:64:9: note: property declared here
+    var profileBusy: Bool { profileOperation.busy || accountChanging || extrasBusy }
+/Users/runner/work/Grafit-/Grafit-/Grafit/App/AppModel.swift:373:10: note: calls to instance method 'deleteEntry' from outside of its actor context are implicitly asynchronous
+    func deleteEntry(_ id: String) { var s = study; s.entries.removeAll { $0.id == id }; updateStudy(s) }
+         ^
+/Users/runner/work/Grafit-/Grafit-/Grafit/UI/Tools/ExcusesAndRooms.swift:18:25: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    var body: some View {
+                        ^
+
+Failed frontend command:
+
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'GrafitWidgets' from project 'Grafit')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'Grafit' from project 'Grafit')
+** ARCHIVE FAILED **
+
+
+The following build commands failed:
+	CompileSwift normal arm64 (in target 'Grafit' from project 'Grafit')

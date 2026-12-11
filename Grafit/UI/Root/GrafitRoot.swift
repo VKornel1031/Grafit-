@@ -59,6 +59,7 @@ struct GrafitRoot: View {
             DialogHost()
             UpdatePrompt()
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .environment(\.theme, theme)
         .environmentObject(dialogs)
         .environmentObject(nav)
@@ -163,6 +164,7 @@ struct AppContent: View {
                     NavigationBarM3(pages: visiblePages, selected: nav.page, labels: model.appearance.navigationLabels) { select($0) }
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .sheet(isPresented: Binding(get: { nav.profileMenu && model.active }, set: { nav.profileMenu = $0 })) {
             ProfileMenu().environment(\.theme, theme).environmentObject(model).environmentObject(nav).environmentObject(dialogs)

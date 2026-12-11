@@ -27,6 +27,12 @@ struct ToolsScreen: View {
     @EnvironmentObject var model: AppModel
     @EnvironmentObject var nav: Nav
     @Environment(\.theme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(minimum: 0), spacing: 10, alignment: .top),
+              count: dynamicTypeSize.isAccessibilitySize ? 1 : 2)
+    }
 
     var body: some View {
         let p = theme.palette
@@ -82,13 +88,10 @@ struct ToolsScreen: View {
             }.buttonStyle(PressScale())
             ForEach(toolGroups, id: \.0) { group in
                 ToolLabel(group.0)
-                ForEach(Array(stride(from: 0, to: group.1.count, by: 2)), id: \.self) { i in
-                    HStack(alignment: .top, spacing: 10) {
-                        ForEach(group.1[i..<min(i + 2, group.1.count)], id: \.self) { key in
-                            ToolTile(title: toolTitle(key), description: toolDescriptions[key] ?? "", icon: toolIcons[key] ?? "square") { nav.tool = key }
-                        }
-                        if group.1.count - i < 2 { Color.clear.frame(maxWidth: .infinity) }
-                    }.fixedSize(horizontal: false, vertical: true)
+                LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
+                    ForEach(group.1, id: \.self) { key in
+                        ToolTile(title: toolTitle(key), description: toolDescriptions[key] ?? "", icon: toolIcons[key] ?? "square") { nav.tool = key }
+                    }
                 }
             }
         }
@@ -106,10 +109,12 @@ private struct ToolTile: View {
                 ZStack { theme.medium.fill(c.primaryContainer); Image(systemName: icon).font(.system(size: 20)).foregroundColor(c.onPrimaryContainer) }
                     .frame(width: 40, height: 40)
                 Spacer().frame(height: 2)
-                Text(title).m3(.titleSmall, .semibold).lineLimit(1)
-                Text(description).m3(.bodySmall).foregroundColor(c.onSurfaceVariant).lineLimit(2).multilineTextAlignment(.leading)
-            }.padding(14).frame(maxWidth: .infinity, minHeight: 112, maxHeight: .infinity, alignment: .topLeading)
-        }.frame(maxHeight: .infinity)
+                Text(title).m3(.titleSmall, .semibold)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(description).m3(.bodySmall).foregroundColor(c.onSurfaceVariant)
+                    .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+            }.padding(14).frame(maxWidth: .infinity, minHeight: 140, alignment: .topLeading)
+        }
     }
 }
 

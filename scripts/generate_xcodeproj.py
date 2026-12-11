@@ -15,7 +15,7 @@ def add(key, body): objects[key] = body
 TOP = ["Grafit", "Shared", "GrafitWidgets"]
 SKIP = {".DS_Store"}
 file_types = {".swift": "sourcecode.swift", ".plist": "text.plist.xml", ".entitlements": "text.plist.entitlements",
-              ".xcassets": "folder.assetcatalog", ".txt": "text"}
+              ".xcassets": "folder.assetcatalog", ".txt": "text", ".storyboard": "file.storyboard"}
 refs = {}   # relative path -> file ref id
 
 def walk(rel):
@@ -60,7 +60,7 @@ def phase(kind, target, files, extra=""):
 swift = sorted(p for p in refs if p.endswith(".swift"))
 app_sources = [p for p in swift if p.startswith(("Grafit/", "Shared/"))]
 ext_sources = [p for p in swift if p.startswith(("GrafitWidgets/", "Shared/"))]
-app_resources = sorted(p for p in refs if p.startswith("Grafit/") and (p.endswith(".xcassets") or p.endswith(".txt")))
+app_resources = sorted(p for p in refs if p.startswith("Grafit/") and p.endswith((".xcassets", ".txt", ".storyboard")))
 ext_resources = sorted(p for p in refs if p.startswith("GrafitWidgets/") and p.endswith(".xcassets"))
 
 embed_bf = uid("build", "embed", "ext")

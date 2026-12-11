@@ -1,0 +1,1 @@
+54cdb6d95a50dc4a0394ae465f7d28b54d766cc46a853879944646fb0278ab07  grafit-4.0.0-ios-developer-unsigned.ipa

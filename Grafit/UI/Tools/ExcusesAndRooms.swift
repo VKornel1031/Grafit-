@@ -11,15 +11,18 @@ private func excuseStatus(_ status: String) -> String {
 
 struct ExcusesScreen: View {
     @EnvironmentObject var model: AppModel
-    @EnvironmentObject var dialogs: DialogCenter
-    @Environment(\.theme) private var theme
     @State private var pendingOnly = true
 
+    private var allDays: [String] {
+        let official: [String] = model.data?.absences.map { $0.date } ?? []
+        let local: [String] = model.extras.excuses.map { $0.date }
+        let combined: [String] = (official + local).distinct()
+        return combined.filter { Day(string: $0) != nil && $0.count == 10 }.sorted(by: >)
+    }
+    private var pendingDays: [String] { allDays.filter { excuseStillNeeded(model.data, $0) } }
+
     var body: some View {
-        let c = theme.palette
-        let allDays = ((model.data?.absences.map(\.date) ?? []) + model.extras.excuses.map(\.date)).distinct()
-            .filter { Day(string: $0) != nil && $0.count == 10 }.sorted(by: >)
-        let pending = allDays.filter { excuseStillNeeded(model.data, $0) }
+        let pending = pendingDays
         let days = pendingOnly ? pending : allDays
         ToolPage {
             ToolHero(icon: "doc.text", title: pending.isEmpty ? "Minden rendben" : "\(pending.count) intézendő nap",
@@ -30,43 +33,54 @@ struct ExcusesScreen: View {
                 }
             }
             if days.isEmpty { ToolEmpty(icon: "checkmark.circle", text: pendingOnly ? "Nincs intézendő mentett hiányzás." : "Nincs mentett hiányzás.") }
-            ForEach(days, id: \.self) { day in
-                let official = (model.data?.absences ?? []).filter { $0.date == day }
-                let record = model.extras.excuses.first { $0.date == day } ?? ExcuseRecord(date: day)
-                let overdue = record.status != "submitted" && !record.deadline.isBlank && (Day(string: record.deadline).map { $0 < .today } ?? false)
-                let parsed = Day(string: day)!
-                let counts = Dictionary(grouping: official, by: \.state).map { "\($0.key): \($0.value.count)" }.sorted().joined(separator: ", ")
-                ToolListItem(title: Fmt.capitalized(parsed.format("MMM d., EEEE")),
-                             subtitle: official.isEmpty ? "Nincs mentett KRÉTA-sor" : "KRÉTA: " + counts,
-                             onClick: { edit(record) },
-                             leading: {
-                                 VStack(spacing: 0) {
-                                     Text("\(parsed.day)").m3(.titleMedium, .semibold)
-                                     Text(parsed.format("MMM").trimmingCharacters(in: CharacterSet(charactersIn: "."))).m3(.labelSmall)
-                                 }.foregroundColor(c.onPrimaryContainer).frame(width: 48, height: 48).background(theme.medium.fill(c.primaryContainer))
-                             },
-                             trailing: { EmptyView() },
-                             supporting: {
-                                 HStack(spacing: 6) {
-                                     switch record.status {
-                                     case "submitted": StatusChip(text: excuseStatus(record.status), container: theme.gradeContainer(5), content: c.onSurface)
-                                     case "prepared": StatusChip(text: excuseStatus(record.status), container: c.tertiaryContainer, content: c.onTertiaryContainer)
-                                     default: StatusChip(text: excuseStatus(record.status))
-                                     }
-                                     if !record.attachment.isBlank { Image(systemName: "paperclip").font(.system(size: 14)).foregroundColor(c.onSurfaceVariant).accessibilityLabel("Melléklet") }
-                                 }.padding(.top, 4)
-                                 if !record.deadline.isBlank {
-                                     Text("Határidő: \(record.deadline)" + (overdue ? " · lejárt" : "")).m3(.bodySmall).foregroundColor(overdue ? c.error : c.onSurfaceVariant)
-                                 }
-                                 if !record.notes.isBlank { Text(record.notes).m3(.bodySmall).lineLimit(2) }
-                             })
-            }
+            ForEach(days, id: \.self) { day in ExcuseDayRow(day: day) }
             ToolNote("A saját jelölés és a csatolmány nem küld be igazolást a KRÉTA-ba. A határidőt az iskolád szabályai szerint te állítod be.")
         }
     }
+}
 
-    private func edit(_ record: ExcuseRecord) {
-        dialogs.show { ExcuseEditor(initial: record) }
+/// Separate view boundaries keep SwiftUI's generic type checking bounded without changing the layout.
+private struct ExcuseDayRow: View {
+    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var dialogs: DialogCenter
+    @Environment(\.theme) private var theme
+    let day: String
+    private var official: [Absence] { (model.data?.absences ?? []).filter { $0.date == day } }
+    private var record: ExcuseRecord { model.extras.excuses.first { $0.date == day } ?? ExcuseRecord(date: day) }
+    private var parsed: Day { Day(string: day)! }
+    private var overdue: Bool {
+        record.status != "submitted" && !record.deadline.isBlank && (Day(string: record.deadline).map { $0 < Day.today } ?? false)
+    }
+    private var counts: String {
+        let groups: [String: [Absence]] = Dictionary(grouping: official, by: { $0.state })
+        return groups.map { "\($0.key): \($0.value.count)" }.sorted().joined(separator: ", ")
+    }
+    var body: some View {
+        ToolListItem(title: Fmt.capitalized(parsed.format("MMM d., EEEE")),
+                     subtitle: official.isEmpty ? "Nincs mentett KRÉTA-sor" : "KRÉTA: " + counts,
+                     onClick: { dialogs.show { ExcuseEditor(initial: record) } },
+                     leading: { dateIcon }, trailing: { EmptyView() }, supporting: { supporting })
+    }
+    private var dateIcon: some View {
+        VStack(spacing: 0) {
+            Text("\(parsed.day)").m3(.titleMedium, .semibold)
+            Text(parsed.format("MMM").trimmingCharacters(in: CharacterSet(charactersIn: "."))).m3(.labelSmall)
+        }.foregroundColor(theme.palette.onPrimaryContainer).frame(width: 48, height: 48)
+            .background(theme.medium.fill(theme.palette.primaryContainer))
+    }
+    @ViewBuilder private var supporting: some View {
+        HStack(spacing: 6) {
+            switch record.status {
+            case "submitted": StatusChip(text: excuseStatus(record.status), container: theme.gradeContainer(5), content: theme.palette.onSurface)
+            case "prepared": StatusChip(text: excuseStatus(record.status), container: theme.palette.tertiaryContainer, content: theme.palette.onTertiaryContainer)
+            default: StatusChip(text: excuseStatus(record.status))
+            }
+            if !record.attachment.isBlank { Image(systemName: "paperclip").font(.system(size: 14)).foregroundColor(theme.palette.onSurfaceVariant).accessibilityLabel("Melléklet") }
+        }.padding(.top, 4)
+        if !record.deadline.isBlank {
+            Text("Határidő: \(record.deadline)" + (overdue ? " · lejárt" : "")).m3(.bodySmall).foregroundColor(overdue ? theme.palette.error : theme.palette.onSurfaceVariant)
+        }
+        if !record.notes.isBlank { Text(record.notes).m3(.bodySmall).lineLimit(2) }
     }
 }
 

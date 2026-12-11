@@ -158,7 +158,7 @@ enum LessonLive {
         #if canImport(ActivityKit)
         if #available(iOS 16.1, *) {
             for activity in Activity<LessonActivityAttributes>.activities where activity.attributes.lessonId != current?.id {
-                await activity.end(nil, dismissalPolicy: .immediate)
+                await activity.end(using: nil, dismissalPolicy: .immediate)
             }
             if let current, options.livePromoted, ActivityAuthorizationInfo().areActivitiesEnabled {
                 let state = LessonActivityAttributes.ContentState(

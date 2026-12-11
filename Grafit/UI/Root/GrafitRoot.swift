@@ -190,6 +190,7 @@ extension AnyTransition {
     }
 }
 
+@MainActor
 func openLogin(_ model: AppModel, _ nav: Nav) {
     guard !nav.login, !model.profileBusy else { return }
     nav.login = true

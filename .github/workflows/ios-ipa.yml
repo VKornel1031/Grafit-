@@ -1,0 +1,34 @@
+name: Grafit iOS developer IPA
+on:
+  push:
+    branches: [build/ios-4.0.0-developer]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned iOS device IPA
+        run: bash scripts/build-ipa.sh
+      - name: Upload IPA and build report
+        uses: actions/upload-artifact@v4
+        with:
+          name: grafit-ios-4.0.0-developer-unsigned
+          path: |
+            dist/*.ipa
+            dist/SHA256SUMS.txt
+            dist/build-report.json
+            dist/INSTALLATION.txt
+          if-no-files-found: error
+      - name: Upload compiler diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grafit-ios-build-diagnostics
+          path: |
+            dist/xcodebuild.log
+            dist/xcode-version.txt
+          if-no-files-found: ignore

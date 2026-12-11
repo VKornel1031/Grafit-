@@ -329,8 +329,9 @@ private fun TaskDetailScreen(vm: GrafitViewModel, task: SchoolTask, onBack: () -
 }
 
 @Composable
-private fun GradeDetailScreen(vm: GrafitViewModel, grade: Grade, onBack: () -> Unit, onSimulator: (String) -> Unit, onSubject: (String) -> Unit) {
+private fun GradeDetailScreen(vm: GrafitViewModel, originalGrade: Grade, onBack: () -> Unit, onSimulator: (String) -> Unit, onSubject: (String) -> Unit) {
     val data = vm.data
+    val grade = data?.grades?.firstOrNull { it.id == originalGrade.id } ?: originalGrade
     val c = MaterialTheme.colorScheme
     var hidden by remember { mutableStateOf(false) }
     val subjectGrades = remember(data, grade) { data?.grades.orEmpty().filter { sameSubject(it.subject, it.subjectId, grade.subject, grade.subjectId) }.sortedBy { it.date } }
@@ -344,6 +345,7 @@ private fun GradeDetailScreen(vm: GrafitViewModel, grade: Grade, onBack: () -> U
     DetailScaffold("Jegy", onBack, Triple(if (hidden) Icons.Outlined.Visibility else Icons.Outlined.VisibilityOff,
         if (hidden) "Jegy mutatása" else "Jegy elrejtése", { hidden = !hidden }),
         buttons = listOf("Mi lenne, ha?" to { onSimulator(grade.subject) }, "Tantárgy oldala" to { onSubject(grade.subject) })) {
+        if (vm.studentMode.mode != StudentMode.Original) Text("${vm.studentMode.mode.title} · helyi nézet", style = MaterialTheme.typography.labelMedium, color = c.primary)
         Hero(listOf(gradeContainer(grade.number), c.primaryContainer.copy(alpha = .7f))) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Box(Modifier.size(80.dp).background(accent, CircleShape), contentAlignment = Alignment.Center) {

@@ -27,10 +27,44 @@ class KretaApi(
     private val now: () -> Long = System::currentTimeMillis,
     private val onCollectionUpdated: (String, JSONArray) -> Unit = { _, _ -> },
     private val accountMutationLock: Any = Any(),
-    private val accountArchive: StringStore? = null
+    private val accountArchive: StringStore? = null,
+    private val messagingUrl: String = "https://eugyintezes.e-kreta.hu/api/v1/"
 ) {
     private val tokens = Any()
     private val cache = SchoolCache(store)
+    private val messaging by lazy { KretaMessages(http, messagingUrl, userAgent) { rejected -> session(rejected).getString("access_token") } }
+    private fun requireMessageAccount(account: String) { require(profileKey == account) { "A fiók megváltozott. Nyisd meg újra az üzeneteket." } }
+    @Synchronized fun cachedMailbox(): List<KretaMessage> = cache.snapshot().optJSONArray("mailbox")?.objects().orEmpty()
+        .map { KretaMessage.parse(it) }.filterNot { it.deleted }.sortedByDescending { it.date }
+    @Synchronized fun cachedMessage(id: String): KretaMessage? = cache.snapshot().optJSONObject("mailboxDetails")?.optJSONObject(id)?.let { KretaMessage.parse(it, true) }
+    @Synchronized fun getMailbox(account: String): List<KretaMessage> {
+        requireMessageAccount(account)
+        val rows = messaging.list()
+        cache.replace("mailbox", rows)
+        runCatching { onCollectionUpdated("mailbox", rows) }
+        return cachedMailbox()
+    }
+    @Synchronized fun getMessage(account: String, id: String): KretaMessage {
+        requireMessageAccount(account)
+        val raw = messaging.detail(id)
+        cache.update { data ->
+            val details = data.optJSONObject("mailboxDetails") ?: JSONObject()
+            details.put(id, raw)
+            data.put("mailboxDetails", details)
+        }
+        return KretaMessage.parse(raw, true)
+    }
+    @Synchronized fun markMessageRead(account: String, id: String) {
+        requireMessageAccount(account); messaging.markRead(id)
+        cache.update { data ->
+            data.optJSONArray("mailbox")?.objects().orEmpty().filter { it.text("azonosito") == id }.forEach { it.put("isElolvasva", true) }
+            data.optJSONObject("mailboxDetails")?.optJSONObject(id)?.put("isElolvasva", true)
+        }
+    }
+    @Synchronized fun getMessageRecipients(account: String): List<MessageRecipient> { requireMessageAccount(account); return messaging.recipients() }
+    @Synchronized fun getMessageLimits(account: String): MessageLimits { requireMessageAccount(account); return messaging.limits() }
+    @Synchronized fun sendMessage(account: String, draft: MessageDraft) { requireMessageAccount(account); messaging.send(draft, messaging.limits()) }
+
     @Volatile var syncIssues: List<String> = emptyList(); private set
     val signedIn: Boolean get() = store.read("session") != null
     val profileKey: String? get() = store.read("session")?.let(::JSONObject)?.let {
@@ -220,7 +254,7 @@ class KretaApi(
     }
 
     /** Background checks fetch notification collections and a bounded eight-day logged-lesson window. */
-    @Synchronized fun checkNotificationUpdates() {
+    @Synchronized fun checkNotificationUpdates(includeMessages: Boolean = false) {
         if (!signedIn) return
         session()
         val failures = mutableListOf<Exception>()
@@ -237,6 +271,12 @@ class KretaApi(
         for (job in jobs) {
             if (Thread.currentThread().isInterrupted) throw InterruptedException()
             try { job() }
+            catch (e: ApiFailure) { if (e.authenticationRequired) throw e; failures.add(e) }
+            catch (e: IOException) { failures.add(e) }
+            catch (e: org.json.JSONException) { failures.add(e) }
+        }
+        if (includeMessages) {
+            try { getMailbox(requireNotNull(profileKey)) }
             catch (e: ApiFailure) { if (e.authenticationRequired) throw e; failures.add(e) }
             catch (e: IOException) { failures.add(e) }
             catch (e: org.json.JSONException) { failures.add(e) }

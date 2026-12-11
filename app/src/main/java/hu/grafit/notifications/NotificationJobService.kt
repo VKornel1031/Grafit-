@@ -9,7 +9,7 @@ class NotificationJobService : BackgroundNotificationJobService() {
         return api.signedIn && (calendar || options.enabled && options.categories.isNotEmpty() && SchoolNotifications.canNotify(this))
     }
     override fun synchronize() {
-        SchoolServices.api(this).checkNotificationUpdates()
+        SchoolServices.api(this).checkNotificationUpdates(hu.grafit.data.SchoolEventKind.Message in SchoolNotifications.options(this).categories && SchoolNotifications.options(this).enabled)
         if (Thread.currentThread().isInterrupted) throw InterruptedException()
         hu.grafit.widgets.GrafitWidget.updateAll(this)
         hu.grafit.integrations.GoogleCalendarSync.syncSaved(this)

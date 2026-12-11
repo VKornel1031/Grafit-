@@ -6,7 +6,6 @@ A komponensekre a saját licencük érvényes. A Grafit és a Firka CC BY-NC-SA 
 
 | Komponens | Verzió | Felhasználás | Licenc |
 | --- | --- | --- | --- |
-| ${extension.name} API | 1.3.2 | build-tool | CDDL + GPLv2 with classpath exception |
 | Activity | 1.10.1 | android-test, debug, runtime, unit-test | The Apache Software License, Version 2.0 |
 | Activity Compose | 1.10.1 | android-test, debug, runtime, unit-test | The Apache Software License, Version 2.0 |
 | Activity Kotlin Extensions | 1.10.1 | android-test, debug, runtime, unit-test | The Apache Software License, Version 2.0 |
@@ -187,6 +186,7 @@ A komponensekre a saját licencük érvényes. A Grafit és a Firka CC BY-NC-SA 
 | JavaBeans Activation Framework API jar | 1.2.1 | build-tool | EDL 1.0 |
 | JavaPoet | 1.10.0 | build-tool | Apache 2.0 |
 | JavaWriter | 2.5.0 | build-tool | Apache 2.0 |
+| javax.annotation-api | 1.3.2 | build-tool | CDDL + GPLv2 with classpath exception |
 | javax.inject | 1 | android-test, build-tool | Apache-2.0 |
 | JAXB Runtime | 2.3.2 | build-tool | Eclipse Distribution License - v 1.0 |
 | jdom2 | 2.0.6 | build-tool | JDOM (BSD-style) |
@@ -239,6 +239,7 @@ A komponensekre a saját licencük érvényes. A Grafit és a Firka CC BY-NC-SA 
 | kotlinx-serialization-bom | 1.7.3 | android-test, debug, runtime, unit-test | The Apache Software License, Version 2.0 |
 | kotlinx-serialization-core | 1.7.3 | android-test, debug, runtime, unit-test | The Apache Software License, Version 2.0 |
 | kotlinx-serialization-core | 1.7.3 | android-test, debug, runtime, unit-test | The Apache Software License, Version 2.0 |
+| kreta.js · blazsmaster | API-referencia | runtime | MIT |
 | kxml2 | 2.3.0 | build-tool | MIT |
 | Lifecycle Kotlin Extensions | 2.9.0 | android-test, debug, runtime, unit-test | The Apache Software License, Version 2.0 |
 | Lifecycle Kotlin Extensions | 2.9.0 | android-test, debug, runtime, unit-test | The Apache Software License, Version 2.0 |

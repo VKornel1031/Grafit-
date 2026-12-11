@@ -9,7 +9,8 @@ enum class SchoolEventKind(val label: String, val defaultTitle: String, val defa
     BadGrade("Gyengébb jegy", "Új gyengébb jegy", "{tantargy}: {jegy}. A következő sikerülhet jobban!"),
     Homework("Házi feladat", "Új házi feladat", "{tantargy}: {feladat} · Határidő: {datum}"),
     Test("Bejelentett dolgozat", "Új dolgozat", "{tantargy}: {feladat} · {datum}"),
-    LoggedLesson("Naplózott óra", "Új naplózott óra", "{tantargy}: {tema} · {datum}")
+    LoggedLesson("Naplózott óra", "Új naplózott óra", "{tantargy}: {tema} · {datum}"),
+    Message("KRÉTA-üzenet", "Új KRÉTA-üzenet", "{felado}: {targy}")
 }
 
 data class NotificationOptions(
@@ -59,13 +60,22 @@ data class SchoolEvent(val id: String, val kind: SchoolEventKind, val values: Ma
 class NotificationTracker(private val store: StringStore) {
     @Synchronized fun reset() = store.write("notification_seen", "{}")
     @Synchronized fun update(key: String, rows: JSONArray, options: NotificationOptions): List<SchoolEvent> {
-        require(key in setOf("grades", "homework", "tests", "loggedLessons"))
+        require(key in setOf("grades", "homework", "tests", "loggedLessons", "mailbox"))
         val state = store.read("notification_seen")?.let(::JSONObject) ?: JSONObject()
         val previous = state.optJSONArray(key)
         val seen = previous?.let { a -> (0 until a.length()).map { a.getString(it) }.toSet() }.orEmpty()
-        val records = rows.objects().filter { key != "loggedLessons" || isLoggedLesson(it) }.associateBy { it.getString("Uid") }
-        val events = if (previous == null || !options.enabled) emptyList() else records.filterKeys { it !in seen }.map { (id, j) ->
-            if (key == "loggedLessons") {
+        val records = rows.objects().filter {
+            when (key) {
+                "loggedLessons" -> isLoggedLesson(it)
+                "mailbox" -> KretaMessage.parse(it).let { message -> !message.sent && !message.deleted }
+                else -> true
+            }
+        }.associateBy { if (key == "mailbox") it.text("azonosito") else it.getString("Uid") }
+        val events = if (previous == null || !options.enabled) emptyList() else records.filterKeys { it !in seen }.filterValues { key != "mailbox" || !KretaMessage.parse(it).read }.map { (id, j) ->
+            if (key == "mailbox") {
+                val message = KretaMessage.parse(j)
+                SchoolEvent(id, SchoolEventKind.Message, mapOf("felado" to message.sender, "targy" to message.subject, "datum" to message.date))
+            } else if (key == "loggedLessons") {
                 val lesson = Lesson.parse(j)
                 SchoolEvent(id, SchoolEventKind.LoggedLesson, mapOf("tantargy" to lesson.subject, "tema" to lesson.topic,
                     "tanar" to lesson.teacher, "datum" to lesson.start.toLocalDate().toString()))

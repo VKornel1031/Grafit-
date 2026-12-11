@@ -97,7 +97,7 @@ internal fun NotificationSettings(vm: GrafitViewModel) {
             OutlinedTextField(title, { title = it.take(120) }, label = { Text("Cím") }, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium)
             OutlinedTextField(body, { body = it.take(500) }, label = { Text("Üzenet") }, minLines = 3, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium)
             Text("Változók: {tantargy}, {datum}, {tema}" + if (kind in setOf(SchoolEventKind.Grade, SchoolEventKind.BadGrade))
-                ", {jegy}, {tanar}" else if (kind == SchoolEventKind.LoggedLesson) ", {tanar}" else ", {feladat}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                ", {jegy}, {tanar}" else if (kind == SchoolEventKind.LoggedLesson) ", {tanar}" else if (kind == SchoolEventKind.Message) ", {felado}, {targy}" else ", {feladat}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             TextButton(onClick = { title = kind.defaultTitle; body = kind.defaultMessage }) { Text("Alapértelmezett szöveg") }
         }
     }

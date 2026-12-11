@@ -35,24 +35,24 @@ import java.util.UUID
 private val toolTitles = linkedMapOf("simulator" to "Mi lenne, ha?", "planner" to "Tanulási terv", "stats" to "Statisztikák",
     "calendar" to "Naptár", "accounts" to "Fiókok", "search" to "Keresés", "prep" to "Dolgozatfelkészülés", "widgets" to "Widgetek",
     "recap" to "A hónapod", "changes" to "Órarend-változások", "catchup" to "Hiányoztam",
-    "workload" to "Terheléstérkép", "excuses" to "Igazoláskövető", "rooms" to "Teremkereső")
+    "workload" to "Terheléstérkép", "excuses" to "Igazoláskövető", "rooms" to "Teremkereső", "studentMode" to "Tanuló mód", "messages" to "Üzenetek")
 private fun plain(value: String) = android.text.Html.fromHtml(value, android.text.Html.FROM_HTML_MODE_COMPACT).toString().trim()
 internal fun toolTitle(key: String): String? = toolTitles[key]
 
 private val toolIcons = mapOf("planner" to Icons.Outlined.Checklist, "prep" to Icons.Outlined.MenuBook, "catchup" to Icons.Outlined.History,
     "search" to Icons.Outlined.Search, "stats" to Icons.Outlined.BarChart, "excuses" to Icons.Outlined.Description,
     "calendar" to Icons.Outlined.CalendarMonth, "changes" to Icons.Outlined.SwapHoriz, "workload" to Icons.Outlined.Equalizer,
-    "rooms" to Icons.Outlined.Place, "accounts" to Icons.Outlined.Group, "widgets" to Icons.Outlined.Widgets)
+    "rooms" to Icons.Outlined.Place, "accounts" to Icons.Outlined.Group, "widgets" to Icons.Outlined.Widgets, "studentMode" to Icons.Outlined.Tune, "messages" to Icons.Outlined.MailOutline)
 private val toolGroups = listOf("Tanulás" to listOf("planner", "prep", "catchup", "search"),
     "Jegyek és hiányzás" to listOf("stats", "excuses"),
     "Naptár és órarend" to listOf("calendar", "changes", "workload", "rooms"),
-    "Egyéb" to listOf("accounts", "widgets"))
+    "Egyéb" to listOf("messages", "studentMode", "accounts", "widgets"))
 
 private val toolDescriptions = mapOf("planner" to "Saját feladatok, hétre bontva", "prep" to "Jegyzet és ellenőrzőpontok",
     "catchup" to "Ami a hiányzásod alatt történt", "search" to "Gyors keresés a mentett adatokban", "stats" to "Átlagok, eloszlás, hiányzás",
     "excuses" to "Hiányzások határidővel", "calendar" to "Órák, feladatok és export", "changes" to "Terem, tanár, időpont",
     "workload" to "Két hét terhelése egy nézetben", "rooms" to "Saját alaprajz, megjelölt termek", "accounts" to "Több KRÉTA-fiók egy helyen",
-    "widgets" to "Kezdőképernyős kártyák")
+    "widgets" to "Kezdőképernyős kártyák", "studentMode" to "Ötös mód és egyéni jegyek", "messages" to "KRÉTA-postafiók és üzenetküldés")
 private val huTools = Locale.forLanguageTag("hu-HU")
 private val shortDay = DateTimeFormatter.ofPattern("MMM d.", huTools)
 
@@ -67,6 +67,8 @@ internal fun ToolsScreen(vm: GrafitViewModel, tool: String?, onTool: (String?) -
             }
         }
         when (tool) {
+            "studentMode" -> StudentModeScreen(vm)
+            "messages" -> MessagesScreen(vm)
             "simulator" -> SimulatorScreen(vm)
             "planner" -> PlannerScreen(vm)
             "stats" -> StatisticsScreen(vm)

@@ -8,3 +8,5 @@ Grafit is an independent client. KRÉTA and E-KRÉTA names belong to their respe
 
 
 The native port follows `firka/lib/api/client/kreta_client.dart`, `firka/lib/api/token_grant.dart`, `firka/lib/ui/phone/widgets/login_webview.dart`, and `firka_common/lib/core/consts.dart`. Motion is adapted from the router and swipe container, home-feed insertion transitions, timetable transitions, settings toggles, and surprise-grade reveal. Grafit implements its cache with encrypted local snapshots and its motion with Jetpack Compose.
+
+The native KRÉTA Üzenetek integration uses the endpoint and DTO documentation in [kreta.js by blazsmaster](https://github.com/blazsmaster/kreta.js), revision `5fbc8785798e1032a91af510589a209276db4a42`, as an API reference. kreta.js is MIT licensed; its complete copyright and licence are reproduced in `licenses/kreta-js-LICENSE.txt` and in the offline in-app licence catalogue. Its JavaScript implementation is not bundled. The Android messaging UI, encrypted account cache, draft handling and grade display projection are implemented in Kotlin.

@@ -10,6 +10,7 @@ import hu.grafit.notifications.SchoolNotifications
 import hu.grafit.notifications.SchoolServices
 import hu.grafit.notifications.LessonLiveNotification
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -139,7 +140,7 @@ class GrafitViewModel @JvmOverloads constructor(app: Application, checkUpdatesOn
         }
     }
     fun switchAccount(key: String) {
-        if (busy || profileBusy) return
+        if (busy || profileBusy || messageBusy) return
         work {
             accountChanging = true
             try {
@@ -170,11 +171,13 @@ class GrafitViewModel @JvmOverloads constructor(app: Application, checkUpdatesOn
         val local = withContext(Dispatchers.IO) { Triple(profiles.read(key), studyStore.read(key), studyStore.appearance(key)) }
         profile = local.first; study = local.second
         extras = withContext(Dispatchers.IO) { extrasStore.read(key) }
+        studentMode = withContext(Dispatchers.IO) { studyStore.studentMode(key) }
+        resetMessages()
         notificationOptions = NotificationOptions.parse(withContext(Dispatchers.IO) { studyStore.notifications(key) })
         SchoolNotifications.save(getApplication(), notificationOptions)
         appearance = local.third?.let { Appearance.parse(org.json.JSONObject(it)).resolveCss() } ?: Appearance()
         prefs.edit().putString("configuration", appearance.json()).putString("appearance_owner", accountHash(key)).apply()
-        data = withContext(Dispatchers.IO) { api.cached() }
+        schoolData = withContext(Dispatchers.IO) { api.cached() }
         savedAccounts = withContext(Dispatchers.IO) { api.accounts() }
     }
     private val profiles = ProfileStore(app)
@@ -186,7 +189,111 @@ class GrafitViewModel @JvmOverloads constructor(app: Application, checkUpdatesOn
         (api.profileKey?.let { studyStore.appearance(it) } ?: prefs.getString("configuration", null))?.let { org.json.JSONObject(it) } ?: org.json.JSONObject(prefs.all)
     }.getOrElse { org.json.JSONObject() }).resolveCss())
         private set
-    var data by mutableStateOf(api.cached()); private set
+    private var schoolData by mutableStateOf(api.cached())
+    internal val originalData: SchoolData? get() = schoolData
+    var studentMode by mutableStateOf(api.profileKey?.let(studyStore::studentMode) ?: StudentModeOptions()); private set
+    val data: SchoolData? by derivedStateOf { studentMode.project(schoolData) }
+    var mailbox by mutableStateOf(api.cachedMailbox()); private set
+    var openedMessage by mutableStateOf<KretaMessage?>(null); private set
+    var messageRecipients by mutableStateOf(emptyList<MessageRecipient>()); private set
+    var messageLimits by mutableStateOf<MessageLimits?>(null); private set
+    var messageDraft by mutableStateOf(api.profileKey?.let(studyStore::messageDraft) ?: MessageDraft()); private set
+    var messageBusy by mutableStateOf(false); private set
+    var messageError by mutableStateOf<String?>(null); private set
+    var messageNotice by mutableStateOf<String?>(null); private set
+    var messageSendUncertain by mutableStateOf(api.profileKey?.let(studyStore::messageSendPending) == true); private set
+    var messageBackHandler: (() -> Unit)? = null
+    private var messageGeneration = 0
+
+    fun configureStudentMode(options: StudentModeOptions) {
+        if (accountChanging) return
+        val account = activeAccount ?: return
+        val previous = studentMode
+        studentMode = options
+        viewModelScope.launch {
+            runCatching { studyWrites.withLock { withContext(Dispatchers.IO) { studyStore.saveStudentMode(account, options) } } }
+                .onFailure { if (account == activeAccount && studentMode == options) { studentMode = previous; toolsMessage = "A tanuló mód mentése sikertelen." } }
+        }
+    }
+    private fun resetMessages() {
+        messageGeneration++
+        mailbox = api.cachedMailbox(); openedMessage = null; messageRecipients = emptyList(); messageLimits = null
+        messageBusy = false; messageError = null; messageNotice = null; messageSendUncertain = activeAccount?.let(studyStore::messageSendPending) == true
+        messageDraft = activeAccount?.let(studyStore::messageDraft) ?: MessageDraft()
+    }
+    private fun messageWork(action: suspend (String) -> Unit) {
+        if (messageBusy || accountChanging || demo || !signedIn) return
+        val account = activeAccount ?: return
+        val generation = messageGeneration
+        messageBusy = true; messageError = null; messageNotice = null
+        viewModelScope.launch {
+            try { action(account) }
+            catch (e: CancellationException) { throw e }
+            catch (e: Exception) {
+                if (account == activeAccount && generation == messageGeneration) {
+                    messageError = when (e) {
+                        is MessageSendUncertain -> e.message.also { messageSendUncertain = true }
+                        is ApiFailure, is IllegalArgumentException -> e.message
+                        else -> "Az üzenetművelet nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra."
+                    }
+                }
+            } finally { if (generation == messageGeneration) messageBusy = false }
+        }
+    }
+    fun refreshMailbox(clearPending: Boolean = false) = messageWork { account ->
+        val rows = withContext(Dispatchers.IO) { api.getMailbox(account) }
+        if (clearPending) withContext(Dispatchers.IO) { studyStore.saveMessageSendPending(account, false) }
+        if (account == activeAccount) { mailbox = rows; if (clearPending) messageSendUncertain = false }
+    }
+    fun openMessage(id: String) = messageWork { account ->
+        openedMessage = withContext(Dispatchers.IO) { api.cachedMessage(id) ?: api.cachedMailbox().firstOrNull { it.id == id } }
+        val message = withContext(Dispatchers.IO) { api.getMessage(account, id) }
+        if (account != activeAccount) return@messageWork
+        openedMessage = message
+        if (!message.sent && !message.read) {
+            withContext(Dispatchers.IO) { api.markMessageRead(account, id) }
+            if (account == activeAccount) { openedMessage = message.copy(read = true); mailbox = mailbox.map { if (it.id == id) it.copy(read = true) else it } }
+        }
+    }
+    fun closeMessage() { if (!messageBusy) openedMessage = null }
+    fun prepareMessageComposer() = messageWork { account ->
+        val limits = withContext(Dispatchers.IO) { api.getMessageLimits(account) }
+        if (account == activeAccount) messageLimits = limits
+        val recipients = withContext(Dispatchers.IO) { api.getMessageRecipients(account) }
+        if (account == activeAccount) messageRecipients = recipients
+    }
+    fun saveMessageDraft(draft: MessageDraft, announce: Boolean = true, saved: () -> Unit = {}) {
+        if (accountChanging) return
+        val account = activeAccount ?: return
+        viewModelScope.launch {
+            runCatching { studyWrites.withLock { withContext(Dispatchers.IO) { studyStore.saveMessageDraft(account, draft) } } }
+                .onSuccess { if (account == activeAccount) { messageDraft = draft; if (announce) messageNotice = "Piszkozat helyben mentve."; saved() } }
+                .onFailure { if (account == activeAccount) messageError = "A piszkozat mentése sikertelen." }
+        }
+    }
+    fun sendMessage(draft: MessageDraft, sent: () -> Unit) {
+        if (messageSendUncertain) return
+        messageWork { account ->
+            studyWrites.withLock { withContext(Dispatchers.IO) { studyStore.saveMessageDraft(account, draft) } }
+            if (account == activeAccount) messageDraft = draft
+            studyWrites.withLock { withContext(Dispatchers.IO) { studyStore.saveMessageSendPending(account, true) } }
+            try { withContext(Dispatchers.IO) { api.sendMessage(account, draft) } }
+            catch (e: Exception) {
+                // A definitive rejection is safe to retry. An interrupted or uncertain send stays pending across app restarts.
+                if (e !is MessageSendUncertain && e !is CancellationException) {
+                    studyWrites.withLock { withContext(Dispatchers.IO) { studyStore.saveMessageSendPending(account, false) } }
+                }
+                throw e
+            }
+            // Delivery succeeded. A later cache refresh failure must never suggest sending it again.
+            val cleared = runCatching { studyWrites.withLock { withContext(Dispatchers.IO) { studyStore.saveMessageDraft(account, MessageDraft()); studyStore.saveMessageSendPending(account, false) } } }.isSuccess
+            if (account == activeAccount) {
+                messageDraft = MessageDraft(); openedMessage = null; messageNotice = if (cleared) "Az üzenet elküldve." else "Az üzenet elküldve, de a helyi piszkozat törlése sikertelen. Ne küldd el újra."; sent()
+                runCatching { withContext(Dispatchers.IO) { api.getMailbox(account) } }.onSuccess { mailbox = it }
+            }
+        }
+    }
+
     var signedIn by mutableStateOf(api.signedIn); private set
     var demo by mutableStateOf(false); private set
     private val syncOperation = OperationState()
@@ -206,7 +313,7 @@ class GrafitViewModel @JvmOverloads constructor(app: Application, checkUpdatesOn
         val account = api.profileKey
         viewModelScope.launch {
             val latest = withContext(Dispatchers.IO) { api.cached() }
-            if (!busy && !demo && signedIn && api.profileKey == account && latest != null) { data = latest; refreshPersonalIntegrations() }
+            if (!busy && !demo && signedIn && api.profileKey == account && latest != null) { schoolData = latest; refreshPersonalIntegrations() }
         }
     }
     fun customize(value: Appearance) {
@@ -230,7 +337,7 @@ class GrafitViewModel @JvmOverloads constructor(app: Application, checkUpdatesOn
     }
 
     fun login(code: String, verifier: String) {
-        if (profileBusy) return
+        if (profileBusy || messageBusy) return
         work {
             accountChanging = true
             try {
@@ -243,20 +350,20 @@ class GrafitViewModel @JvmOverloads constructor(app: Application, checkUpdatesOn
                 }
                 // Expose the account only after its local profile has been loaded.
                 profile = localProfile
-                signedIn = true; demo = false; data = null
+                signedIn = true; demo = false; schoolData = null
                 loadLocalAccount()
                 getApplication<Application>().getSystemService(android.app.NotificationManager::class.java).cancelAll()
                 SchoolNotifications.schedule(getApplication())
             } finally {
                 accountChanging = false
             }
-            data = withContext(Dispatchers.IO) { api.load(date, ::publishSync) }
+            schoolData = withContext(Dispatchers.IO) { api.load(date, ::publishSync) }
             showSyncIssues()
         }
     }
     private fun publishSync(snapshot: SchoolData) {
         val account = api.profileKey
-        viewModelScope.launch { if (!accountChanging && !demo && account == api.profileKey) data = snapshot }
+        viewModelScope.launch { if (!accountChanging && !demo && account == api.profileKey) schoolData = snapshot }
     }
     private fun showSyncIssues() {
         LessonLiveNotification.requestUpdate(getApplication())
@@ -276,12 +383,12 @@ class GrafitViewModel @JvmOverloads constructor(app: Application, checkUpdatesOn
         }
     }
     private fun syncAll() = work {
-        data = withContext(Dispatchers.IO) { api.load(date, ::publishSync) }
+        schoolData = withContext(Dispatchers.IO) { api.load(date, ::publishSync) }
         showSyncIssues()
     }
     fun reload() = work {
         if (!demo) {
-            data = withContext(Dispatchers.IO) { api.refreshHomeFeed(date, ::publishSync) }
+            schoolData = withContext(Dispatchers.IO) { api.refreshHomeFeed(date, ::publishSync) }
             showSyncIssues()
         }
     }
@@ -289,16 +396,17 @@ class GrafitViewModel @JvmOverloads constructor(app: Application, checkUpdatesOn
         if (busy) return
         date = value
         if (signedIn && !demo) work("Nem sikerült betölteni a kiválasztott hetet. A mentett órák továbbra is elérhetők.") {
-            data = withContext(Dispatchers.IO) { api.getTimetableWeek(value) }
+            schoolData = withContext(Dispatchers.IO) { api.getTimetableWeek(value) }
             notifyTimetableChanges()
         }
     }
     fun startDemo() {
-        if (busy || profileBusy) return
-        demo = true; syncOperation.error = null; data = SchoolData.demo()
+        if (busy || profileBusy || messageBusy) return
+        demo = true; syncOperation.error = null; schoolData = SchoolData.demo()
         profile = profiles.read("demo")
         study = studyStore.read("demo")
         extras = extrasStore.read("demo")
+        studentMode = studyStore.studentMode("demo"); resetMessages()
     }
     fun saveProfileName(name: String) = editProfile { account ->
         val trimmed = name.trim()
@@ -315,17 +423,17 @@ class GrafitViewModel @JvmOverloads constructor(app: Application, checkUpdatesOn
     }
     fun logout() {
         // A local save must finish before the active account can change.
-        if (busy || profileBusy) return
+        if (busy || profileBusy || messageBusy) return
         accountChanging = true
         work {
             try {
                 withContext(Dispatchers.IO) { api.logout() }
-                demo = false; signedIn = false; data = null; profile = LocalProfile(); date = today()
+                demo = false; signedIn = false; schoolData = null; profile = LocalProfile(); date = today()
                 SchoolNotifications.schedule(getApplication())
                 LessonLiveNotification.requestUpdate(getApplication())
                 getApplication<Application>().getSystemService(android.app.NotificationManager::class.java).cancelAll()
                 savedAccounts = withContext(Dispatchers.IO) { api.accounts() }
-                study = StudyState(); extras = SchoolExtras()
+                study = StudyState(); extras = SchoolExtras(); studentMode = StudentModeOptions(); resetMessages()
                 withContext(Dispatchers.IO) { StudyReminders.reschedule(getApplication()); hu.grafit.widgets.GrafitWidget.updateAll(getApplication()) }
                 profileOperation.error = null
                 android.webkit.CookieManager.getInstance().removeAllCookies(null)

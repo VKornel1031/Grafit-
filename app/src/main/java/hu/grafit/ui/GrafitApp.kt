@@ -171,6 +171,7 @@ private fun AppContent(vm: GrafitViewModel) {
             login -> login = false
             simulator -> simulator = false
             subject != null -> subject = null
+            tools && tool == "messages" && vm.messageBackHandler != null -> vm.messageBackHandler?.invoke()
             tools && tool != null -> tool = null
             tools -> tools = false
             else -> navigate(Page.Home)
@@ -237,6 +238,14 @@ private fun AppContent(vm: GrafitViewModel) {
                                 if (vm.signedIn && vm.authenticationRequired) TextButton(onClick = { openLogin() }, enabled = !vm.profileBusy) { Text("Bejelentkezés újra") }
                                 TextButton(onClick = vm::dismissError) { Text("Bezárás") }
                             }
+                        }
+                    }
+                }
+                if (active && vm.studentMode.mode != StudentMode.Original) {
+                    Surface(color = MaterialTheme.colorScheme.secondaryContainer) {
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text("${vm.studentMode.mode.title} · helyi nézet", Modifier.weight(1f), style = MaterialTheme.typography.labelMedium)
+                            TextButton(onClick = { vm.configureStudentMode(vm.studentMode.copy(mode = StudentMode.Original)) }) { Text("Eredeti") }
                         }
                     }
                 }

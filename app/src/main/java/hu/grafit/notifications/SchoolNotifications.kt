@@ -92,7 +92,9 @@ object SchoolNotifications {
             .setContentTitle("Grafit").setContentText("Új iskolai értesítés").build()
         val notification = Notification.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_grafit_notification)
             .setContentTitle(title).setContentText(body).setStyle(Notification.BigTextStyle().bigText(body))
-            .setContentIntent(contentIntent(context)).setAutoCancel(true).setVisibility(Notification.VISIBILITY_PRIVATE)
+            .setContentIntent(if (event.kind == SchoolEventKind.Message) PendingIntent.getActivity(context, 1203,
+                Intent(context, MainActivity::class.java).putExtra("tool", "messages").addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE) else contentIntent(context)).setAutoCancel(true).setVisibility(Notification.VISIBILITY_PRIVATE)
             .setPublicVersion(generic).build()
         try { manager.notify("${event.kind}:${event.id}", 0, notification) }
         catch (_: SecurityException) { /* Permission can be revoked while the notification is built. */ }

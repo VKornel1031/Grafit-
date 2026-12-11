@@ -49,6 +49,7 @@ class KretaMessagesTest {
         assertEquals(1, recipients.size)
         assertEquals(123456789012L, recipients.single().json().getLong("kretaAzonosito"))
         assertEquals("TANAR", recipients.single().typeCode)
+        assertEquals("/api/v1/kommunikacio/cimezhetotipusok", server.takeRequest().path)
     }
     @Test fun sendUsesEscapedHtmlReplyIdAndNeverRetriesServerFailure() {
         val draft = MessageDraft(listOf(recipient), "Kérdés", "<script> & hello\nMásodik sor", "42")
@@ -82,6 +83,17 @@ class KretaMessagesTest {
         assertEquals("Bearer new", server.takeRequest().getHeader("Authorization"))
         val draft = MessageDraft(listOf(recipient), "Tárgy", "Szöveg", "42")
         assertEquals(draft, MessageDraft.parse(draft.json()))
+    }
+    @Test fun businessRejectionIsNotReportedAsASuccessfulSend() {
+        server.enqueue(response("""{"hibakod":"UzenetKuldesEngedelyRule","uzenet":"Nincs jogosultság"}"""))
+        try { client.send(MessageDraft(listOf(recipient), "Tárgy", "Szöveg"), MessageLimits()); fail() }
+        catch (e: IllegalArgumentException) { assertTrue(e.message!!.contains("nem fogadta el")) }
+        assertEquals(1, server.requestCount)
+    }
+    @Test fun forbiddenTeacherCategoryDoesNotFetchOrInventRecipients() {
+        server.enqueue(response("[]"))
+        try { client.recipients(); fail() } catch (_: java.io.IOException) { }
+        assertEquals(1, server.requestCount)
     }
     @Test fun tokenRequestsNeverFollowRedirects() {
         server.enqueue(MockResponse().setResponseCode(302).setHeader("Location", server.url("/unexpected")))

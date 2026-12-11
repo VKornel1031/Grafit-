@@ -104,8 +104,8 @@ internal class KretaMessages(private val http: OkHttpClient, private val baseUrl
         request("kommunikacio/postaladaelemek/olvasott", JSONObject().put("isOlvasott", true).put("postaladaElemAzonositoLista", JSONArray().put(number)))
     }
     fun recipients(): List<MessageRecipient> {
-        val types = JSONArray(request("adatszotarak/cimzetttipusok")).objects()
-        val type = types.firstOrNull { it.text("kod") == "TANAR" } ?: throw IOException("A KRÉTA nem adott meg tanári címzettípust.")
+        val types = JSONArray(request("kommunikacio/cimezhetotipusok")).objects()
+        val type = types.firstOrNull { it.text("kod") == "TANAR" } ?: throw IOException("A KRÉTA ehhez a fiókhoz nem engedélyezett tanári üzenetküldést.")
         return JSONArray(request("kreta/alkalmazottak/tanar")).objects().filterNot { it.optBoolean("isTorolt") }.map { teacher ->
             val id = teacher.getLong("kretaAzonosito")
             MessageRecipient.parse(JSONObject().put("azonosito", teacher.opt("azonosito") ?: id).put("kretaAzonosito", id)
@@ -115,7 +115,18 @@ internal class KretaMessages(private val http: OkHttpClient, private val baseUrl
     fun limits() = MessageLimits.parse(JSONObject(request("kommunikacio/uzenetek/kuldhetok/korlat")))
     fun send(draft: MessageDraft, limits: MessageLimits) {
         val body = draft.payload(limits)
-        try { request("kommunikacio/uzenetek", body) }
+        try {
+            val response = request("kommunikacio/uzenetek", body)
+            if (response.trimStart().startsWith("{")) {
+                val result = runCatching { JSONObject(response) }.getOrElse { throw MessageSendUncertain() }
+                require(result.text("hibakod").isBlank() && result.text("hibaAzonosito").isBlank() &&
+                    (!result.has("isSikeres") || result.optBoolean("isSikeres")) &&
+                    (!result.has("sikeres") || result.optBoolean("sikeres")) &&
+                    (result.optJSONArray("hibak")?.length() ?: 0) == 0) {
+                    "A KRÉTA nem fogadta el az üzenetet. Ellenőrizd a jogosultságot és a napi küldési keretet. A piszkozat megmaradt."
+                }
+            }
+        }
         catch (e: ApiFailure) { if (e.status >= 500) throw MessageSendUncertain(); throw e }
         catch (e: IOException) { throw MessageSendUncertain() }
     }

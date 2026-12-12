@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "build": 1,
+  "files": {
+    "grafit-browser-source.zip": {
+      "sha256": "fa2930c1a180bf87e73456fea7c56a0f88be362469bae5580f499cdd485f5109",
+      "bytes": 763598
+    },
+    "grafit-extension.zip": {
+      "sha256": "93de0635ea691710a75d5af5bfcf3644bbcf2f6630af874fddfdf9c8477201f1",
+      "bytes": 813329
+    }
+  },
+  "source_file_count": 49,
+  "extension_file_count": 13,
+  "verified_archive_contents": true,
+  "node_tests_passed": 41,
+  "chromium_tests_passed": 23,
+  "portal_test": "KRÉTA fixtures and simulated extension messaging in Chromium. Installation and sync with a live school account have not been verified for this build."
+}

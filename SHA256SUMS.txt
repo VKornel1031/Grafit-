@@ -1,0 +1,2 @@
+917c372c5a94607557596153b37b33ca440536fa8d560de07bc567ae239bb9dd  grafit-browser-0.1.0-kreta-portal-source.zip
+d071d88058e6c8f7611dccb397f30f99f4d6e33dbfc7a7221e4bbad039457243  grafit-extension.zip

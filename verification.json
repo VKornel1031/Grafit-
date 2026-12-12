@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "files": {
+    "grafit-browser-0.1.0-kreta-portal-source.zip": {
+      "sha256": "917c372c5a94607557596153b37b33ca440536fa8d560de07bc567ae239bb9dd",
+      "bytes": 756948
+    },
+    "grafit-extension.zip": {
+      "sha256": "d071d88058e6c8f7611dccb397f30f99f4d6e33dbfc7a7221e4bbad039457243",
+      "bytes": 809939
+    }
+  },
+  "source_file_count": 49,
+  "extension_file_count": 13,
+  "verified_archive_contents": true,
+  "node_tests_passed": 41,
+  "chromium_tests_passed": 20,
+  "portal_test": "KRÉTA fixtures and simulated extension messaging in Chromium. Live KRÉTA login and unpacked extension installation have not been verified."
+}

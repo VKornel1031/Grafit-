@@ -1,0 +1,2 @@
+de2691eb4c2b8a49345a87238824f82c47f620b08618a2e3f9e6c76e3e3d63e4  grafit-browser-source.zip
+27496ff63d30186aad14621a9af9360e2a05afc7918ee43d75fd0089f2d70aec  grafit-extension.zip

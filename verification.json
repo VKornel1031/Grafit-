@@ -1,0 +1,25 @@
+{
+  "project": "Grafit Browser",
+  "version": "0.1.0",
+  "sourceFiles": 41,
+  "sourceZip": "grafit-browser-0.1.0-login-fix-source.zip",
+  "bytes": 737293,
+  "sha256": "dbab21c47bd40c478cc573961afd8f5c8e67fdb48209e2524d1b7579a2eb48e5",
+  "nodeTests": 34,
+  "browserTests": 16,
+  "browserTestFailures": 0,
+  "buildPassed": true,
+  "productionDependencyAuditVulnerabilities": 0,
+  "realKretaAccountTested": false,
+  "liveDirectoryAccessibleFromBuildEnvironment": false,
+  "marketingSiteChanged": false,
+  "deployed": false,
+  "notes": [
+    "Default login uses official institution directory search and KRÉTA nonce/HMAC password grant; no mobile callback is opened.",
+    "Provider-hosted login is offered only for configured registered same-origin web OAuth clients.",
+    "Tests use mocked KRÉTA responses; live account verification remains necessary.",
+    "Build environment proxy blocks access to KRÉTA domains (CONNECT 403).",
+    "Standalone project: npm ci, then npm run dev -- --port 3000.",
+    "Production requires a stable GRAFIT_SESSION_SECRET; see README.md and .env.example."
+  ]
+}

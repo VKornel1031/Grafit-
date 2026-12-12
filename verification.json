@@ -1,0 +1,24 @@
+{
+  "project": "Grafit Browser",
+  "version": "0.1.0",
+  "sourceFiles": 42,
+  "sourceZip": "grafit-browser-0.1.0-login-restored-source.zip",
+  "bytes": 743169,
+  "sha256": "97681de858ca746fd206105ae7f2b3a38644a7b3a6edd0e59d81fe7d89a2d972",
+  "nodeTests": 41,
+  "browserTests": 19,
+  "browserTestFailures": 0,
+  "buildPassed": true,
+  "realKretaAccountTested": false,
+  "liveDirectoryAccessibleFromBuildEnvironment": false,
+  "marketingSiteChanged": false,
+  "deployed": false,
+  "notes": [
+    "KRÉTA login button is always visible. Without registered web OAuth it opens the institution-based KRÉTA account login in Grafit; registered web clients open the provider-hosted page.",
+    "Institution directory loads on opening, accepts multiple official JSON schemas, discovers the current official mobile API and uses the independent official HTML selector on directory failures.",
+    "No mobile callback is treated as an automatic website callback. A provider-hosted web OAuth return requires a genuinely registered web client.",
+    "Explicit Vercel rewrite forwards API paths to api/relay.js; deploy the complete project including server and api folders.",
+    "Build environment proxy blocks KRÉTA hosts. Tests use fictional upstream responses; live account and deployment verification are still required.",
+    "Use npm ci then npm run dev -- --port 3000. Production requires GRAFIT_SESSION_SECRET. See the included Hungarian README."
+  ]
+}

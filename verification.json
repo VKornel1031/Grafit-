@@ -1,0 +1,21 @@
+{
+  "project": "Grafit Browser",
+  "version": "0.1.0",
+  "sourceFiles": 35,
+  "sourceZip": "grafit-browser-0.1.0-source.zip",
+  "bytes": 724727,
+  "sha256": "611cfc963d2be705598de0c4d26a790827969fb9443d10a04d49cf8978de13d4",
+  "nodeTests": 27,
+  "browserTests": 9,
+  "browserTestFailures": 0,
+  "buildPassed": true,
+  "realKretaAccountTested": false,
+  "originalAppIconSha256": "1054936ec21cff925fe073b03dc3581492e0aadec7998939e9c0fa27ddc8fcf2",
+  "marketingSiteChanged": false,
+  "deployed": false,
+  "notes": [
+    "Standalone project; install dependencies with npm ci.",
+    "Vercel serverless API included; requires GRAFIT_SESSION_SECRET in production.",
+    "Local development sample view: http://localhost:3000/?preview=1."
+  ]
+}
